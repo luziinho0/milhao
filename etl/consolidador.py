@@ -398,8 +398,20 @@ def gerar(fonte, saida: Path, hoje: dt.date, aviso) -> dict:
             aviso("CDI do Banco Central indisponível para o Consolidador")
     except Exception as e:  # noqa: BLE001
         aviso(f"renda fixa: {e}")
+    # o arquivo do Tesouro Transparente é grande e às vezes a conexão cai no meio: guarda a última versão boa no
+    # cache do robô e, se o download falhar, publica essa (com aviso), para o Consolidador não ficar sem Tesouro
+    reserva = Path(fonte.cache) / "tesouro_ultimo.json" if getattr(fonte, "cache", None) else None
     try:
-        td = montar_tesouro(fonte, hoje)
+        td = None
+        try:
+            td = montar_tesouro(fonte, hoje)
+        except Exception as e:  # noqa: BLE001
+            aviso(f"Tesouro Direto: {e}")
+        if td and reserva:
+            reserva.write_text(json.dumps(td, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        elif not td and reserva and reserva.exists():
+            td = json.loads(reserva.read_text(encoding="utf-8"))
+            aviso(f"Tesouro Direto não respondeu; publicados os preços de {td[0].get('data')}")
         if td:
             lista, historicos = td
             _escrever(saida / "tesouro.json", lista)
