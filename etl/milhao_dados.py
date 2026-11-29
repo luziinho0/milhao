@@ -636,6 +636,13 @@ def fluxo_de_caixa(dfc: pd.DataFrame | None, cvm: str) -> dict:
 UNITS_CONHECIDAS = {"ALUP": 3, "BPAC": 3, "BRBI": 3, "CPLE": 5, "ENGI": 5, "IGTI": 3, "KLBN": 5, "SANB": 2, "SAPR": 5, "TAEE": 3}
 
 
+# raiz do ticker -> CNPJ, para quem não informa o ticker direito no FCA da CVM
+RAIZ_CNPJ = {"CSNA": "33.042.730/0001-04", "CMIN": "08.902.291/0001-15", "BPAC": "30.306.294/0001-45",
+             "MBRF": "03.853.896/0001-40", "AMAR": "61.189.288/0001-89", "NORD": "60.884.319/0001-59",
+             "HAGA": "30.540.991/0001-66", "PLAS": "51.928.174/0001-50", "LUXM": "92.660.570/0001-26",
+             "MAPT": "93.828.986/0001-73", "EPAR": "42.331.462/0001-31"}
+
+
 def acoes_por_unit(tk: str, preco: float, irmas: list[tuple[float, float]]) -> int | None:
     """Para tickers 11 de ações (units). irmas = [(liquidez, preço)] das ações ON/PN da mesma empresa.
     Devolve None quando não dá para saber com segurança (aí o valuation da unit fica de fora)."""
@@ -935,15 +942,18 @@ def main() -> None:
     if not vm.empty:
         col_tk = next(c for c in vm.columns if "Codigo_Negociacao" in c)
         for _, row in vm.dropna(subset=[col_tk]).iterrows():
-            cadastro[row[col_tk].strip()] = {"cnpj": row.get("CNPJ_Companhia"),
+            cadastro[str(row[col_tk]).strip().upper()] = {"cnpj": row.get("CNPJ_Companhia"),
                                              "cvm": str(row.get("Codigo_CVM", "")).lstrip("0")}
         # ticker que não aparece no formulário da CVM (ex.: KLBN3 quando só a KLBN11 está lá) usa o cadastro de outra
         # ação da mesma empresa: os 4 primeiros caracteres do código são da empresa
         for tk_, c_ in cadastro.items():
             por_raiz.setdefault(tk_[:4], c_)
+        # empresas que preenchem o código de negociação errado no FCA (número interno, "ADR", "000000")
+        for raiz, cnpj in RAIZ_CNPJ.items():
+            por_raiz.setdefault(raiz, {"cnpj": cnpj, "cvm": ""})
         if not geral.empty:
             g = geral.drop_duplicates("CNPJ_Companhia", keep="last").set_index("CNPJ_Companhia")
-            for c in cadastro.values():
+            for c in list(cadastro.values()) + list(por_raiz.values()):
                 if c["cnpj"] in g.index:
                     linha = g.loc[c["cnpj"]]
                     c["nome"] = linha.get("Nome_Empresarial")
