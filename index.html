@@ -3292,7 +3292,7 @@ function ligarValuation(d) {
           <tr style="font-weight:700"><td class="esq">Valor da empresa</td><td>${compacto(res.ev)}</td></tr>
           <tr><td class="esq">${res.dl >= 0 ? "Menos a dívida líquida" : "Mais o caixa líquido"}</td><td>${compacto(Math.abs(res.dl))}</td></tr>
           <tr style="font-weight:700"><td class="esq">Valor para os acionistas</td><td>${compacto(res.equity)}</td></tr>
-          <tr><td class="esq">Dividido por ${F.n0.format(res.acoes)} ações</td><td><b>${brl(res.preco)}</b></td></tr></tbody></table>
+          <tr><td class="esq">Dividido por ${F.n0.format(res.acoes)} ${d.base?.acoes_por_unit ? `units (cada uma tem ${d.base.acoes_por_unit} ações)` : "ações"}</td><td><b>${brl(res.preco)}</b></td></tr></tbody></table>
         <h3>Preço justo com outras premissas</h3>
         <div style="overflow:auto"><table><thead><tr><th>Taxa de desconto ↓ / perpetuidade →</th>${perps.map((g) => `<th>${xv(g, 1)}%</th>`).join("")}</tr></thead><tbody>${grade}</tbody></table></div>
         <p class="fraco" style="margin:8px 0 0">Em verde, preços justos acima da cotação de hoje; em vermelho, abaixo. Em destaque, as premissas escolhidas.</p>
