@@ -216,13 +216,19 @@ def carregar_cotacoes(fonte: Fonte, anos: int) -> pd.DataFrame:
 # 2. Cadastro e demonstrações (CVM)
 # --------------------------------------------------------------------------
 def carregar_fca(fonte: Fonte) -> tuple[pd.DataFrame, pd.DataFrame]:
-    for ano in (HOJE.year, HOJE.year - 1):
+    """Junta o FCA do ano passado com o deste ano (o deste ano vem por último e prevalece): empresa que ainda
+    não entregou o formulário do ano (ex.: CSN, Tegma) continua ligada ao seu ticker pelo do ano anterior."""
+    vms, gerais = [], []
+    for ano in (HOJE.year - 1, HOJE.year):
         b = fonte.baixar(URL_FCA.format(ano=ano), cache_dias=7)
         if b:
             vm = ler_csv_zip(b, "valor_mobiliario")
             geral = ler_csv_zip(b, "_geral_")
             if vm is not None and geral is not None:
-                return vm, geral
+                vms.append(vm)
+                gerais.append(geral)
+    if vms:
+        return pd.concat(vms, ignore_index=True), pd.concat(gerais, ignore_index=True)
     aviso("FCA indisponível: sem ligação entre ticker e empresa")
     return pd.DataFrame(), pd.DataFrame()
 
@@ -995,6 +1001,8 @@ def main() -> None:
     for tk, grupo in cot.groupby("ticker"):
         u = grupo.iloc[-1]
         isin, tipo = u["isin"], tipo_ativo(u["bdi"], u["especi"], tk)
+        if str(isin)[6:9] == "IND":  # índice (ex.: IBOV11), não é ativo que se compra
+            continue
         liq = grupo.tail(21)["volume"].mean()
         if tipo == "bdr" and not liq >= 50_000:  # só BDRs com negócio de verdade (média de R$ 50 mil por dia)
             continue
