@@ -625,7 +625,26 @@ def fluxo_de_caixa(dfc: pd.DataFrame | None, cvm: str) -> dict:
     return {"anual": por_ano, "12m": doze}
 
 
-def montar_acao(t, preco, pontos, cad, dem, capital, provs) -> dict:
+# units: quantas ações cada unit carrega (1 ON + N PN). Conferido com o estatuto/B3 das empresas abaixo;
+# para as outras, a conta sai do preço da unit dividido pelo preço da ação mais negociada da mesma empresa.
+UNITS_CONHECIDAS = {"ALUP": 3, "BPAC": 3, "BRBI": 3, "CPLE": 5, "ENGI": 5, "IGTI": 3, "KLBN": 5, "SANB": 2, "SAPR": 5, "TAEE": 3}
+
+
+def acoes_por_unit(tk: str, preco: float, irmas: list[tuple[float, float]]) -> int | None:
+    """Para tickers 11 de ações (units). irmas = [(liquidez, preço)] das ações ON/PN da mesma empresa.
+    Devolve None quando não dá para saber com segurança (aí o valuation da unit fica de fora)."""
+    if tk[:4] in UNITS_CONHECIDAS:
+        return UNITS_CONHECIDAS[tk[:4]]
+    irmas = [x for x in irmas if x[1] and x[1] > 0]
+    if not irmas or not preco:
+        return None
+    _, p_irma = max(irmas)
+    razao = preco / p_irma
+    k = round(razao)
+    return k if 2 <= k <= 6 and abs(razao / k - 1) < 0.08 else None
+
+
+def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1) -> dict:
     cvm, cnpj = cad["cvm"], cad["cnpj"]
     dre, bpa, bpp = dem.get("DRE"), dem.get("BPA"), dem.get("BPP")
     dfc = dem.get("DFC_MI") if dem.get("DFC_MI") is not None else dem.get("DFC_MD")
@@ -667,6 +686,9 @@ def montar_acao(t, preco, pontos, cad, dem, capital, provs) -> dict:
             n *= 1000
     elif n and receita and receita > 0 and preco * n / receita < 0.001:
         n *= 1000
+    # unit: o preço é de um pacote de ações; conta-se em "units" para P/L, P/VP, Graham e valor de mercado baterem
+    if n and por_unit != 1:
+        n = n / por_unit if por_unit else None
     vm = preco * n if n else None
     ev = vm + dl if vm is not None else None
     lpa, vpa = div(lucro, n), div(pl, n)
@@ -743,7 +765,8 @@ def montar_acao(t, preco, pontos, cad, dem, capital, provs) -> dict:
         "ind": {k: r(v) for k, v in ind.items()},
         "base": {"receita_12m": receita, "lucro_12m": lucro, "ebit_12m": ebit, "patrimonio": pl,
                  "ativo": ativo, "divida_bruta": divida, "divida_liquida": dl, "acoes": n,
-                 "valor_mercado": vm, "valor_firma": ev, "referencia": ref},
+                 "valor_mercado": vm, "valor_firma": ev, "referencia": ref,
+                 "acoes_por_unit": por_unit if por_unit != 1 else None},
         "graham": r(graham, 2), "bazin": r(bazin, 2),
         "checklist": [{"item": c["item"], "ok": bool(c["ok"])} for c in checklist],
         "pontos": sum(1 for c in checklist if c["ok"]),
@@ -902,11 +925,16 @@ def main() -> None:
     print("2/5 cadastro e demonstrações", flush=True)
     vm, geral = carregar_fca(fonte)
     cadastro: dict[str, dict] = {}
+    por_raiz: dict[str, dict] = {}
     if not vm.empty:
         col_tk = next(c for c in vm.columns if "Codigo_Negociacao" in c)
         for _, row in vm.dropna(subset=[col_tk]).iterrows():
             cadastro[row[col_tk].strip()] = {"cnpj": row.get("CNPJ_Companhia"),
                                              "cvm": str(row.get("Codigo_CVM", "")).lstrip("0")}
+        # ticker que não aparece no formulário da CVM (ex.: KLBN3 quando só a KLBN11 está lá) usa o cadastro de outra
+        # ação da mesma empresa: os 4 primeiros caracteres do código são da empresa
+        for tk_, c_ in cadastro.items():
+            por_raiz.setdefault(tk_[:4], c_)
         if not geral.empty:
             g = geral.drop_duplicates("CNPJ_Companhia", keep="last").set_index("CNPJ_Companhia")
             for c in cadastro.values():
@@ -963,7 +991,7 @@ def main() -> None:
     col_cnpj_cap = next((c for c in capital.columns if "CNPJ" in c.upper()), None) if not capital.empty else None
     cap_por_cnpj = dict(tuple(capital.groupby(col_cnpj_cap))) if col_cnpj_cap else {}
     vazio_cap = capital.iloc[0:0] if not capital.empty else capital
-    lista_ativos, detalhes = [], {}
+    lista_ativos, detalhes, sem_cadastro = [], {}, []
     for tk, grupo in cot.groupby("ticker"):
         u = grupo.iloc[-1]
         isin, tipo = u["isin"], tipo_ativo(u["bdi"], u["especi"], tk)
@@ -998,15 +1026,22 @@ def main() -> None:
             nome = info.get("nome") or u["nome"]
             setor = info.get("segmento") or "Fundos imobiliários"
         else:
-            cad = cadastro.get(tk)
+            cad = cadastro.get(tk) or por_raiz.get(tk[:4])
+            por_unit = 1
+            if cad and tk.endswith("11"):
+                irmas = [(ultimos.loc[x, "volume"], ultimos.loc[x, "fechamento"]) for x in ultimos.index
+                         if x[:4] == tk[:4] and x[4:] in ("3", "4", "5", "6")]
+                por_unit = acoes_por_unit(tk, preco, irmas)
+                print(f"   unit {tk}: {por_unit} ações por unit", flush=True)
             if not cad:
+                sem_cadastro.append(tk)
                 det = {"ind": {}, "proventos": sorted(prov, key=lambda p: p.get("data_com") or "", reverse=True)}
                 nome, setor = u["nome"], "Sem cadastro na CVM"
             else:
                 cad = {**cad, "liquidez": liq}
                 dem_emp = {k: g.get(cad["cvm"]) for k, g in por_cvm.items()}
                 dem_emp = {k: v for k, v in dem_emp.items() if v is not None}
-                det = montar_acao(tk, preco, pontos, cad, dem_emp, cap_por_cnpj.get(cad["cnpj"], vazio_cap), prov)
+                det = montar_acao(tk, preco, pontos, cad, dem_emp, cap_por_cnpj.get(cad["cnpj"], vazio_cap), prov, por_unit)
                 det["cnpj"] = cad.get("cnpj")  # vai no texto de bens e direitos do Imposto de Renda
                 nome, setor = cad.get("nome") or u["nome"], cad.get("setor") or "Outros"
         det.update({
@@ -1016,6 +1051,9 @@ def main() -> None:
             "var_12m": r(variacao(pontos, 365)), "liquidez": round(liq), "precos": pontos,
         })
         detalhes[tk] = det
+
+    if sem_cadastro:
+        print(f"   {len(sem_cadastro)} ações sem cadastro na CVM: {', '.join(sorted(sem_cadastro)[:40])}", flush=True)
 
     # médias do setor para comparar cada indicador
     por_setor = defaultdict(list)
