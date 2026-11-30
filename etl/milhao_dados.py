@@ -21,6 +21,7 @@ import io
 import json
 import math
 import os
+import re
 import statistics
 import sys
 import time
@@ -507,6 +508,27 @@ def anual(df: pd.DataFrame, cvm: str, codigo: str) -> dict[int, float]:
     return dict(sorted(out.items()))
 
 
+def acoes_por_classe(capital: pd.DataFrame, cnpj: str) -> tuple[float | None, float, float]:
+    """(total, ordinárias, preferenciais) do capital integralizado, com ações em tesouraria incluídas:
+    é a conta que Status Invest e Investidor10 usam para valor de mercado, LPA e VPA."""
+    if capital.empty:
+        return None, 0, 0
+    col = lambda *ps: next((c for c in capital.columns if all(x in c.upper() for x in ps)), None)  # noqa: E731
+    col_cnpj, col_data = col("CNPJ"), col("DT_REFER") or col("DATA_REFER")
+    col_tot, col_on, col_pn = col("TOTAL", "INTEGR"), col("ORDIN", "INTEGR"), col("PREF", "INTEGR")
+    if not (col_cnpj and col_tot):
+        return None, 0, 0
+    d = capital[capital[col_cnpj] == cnpj]
+    if d.empty:
+        return None, 0, 0
+    d = d.sort_values(col_data) if col_data else d
+    ult = d.iloc[-1]
+    total = num(ult[col_tot]) or None
+    on = (num(ult[col_on]) if col_on else 0) or 0
+    pn = (num(ult[col_pn]) if col_pn else 0) or 0
+    return total, on, pn
+
+
 def acoes_em_circulacao(capital: pd.DataFrame, cnpj: str) -> float | None:
     if capital.empty:
         return None
@@ -657,11 +679,26 @@ def acoes_por_unit(tk: str, preco: float, irmas: list[tuple[float, float]]) -> i
     return k if 2 <= k <= 6 and abs(razao / k - 1) < 0.08 else None
 
 
-def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1) -> dict:
+def subconta(df: pd.DataFrame | None, cvm: str, pai: str, padrao: str, sem: str | None = None) -> str | None:
+    """Conta filha de `pai` cuja descrição bate com `padrao` (ex.: lucro atribuído aos controladores)."""
+    if df is None or df.empty:
+        return None
+    d = df[(df["CD_CVM"] == cvm) & df["CD_CONTA"].str.fullmatch(re.escape(pai) + r"\.\d\d", na=False)]
+    ds = d["DS_CONTA"].fillna("").str.lower()
+    m = ds.str.contains(padrao, regex=True)
+    if sem:
+        m &= ~ds.str.contains(sem, regex=True)
+    d = d[m]
+    return d["CD_CONTA"].iloc[0] if len(d) else None
+
+
+def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1, precos_classe=None) -> dict:
     cvm, cnpj = cad["cvm"], cad["cnpj"]
     dre, bpa, bpp = dem.get("DRE"), dem.get("BPA"), dem.get("BPP")
     dfc = dem.get("DFC_MI") if dem.get("DFC_MI") is not None else dem.get("DFC_MD")
-    cod_lucro = conta_lucro(dre)
+    cod_lucro_total = conta_lucro(dre)
+    # como as outras plataformas: lucro dos sócios da controladora (sem a parte dos minoritários)
+    cod_lucro = subconta(dre, cvm, cod_lucro_total, r"controlador", r"n[ãa]o control") or cod_lucro_total
     receita, ref = ttm(dre, cvm, "3.01") if dre is not None else (None, None)
     bruto, _ = ttm(dre, cvm, "3.03") if dre is not None else (None, None)
     ebit, _ = ttm(dre, cvm, "3.05") if dre is not None else (None, None)
@@ -687,23 +724,39 @@ def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1) -> dict:
         if len(nivel1):
             cod_pl = nivel1["CD_CONTA"].iloc[0]
     pc, pnc, pl = g(bpp, "2.01"), g(bpp, "2.02"), g(bpp, cod_pl)
+    # patrimônio dos controladores: tira a participação dos não controladores (minoritários)
+    cod_nc = subconta(bpp, cvm, cod_pl, r"n[ãa]o[ -]?control")
+    if pl is not None and cod_nc:
+        pl = pl - (g(bpp, cod_nc) or 0)
     divida = (g(bpp, "2.01.04") or 0) + (g(bpp, "2.02.01") or 0)
     passivo = (pc or 0) + (pnc or 0) if pc is not None else None
     dl = divida - caixa
-    n = acoes_em_circulacao(capital, cnpj)
+    n, n_on, n_pn = acoes_por_classe(capital, cnpj)
     # algumas empresas informam a quantidade de ações em milhares (ex.: Vale, Itaú):
     # se o P/VP sai absurdo e fica normal com x1000, a quantidade estava em milhares
-    if n and pl and pl > 0:
-        pvp_bruto = preco / (pl / n)
+    preco_acao = preco / por_unit if por_unit else None
+    escala = 1
+    if n and pl and pl > 0 and preco_acao:
+        pvp_bruto = preco_acao / (pl / n)
         if pvp_bruto < 0.02 and 0.05 <= pvp_bruto * 1000 <= 60:
-            n *= 1000
-    elif n and receita and receita > 0 and preco * n / receita < 0.001:
-        n *= 1000
-    # unit: o preço é de um pacote de ações; conta-se em "units" para P/L, P/VP, Graham e valor de mercado baterem
+            escala = 1000
+    elif n and receita and receita > 0 and preco_acao and preco_acao * n / receita < 0.001:
+        escala = 1000
+    if n:
+        n, n_on, n_pn = n * escala, n_on * escala, n_pn * escala
+    # valor de mercado da empresa: cada classe pelo seu preço (ON x preço da ON + PN x preço da PN)
+    pc_on, pc_pn = (precos_classe or {}).get("on"), (precos_classe or {}).get("pn")
+    vm = None
+    if n and preco_acao:
+        if n_on + n_pn and abs(n_on + n_pn - n) / n < 0.01:
+            vm = n_on * (pc_on or pc_pn or preco_acao) + n_pn * (pc_pn or pc_on or preco_acao)
+        else:
+            vm = n * preco_acao
+    ev = vm + dl if vm is not None else None
+    # por papel: unit conta como um pacote de ações, para P/L, P/VP e Graham baterem com o preço dela
     if n and por_unit != 1:
         n = n / por_unit if por_unit else None
-    vm = preco * n if n else None
-    ev = vm + dl if vm is not None else None
+    vm_papel = preco * n if n else None  # preço deste papel x quantidade: base de P/L, PSR, P/EBIT...
     lpa, vpa = div(lucro, n), div(pl, n)
 
     lista = sorted(provs, key=lambda p: p.get("data_com") or "", reverse=True)
@@ -716,9 +769,9 @@ def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1) -> dict:
 
     ind = {
         "pl": div(preco, lpa) if lpa and lpa > 0 else None, "pvp": div(preco, vpa),
-        "psr": div(vm, receita), "p_ebit": div(vm, ebit), "p_ativo": div(vm, ativo),
-        "p_capgiro": div(vm, (ac - pc) if ac is not None and pc is not None else None),
-        "p_acl": div(vm, (ac - passivo) if ac is not None and passivo is not None else None),
+        "psr": div(vm_papel, receita), "p_ebit": div(vm_papel, ebit), "p_ativo": div(vm_papel, ativo),
+        "p_capgiro": div(vm_papel, (ac - pc) if ac is not None and pc is not None else None),
+        "p_acl": div(vm_papel, (ac - passivo) if ac is not None and passivo is not None else None),
         "ev_ebit": div(ev, ebit), "ev_ebitda": div(ev, ebitda), "lpa": lpa, "vpa": vpa,
         "m_bruta": div(bruto, receita), "m_ebit": div(ebit, receita), "m_ebitda": div(ebitda, receita),
         "m_liq": div(lucro, receita), "giro": div(receita, ativo),
@@ -764,6 +817,8 @@ def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1) -> dict:
         pl_a = None
         if bpp is not None:
             pl_a = saldo(bpp, cvm, cod_pl, pd.Timestamp(f"{a}-12-31"))
+            if pl_a is not None and cod_nc:
+                pl_a -= saldo(bpp, cvm, cod_nc, pd.Timestamp(f"{a}-12-31")) or 0
         lp = div(luc_a.get(a), n)
         hist[a] = {
             "receita": rec_a.get(a), "lucro": luc_a.get(a),
@@ -785,7 +840,7 @@ def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1) -> dict:
         "pontos": sum(1 for c in checklist if c["ok"]),
         "historico": {str(k): {kk: r(vv) for kk, vv in v.items()} for k, v in hist.items()},
         "fluxo": fluxo_de_caixa(dfc, cvm),
-        "banco": bool(cod_lucro != "3.11" or (dre is not None and len(dre) and dre["DS_CONTA"].fillna("").str.contains(
+        "banco": bool(cod_lucro_total != "3.11" or (dre is not None and len(dre) and dre["DS_CONTA"].fillna("").str.contains(
             "intermedia", case=False).any())),
         "proventos": lista[:120], "media_proventos_5a": r(media5),
     }
@@ -1046,10 +1101,13 @@ def main() -> None:
         else:
             cad = cadastro.get(tk) or por_raiz.get(tk[:4])
             por_unit = 1
+            irmas = [(ultimos.loc[x, "volume"], ultimos.loc[x, "fechamento"], x) for x in ultimos.index
+                     if x[:4] == tk[:4] and x[4:] in ("3", "4", "5", "6")]
+            pns = [(v, p) for v, p, x in irmas if x[4:] != "3"]
+            precos_classe = {"on": next((p for _, p, x in irmas if x[4:] == "3"), None),
+                             "pn": max(pns)[1] if pns else None}
             if cad and tk.endswith("11"):
-                irmas = [(ultimos.loc[x, "volume"], ultimos.loc[x, "fechamento"]) for x in ultimos.index
-                         if x[:4] == tk[:4] and x[4:] in ("3", "4", "5", "6")]
-                por_unit = acoes_por_unit(tk, preco, irmas)
+                por_unit = acoes_por_unit(tk, preco, [(v, p) for v, p, _ in irmas])
                 print(f"   unit {tk}: {por_unit} ações por unit", flush=True)
             if not cad:
                 sem_cadastro.append(tk)
@@ -1059,7 +1117,7 @@ def main() -> None:
                 cad = {**cad, "liquidez": liq}
                 dem_emp = {k: g.get(cad["cvm"]) for k, g in por_cvm.items()}
                 dem_emp = {k: v for k, v in dem_emp.items() if v is not None}
-                det = montar_acao(tk, preco, pontos, cad, dem_emp, cap_por_cnpj.get(cad["cnpj"], vazio_cap), prov, por_unit)
+                det = montar_acao(tk, preco, pontos, cad, dem_emp, cap_por_cnpj.get(cad["cnpj"], vazio_cap), prov, por_unit, precos_classe)
                 det["cnpj"] = cad.get("cnpj")  # vai no texto de bens e direitos do Imposto de Renda
                 nome, setor = cad.get("nome") or u["nome"], cad.get("setor") or "Outros"
         det.update({
