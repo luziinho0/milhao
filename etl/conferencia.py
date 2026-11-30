@@ -340,11 +340,13 @@ def conferir_indicadores(tk, d, R: Registro):
         d["graham"] = None
         return
 
-    if difere(base.get("valor_mercado"), vm, rel=0.002):
-        R.add(tk, "valor_mercado", "corrigido", "valor de mercado recalculado (preço × ações)", base.get("valor_mercado"), vm)
+    # valor de mercado é da empresa (cada classe pelo seu preço), então só pode diferir um pouco de preço × ações deste papel
+    vme = base.get("valor_mercado")
+    if vm is not None and (not ok(vme) or not (vm / 3 <= vme <= vm * 3)):
+        R.add(tk, "valor_mercado", "corrigido", "valor de mercado recalculado (preço × ações)", vme, vm)
         base["valor_mercado"] = vm
         dl = base.get("divida_liquida")
-        base["valor_firma"] = vm + dl if vm is not None and ok(dl) else None
+        base["valor_firma"] = vm + dl if ok(dl) else None
 
     lpa, vpa = div(lucro, n), div(pl_, n)
     esperado = {
