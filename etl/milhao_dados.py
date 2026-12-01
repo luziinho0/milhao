@@ -692,17 +692,38 @@ def subconta(df: pd.DataFrame | None, cvm: str, pai: str, padrao: str, sem: str 
     return d["CD_CONTA"].iloc[0] if len(d) else None
 
 
+def lucro_controladores(dre: pd.DataFrame, cvm: str, pai: str) -> pd.DataFrame:
+    """Linhas do lucro total (`pai`) com o valor trocado pelo dos controladores (`pai`.01) nos períodos em que a
+    empresa preencheu certo (controladores + não controladores = total). Tem empresa que deixa o .01 zerado:
+    nesses períodos fica o lucro total, como fazem as outras plataformas."""
+    d = dre[(dre["CD_CVM"] == cvm)]
+    chave = ["FIM", "INI", "TIPO"] if "INI" in d else ["FIM", "TIPO"]
+    tot = d[d["CD_CONTA"] == pai]
+    f1 = subconta(d, cvm, pai, r"controlador", r"n[ãa]o control")
+    f2 = subconta(d, cvm, pai, r"n[ãa]o[ -]?control")
+    if tot.empty or not f1:
+        return tot
+    m = tot.merge(d[d["CD_CONTA"] == f1][chave + ["VL"]].rename(columns={"VL": "V1"}), on=chave, how="left")
+    if f2:
+        m = m.merge(d[d["CD_CONTA"] == f2][chave + ["VL"]].rename(columns={"VL": "V2"}), on=chave, how="left")
+    else:
+        m["V2"] = 0.0
+    bate = m["V1"].notna() & ((m["V1"] + m["V2"].fillna(0) - m["VL"]).abs() <= m["VL"].abs() * 0.01 + 1000)
+    m.loc[bate, "VL"] = m.loc[bate, "V1"]
+    return m.drop(columns=["V1", "V2"])
+
+
 def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1, precos_classe=None) -> dict:
     cvm, cnpj = cad["cvm"], cad["cnpj"]
     dre, bpa, bpp = dem.get("DRE"), dem.get("BPA"), dem.get("BPP")
     dfc = dem.get("DFC_MI") if dem.get("DFC_MI") is not None else dem.get("DFC_MD")
-    cod_lucro_total = conta_lucro(dre)
+    cod_lucro_total = cod_lucro = conta_lucro(dre)
     # como as outras plataformas: lucro dos sócios da controladora (sem a parte dos minoritários)
-    cod_lucro = subconta(dre, cvm, cod_lucro_total, r"controlador", r"n[ãa]o control") or cod_lucro_total
+    dre_luc = lucro_controladores(dre, cvm, cod_lucro) if dre is not None else None
     receita, ref = ttm(dre, cvm, "3.01") if dre is not None else (None, None)
     bruto, _ = ttm(dre, cvm, "3.03") if dre is not None else (None, None)
     ebit, _ = ttm(dre, cvm, "3.05") if dre is not None else (None, None)
-    lucro, _ = ttm(dre, cvm, cod_lucro) if dre is not None else (None, None)
+    lucro, _ = ttm(dre_luc, cvm, cod_lucro) if dre_luc is not None and len(dre_luc) else (None, None)
     da = None
     if dfc is not None:
         dep = dfc[(dfc["CD_CVM"] == cvm) & dfc["CD_CONTA"].str.startswith("6.01.01")
@@ -783,7 +804,7 @@ def montar_acao(t, preco, pontos, cad, dem, capital, provs, por_unit=1, precos_c
         "passivo_ativo": div(passivo, ativo),
     }
     rec_a = anual(dre, cvm, "3.01") if dre is not None else {}
-    luc_a = anual(dre, cvm, cod_lucro) if dre is not None else {}
+    luc_a = anual(dre_luc, cvm, cod_lucro) if dre_luc is not None and len(dre_luc) else {}
     ind["cagr_rec"], ind["cagr_luc"] = cagr(rec_a), cagr(luc_a)
 
     graham = math.sqrt(22.5 * lpa * vpa) if lpa and vpa and lpa > 0 and vpa > 0 else None
