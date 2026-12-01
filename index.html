@@ -683,6 +683,68 @@ details.ajustar .painel{border:none;padding:0}
   .entrada-form form{padding:26px 20px;border-radius:20px}
   .conteudo,.topo{padding-left:18px;padding-right:18px}
 }
+.explica{margin-top:14px;border-top:1px solid var(--linha-2);padding-top:12px}
+.explica summary{cursor:pointer;font-weight:600;color:var(--verde)}
+.explica p{font-size:14px;color:var(--tinta-2);max-width:72ch}
+.explica-tab{width:100%;max-width:760px;margin:6px 0 10px}
+.explica-tab th,.explica-tab td{padding:8px 10px;border-bottom:1px solid var(--linha-2);font-size:14px;vertical-align:top}
+.explica-tab td:nth-child(2){font-weight:700;white-space:nowrap}
+.pesos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pesos h4{margin:0 0 8px;font-size:14px;color:var(--tinta-2);font-weight:600}
+.pesos > div > div{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.pesos i{display:block;height:8px;border-radius:99px;background:var(--linha-2);overflow:hidden}
+.pesos b{display:block;height:100%;border-radius:99px}.pesos b.pos{background:var(--verde)}.pesos b.neg{background:var(--queda)}
+.pesos em{font-style:normal;font-weight:700;font-size:13.5px;text-align:right;min-width:90px}
+.pm-calc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border-bottom:1px dashed var(--tinta-3)}
+.pm-calc svg{width:14px;height:14px;color:var(--verde)}
+.pm-calc:hover,.pm-calc:focus-visible{color:var(--verde);border-bottom-color:var(--verde)}
+#dlg-pm{width:min(900px,94vw)}
+.tab-pm td small{display:block;font-size:12px;color:var(--tinta-2);font-weight:400;white-space:normal;max-width:260px}
+.tab-pm td{vertical-align:top}
+.pm-fim{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.pm-fim > div{border:1px solid var(--linha-2);border-radius:var(--r);padding:10px 14px}
+.pm-fim span{display:block;font-size:13px;color:var(--tinta-2)}
+.pm-fim strong{display:block;font-size:20px;font-weight:750}
+.pm-fim small{display:block;font-size:12.5px;color:var(--tinta-2)}
+@media (max-width:760px){.pesos,.pm-fim{grid-template-columns:1fr}.giro em:not(.marco){visibility:hidden}}
+.giro{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;align-items:end;height:170px;padding-top:6px}
+.giro > div{display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+.giro span{flex:1;display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center;border-bottom:1px solid var(--linha)}
+.giro b{display:block;width:42%;max-width:12px;border-radius:3px 3px 0 0;min-height:0}
+.giro b.c{background:var(--verde)}.giro b.v{background:var(--queda)}
+.giro em{font-style:normal;font-size:11px;color:var(--tinta-3);margin-top:4px;text-align:center;line-height:1.15;height:26px}
+html.anima .giro b{transform-origin:bottom;animation:sobe .6s cubic-bezier(.2,.8,.3,1) backwards}
+.prov-mes b.r{background:var(--ouro)}.prov-mes b.f{background:var(--ouro-claro);outline:1px dashed var(--ouro);outline-offset:-1px}
+.prov-mes b{width:56%;max-width:16px}
+.tab-plano td,.tab-plano th{white-space:nowrap}
+.plano-barra{position:relative;display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:99px;background:var(--linha-2);margin-right:8px}
+.plano-barra i{position:absolute;top:0;bottom:0;background:var(--verde-claro);border-radius:99px;outline:1px solid var(--verde);outline-offset:-1px;opacity:.9}
+.plano-barra b{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:var(--tinta)}
+.aporte-form{max-width:320px}
+.aporte-tit{margin:0 0 8px;font-size:14px;color:var(--tinta-2);font-weight:600}
+#dlg-plano{width:min(640px,94vw)}
+.plano-campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 16px}
+.plano-campo{display:grid;grid-template-columns:1fr 70px 16px;align-items:center;gap:6px;font-size:14px}
+.plano-campo input{width:100%;padding:6px 8px;border:1px solid var(--linha);border-radius:8px;font:inherit;text-align:right;background:var(--branco);color:var(--tinta)}
+.plano-campo em{font-style:normal;color:var(--tinta-2)}
+.plano-sum{cursor:pointer;font-weight:600;color:var(--verde);margin-top:4px}
+.prov-top{display:grid;gap:9px}
+.prov-top > div{display:grid;grid-template-columns:72px 1fr 110px 70px;gap:10px;align-items:center;font-size:14px}
+.prov-top i{display:block;height:8px;border-radius:99px;background:var(--linha-2);overflow:hidden}
+.prov-top b{display:block;height:100%;border-radius:99px;background:var(--ouro)}
+.prov-top em{font-style:normal;font-weight:700;text-align:right}
+.prov-top small{text-align:right;color:var(--tinta-2);font-size:12.5px}
+@media (max-width:760px){.prov-top > div{grid-template-columns:64px 1fr 90px}.prov-top small{display:none}}
+.dica{all:unset;display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;border-radius:50%;border:1px solid var(--tinta-3);color:var(--tinta-2);font-size:10px;font-weight:700;line-height:1;cursor:help;vertical-align:1px}
+.dica:hover,.dica:focus-visible{border-color:var(--verde);color:var(--verde)}
+.dica-caixa{position:fixed;z-index:1000;padding:9px 12px;border-radius:10px;background:var(--tinta);color:#fff;font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.2);pointer-events:none;opacity:0;transition:opacity .12s}
+.dica-caixa.on{opacity:1}
+[data-tema=escuro] .dica-caixa{background:#F3F6F4;color:#13241C}
+.ajuda-video video{width:100%;max-width:960px;border-radius:12px;background:#0E1C16;display:block}
+.guias details{border-bottom:1px solid var(--linha-2);padding:12px 0}
+.guias summary{cursor:pointer;font-weight:650;font-size:16px}
+.guias details > div{padding:8px 0 0;max-width:76ch;color:var(--tinta-2);font-size:15px;line-height:1.55}
+.guias li{margin:4px 0}
 /* ---------- animações (só no computador: tela larga, mouse e sem "reduzir movimento"; o JS liga html.anima) ---------- */
 @property --p{syntax:"<number>";inherits:true;initial-value:0}
 :root{--sombra-hover:0 14px 30px -16px rgba(19,36,28,.38);--sombra-janela:0 18px 40px -28px rgba(19,36,28,.35)}
@@ -1157,6 +1219,7 @@ body.com-filtrao .filtrao{display:block}
       <label class="campo">Quantidade<input type="number" name="qtd" min="1" step="1" required></label>
       <label class="campo">Preço por cota ou ação (R$)<input type="number" name="preco" min="0" step="0.01" required></label>
     </div>
+    <label class="campo">Taxas da nota de corretagem (R$, opcional)<input type="number" name="taxa" min="0" step="0.01" placeholder="Corretagem, emolumentos e liquidação"></label>
     <p class="fraco" id="lanc-erro" role="alert"></p>
     <footer>
       <button class="btn" value="cancelar" formnovalidate>Cancelar</button>
@@ -1348,22 +1411,33 @@ const precoAtual = (t) => S.porTicker[t]?.preco ?? null;
 /* ---------- carteira: contas ---------- */
 /* tipos de lançamento: C compra, V venda, B entrada sem compra (desdobro, bonificação),
    G saída sem venda (grupamento, fração) — B e G mexem na quantidade e mantêm o custo */
-const ORDEM_TIPO = { B: 0, G: 1, C: 2, V: 3 };
+const ORDEM_TIPO = { B: 0, G: 1, C: 2, V: 3, A: 4 };
 const sinalQtd = (l) => (l.tipo === "C" || l.tipo === "B" ? 1 : -1);
 const NOME_TIPO = { C: "Compra", V: "Venda", B: "Entrada de ações", G: "Saída de ações" };
 const nomeLanc = (l) => l.evento || NOME_TIPO[l.tipo] || l.tipo;
 function ordenados(c) {
   return [...c.lancamentos].sort((a, b) => a.data.localeCompare(b.data) || (ORDEM_TIPO[a.tipo] ?? 9) - (ORDEM_TIPO[b.tipo] ?? 9));
 }
+// lançamentos + amortizações recebidas (o fundo devolve parte do capital: não é rendimento, abate o custo).
+// As amortizações vêm da base de proventos e ficam guardadas quando os proventos da carteira são carregados.
+S.amort ??= {};
+function comEventos(c) {
+  const am = c.amortizacoes || (c.id && S.amort[c.id]) || [];
+  if (!am.length) return ordenados(c);
+  return [...c.lancamentos, ...am.map((a) => ({ tipo: "A", ticker: a.ticker, data: a.data, total: a.total, evento: "Amortização" }))]
+    .sort((a, b) => a.data.localeCompare(b.data) || (ORDEM_TIPO[a.tipo] ?? 9) - (ORDEM_TIPO[b.tipo] ?? 9));
+}
 function posicoes(c) {
   const m = {};
-  for (const l of ordenados(c)) {
+  for (const l of comEventos(c)) {
     const p = m[l.ticker] ??= { ticker: l.ticker, qtd: 0, custo: 0, realizado: 0 };
-    if (l.tipo === "C" || l.tipo === "B") { p.custo += l.qtd * (l.preco || 0); p.qtd += l.qtd; }
+    const taxa = +l.taxa || 0;   // corretagem e taxas da B3: entram no custo da compra e saem do lucro da venda
+    if (l.tipo === "C" || l.tipo === "B") { p.custo += l.qtd * (l.preco || 0) + taxa; p.qtd += l.qtd; }
+    else if (l.tipo === "A") { if (p.qtd) p.custo = Math.max(p.custo - l.total, 0); }
     else if (l.tipo === "G") { p.qtd = Math.max(p.qtd - l.qtd, 0); if (!p.qtd) p.custo = 0; }
     else {
       const pm = p.qtd ? p.custo / p.qtd : 0, q = Math.min(l.qtd, p.qtd);
-      p.realizado += q * (l.preco - pm); p.custo -= q * pm; p.qtd -= q;
+      p.realizado += q * (l.preco - pm) - taxa; p.custo -= q * pm; p.qtd -= q;
     }
   }
   return Object.values(m).map((p) => {
@@ -1388,9 +1462,11 @@ async function proventosDaCarteira(c) {
       if (!p.data_com || p.data_com < primeira) continue;
       const q = qtdEm(c, t, p.data_com);
       if (q > 0) out.push({ ...p, ticker: t, qtd: q, total: q * p.valor,
-        recebido: !!p.pagamento && p.pagamento <= hojeISO() });
+        recebido: !!p.pagamento && p.pagamento <= hojeISO(), amort: /amortiz|restitui/i.test(p.tipo || "") });
     }
   }));
+  const am = out.filter((p) => p.amort && p.recebido).map((p) => ({ ticker: p.ticker, data: p.pagamento, total: p.total }));
+  if (c.id) S.amort[c.id] = am; else c.amortizacoes = am;
   return out.sort((a, b) => (b.pagamento || b.data_com).localeCompare(a.pagamento || a.data_com));
 }
 async function evolucao(c) {
@@ -2434,6 +2510,7 @@ function moldura(rota) {
         <span>Cotações de fechamento de ${dataBR(S.meta?.ultimo_pregao)}</span>
         <span>Fontes: B3 e CVM</span>
         <a href="#conferencia" style="color:inherit">${S.meta?.conferencia ? "Dados conferidos em " + dataBR(S.meta.conferencia.feito_em.slice(0, 10)) : "Conferência dos dados"}</a>
+        <a href="#ajuda" style="color:inherit">Ajuda e tutorial</a>
         <a href="#reclame" style="color:inherit">Reportar erro ou sugestão</a>
         <button class="btn texto" style="padding:0;text-align:left" id="exportar">Exportar backup</button>
         <button class="btn texto" style="padding:0;text-align:left" id="importar-backup">Restaurar backup</button>
@@ -2520,11 +2597,11 @@ rotas.carteira = async (el) => {
     <div class="acoes"><button class="btn" id="importar">Importar da B3</button><button class="btn primario" id="lancar">Lançar compra ou venda</button></div></div>
     ${c.lancamentos.length ? `
     <div class="numeros">
-      <div><span>Patrimônio</span><strong>${brl(total)}</strong></div>
-      <div><span>Investido nas posições</span><strong>${brl(custo)}</strong></div>
-      <div><span>Resultado das posições</span><strong class="${cls(total - custo)}">${brl(total - custo)}</strong><small class="${cls(total - custo)}">${pct(custo ? (total - custo) / custo : null, 1, true)}</small></div>
-      <div><span>Proventos recebidos</span><strong class="ouro" id="prov-total">…</strong></div>
-      <div><span>Lucro em vendas</span><strong class="${cls(realizado)}">${brl(realizado)}</strong></div>
+      <div><span>Patrimônio${dica("Quanto as posições valem hoje: quantidade vezes a cotação de fechamento do último pregão.")}</span><strong>${brl(total)}</strong></div>
+      <div><span>Investido nas posições${dica("O custo das posições abertas pelo preço médio, com as taxas que você lançou e já descontadas as amortizações de fundos.")}</span><strong>${brl(custo)}</strong></div>
+      <div><span>Resultado das posições${dica("Patrimônio menos o investido nas posições: quanto as posições abertas ganham ou perdem pela cotação. Não conta vendas nem proventos.")}</span><strong class="${cls(total - custo)}">${brl(total - custo)}</strong><small class="${cls(total - custo)}">${pct(custo ? (total - custo) / custo : null, 1, true)}</small></div>
+      <div><span>Proventos recebidos${dica("Dividendos, JCP e rendimentos já pagos, pela quantidade que você tinha na data com. Amortizações ficam de fora: elas abatem o preço médio.")}</span><strong class="ouro" id="prov-total">…</strong></div>
+      <div><span>Lucro em vendas${dica("O que você ganhou ou perdeu nas vendas já feitas, pelo preço médio e com as taxas lançadas.")}</span><strong class="${cls(realizado)}">${brl(realizado)}</strong></div>
     </div>
     <div class="grade g-ativo">
       <div class="painel"><div class="cabeca" style="margin-bottom:8px"><h2 style="margin:0">Evolução do patrimônio</h2>
@@ -2532,21 +2609,27 @@ rotas.carteira = async (el) => {
         <div class="grafico" id="g-evolucao"></div><p class="fraco" id="ref-nota" style="margin:8px 0 0">Tracejado: valor investido.</p></div>
       <div class="painel"><h2>Onde está o dinheiro</h2><div id="alocacao"></div></div>
     </div>
+    <div class="painel"><h2>Três formas de ver o seu resultado</h2><div id="tres-formas"><p class="fraco">Calculando…</p></div></div>
     <div class="painel rent"><div class="cabeca" style="margin-bottom:10px"><div><h2 style="margin:0">Rentabilidade</h2>
         <p class="fraco" style="margin:4px 0 0">Quanto a carteira rendeu, já com os proventos, sem contar o dinheiro que você colocou ou tirou.</p></div>
         <div class="chips" role="group" aria-label="Período">${PERIODOS_RENT.map(([k, n]) => `<button class="chip" data-rent="${k}">${n}</button>`).join("")}</div></div>
       <div id="rent-corpo"><div class="rent-cartoes" id="rent-cartoes"><div><span>Carteira</span><strong>…</strong></div></div>
         <p class="fraco" id="rent-nota" style="margin:8px 0 4px"></p><div class="grafico" id="g-rent"></div>
-        <h3 style="margin:18px 0 8px">Mês a mês</h3><div class="rent-meses" id="rent-meses"><p class="fraco">Calculando…</p></div></div></div>
+        <h3 style="margin:18px 0 8px">Mês a mês</h3><div class="rent-meses" id="rent-meses"><p class="fraco">Calculando…</p></div>
+        <h3 style="margin:22px 0 10px">Risco no período</h3><div id="rent-risco"></div>
+        <h3 style="margin:22px 0 10px">O que mais somou e o que mais tirou no período</h3><div id="rent-pesos"><p class="fraco">Calculando…</p></div></div></div>
       <div class="painel"><h2>Posições</h2><div style="overflow:auto"><table>
         <thead><tr><th>Ativo</th><th>Qtd.</th><th>Preço médio</th><th>Cotação</th><th>Preço teto</th><th>Valor</th><th>Resultado</th><th>Resultado (R$)</th><th title="Valorização + lucro em vendas + proventos recebidos, sobre o total que você comprou">Rentab. com proventos</th><th>% da carteira</th></tr></thead>
         <tbody>${abertas.map((p) => `<tr><td><a class="tk" href="#ativo-${p.ticker}">${p.ticker}</a><small>${esc(S.porTicker[p.ticker]?.n || "Fora da base atual")}</small></td>
-          <td>${qtdF(p.qtd)}</td><td>${brl(p.pm)}</td><td>${brl(p.preco)}</td><td class="celula-teto" data-teto="${p.ticker}">${S.porTicker[p.ticker]?.tipo === "acao" ? "…" : "–"}</td><td>${brl(p.valor)}</td>
+          <td>${qtdF(p.qtd)}</td><td><button class="pm-calc" data-pm="${p.ticker}" title="Ver como chegamos neste preço médio">${brl(p.pm)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15v2"/></svg></button></td><td>${brl(p.preco)}</td><td class="celula-teto" data-teto="${p.ticker}">${S.porTicker[p.ticker]?.tipo === "acao" ? "…" : "–"}</td><td>${brl(p.valor)}</td>
           <td class="${cls(p.resultado)}">${pct(p.custo ? p.resultado / p.custo : null, 1, true)}</td><td class="${cls(p.resultado)}">${brl(p.resultado)}</td><td data-rent-at="${p.ticker}">…</td><td>${pct(total ? (p.valor || 0) / total : null)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div id="encerradas"></div>
+    ${blocoGiro(c)}
     <div class="painel"><div class="cabeca" style="margin-bottom:10px"><h2 style="margin:0">Lançamentos</h2><span class="fraco">${c.lancamentos.length} no total</span></div>
-      <div class="rolagem" style="max-height:340px"><table><thead><tr><th>Data</th><th class="esq">Ativo</th><th class="esq">Operação</th><th>Qtd.</th><th>Preço</th><th>Total</th><th></th></tr></thead>
+      <div class="rolagem" style="max-height:340px"><table><thead><tr><th>Data</th><th class="esq">Ativo</th><th class="esq">Operação</th><th>Qtd.</th><th>Preço</th><th>Total</th><th>Taxas</th><th></th></tr></thead>
       <tbody>${ordenados(c).reverse().map((l) => `<tr><td style="text-align:left">${dataBR(l.data)}</td><td class="esq"><a class="tk" href="#ativo-${l.ticker}">${l.ticker}</a></td>
         <td class="esq">${esc(nomeLanc(l))}</td><td>${qtdF(l.qtd)}</td><td>${l.tipo === "G" ? "–" : brl(l.preco)}</td><td>${l.tipo === "G" ? "–" : brl(l.qtd * l.preco)}</td>
+        <td>${l.tipo === "C" || l.tipo === "V" ? `<button class="btn texto" data-taxa="${l.id}" title="Corretagem e taxas da B3 desta operação">${+l.taxa ? brl(+l.taxa) : "Lançar"}</button>` : ""}</td>
         <td><button class="btn texto perigo" data-apagar="${l.id}" aria-label="Apagar lançamento">Apagar</button></td></tr>`).join("")}</tbody></table></div></div>`
     : `<div class="painel vazio"><h3>Esta carteira está vazia</h3><p>Traga suas operações da Área do Investidor da B3 ou lance as compras uma a uma.</p>
        <div class="acoes"><button class="btn primario" id="importar2">Importar da B3</button><button class="btn" id="lancar2">Lançar compra</button></div></div>`}
@@ -2557,6 +2640,15 @@ rotas.carteira = async (el) => {
   if ($("#lancar2")) $("#lancar2").onclick = () => abrirLancamento();
   $("#importar").onclick = () => abrirImportacao();
   if ($("#importar2")) $("#importar2").onclick = () => abrirImportacao();
+  $$("[data-taxa]").forEach((b) => b.onclick = async () => {
+    const l = c.lancamentos.find((x) => x.id === b.dataset.taxa); if (!l) return;
+    const v = await perguntar({ titulo: `Taxas de ${l.ticker} em ${dataBR(l.data)}`, texto: "Some a corretagem, os emolumentos e a taxa de liquidação da nota de corretagem desta operação. Elas entram no preço médio da compra e reduzem o lucro da venda.",
+      rotulo: "Taxas (R$)", valor: +l.taxa ? String(l.taxa).replace(".", ",") : "", botao: "Salvar" });
+    if (v === null) return;
+    const n = Math.max(0, +String(v).replace(/\./g, "").replace(",", ".") || 0);
+    if (n) l.taxa = Math.round(n * 100) / 100; else delete l.taxa;
+    salvar(); aviso(n ? "Taxas lançadas" : "Taxas removidas"); render();
+  });
   $$("[data-apagar]").forEach((b) => b.onclick = () => {
     c.lancamentos = c.lancamentos.filter((l) => l.id !== b.dataset.apagar); salvar(); aviso("Lançamento apagado"); render();
   });
@@ -2566,7 +2658,7 @@ rotas.carteira = async (el) => {
   const porClasse = {}, porSetor = {};
   for (const p of abertas) {
     const a = S.porTicker[p.ticker]; const v = p.valor || 0;
-    const nomeClasse = a?.tipo === "fii" ? "FIIs" : classe(a?.tipo).aba;
+    const nomeClasse = exposicao(p.ticker);
     porClasse[nomeClasse] = (porClasse[nomeClasse] || 0) + v;
     porSetor[a?.setor || "Outros"] = (porSetor[a?.setor || "Outros"] || 0) + v;
   }
@@ -2601,7 +2693,13 @@ rotas.carteira = async (el) => {
   };
   if ($("#ref-evolucao")) $("#ref-evolucao").onchange = desenharEvolucao;
   await desenharEvolucao();
-  $("#prov-total").textContent = brl(provs.filter((p) => p.recebido).reduce((s, p) => s + p.total, 0));
+  S.amortVisto ??= {};
+  const chaveAm = JSON.stringify(S.amort[c.id] || []);
+  if (S.amortVisto[c.id] !== chaveAm) { S.amortVisto[c.id] = chaveAm; if ((S.amort[c.id] || []).length) { render(); return; } }
+  $("#prov-total").textContent = brl(provs.filter((p) => p.recebido && !p.amort).reduce((s, p) => s + p.total, 0));
+  if ($("#encerradas")) $("#encerradas").outerHTML = blocoEncerradas(posicoesEncerradas(c, provs));
+  $$("[data-pm]").forEach((b) => b.onclick = () => abrirCalculoPM(c, b.dataset.pm, provs));
+  if ($("#tres-formas")) $("#tres-formas").innerHTML = blocoTresFormas(tresFormas(c, provs, rentabilidade(ev, c, provs), total));
   $$("[data-rent-at]").forEach((td) => {
     const p = abertas.find((x) => x.ticker === td.dataset.rentAt), r = rentabilidadeAtivo(c, p, provs);
     td.className = cls(r.ganho);
@@ -2623,6 +2721,7 @@ function abrirLancamento(ticker = "") {
     const c = carteira();
     const l = { id: novoId(), ticker: f.ticker.value.trim().toUpperCase(), tipo: f.tipo.value, data: f.data.value,
       qtd: Math.round(+f.qtd.value), preco: +f.preco.value };
+    if (+f.taxa.value > 0) l.taxa = Math.round(+f.taxa.value * 100) / 100;
     if (l.tipo === "V" && qtdEm(c, l.ticker, l.data) < l.qtd) { aviso(`Venda maior que a posição de ${l.ticker} nessa data`); return; }
     c.lancamentos.push(l); salvar();
     aviso(`${l.tipo === "C" ? "Compra" : "Venda"} de ${l.ticker} lançada`);
@@ -3116,25 +3215,56 @@ $("#arquivo-backup").addEventListener("change", async (e) => {
 /* ---------- tela: proventos ---------- */
 rotas.proventos = async (el) => {
   const c = carteira();
-  el.innerHTML = `<div class="cabeca"><div><h1>Proventos</h1><p class="sutil" style="margin:6px 0 0">Dividendos, JCP e rendimentos dos ativos da carteira ${esc(c.nome)}, pela quantidade que você tinha na data com.</p></div></div><div id="prov"><p class="fraco">Carregando…</p></div>`;
-  const provs = await proventosDaCarteira(c);
+  el.innerHTML = `<div class="cabeca"><div><h1>Proventos</h1><p class="sutil" style="margin:6px 0 0">Dividendos, JCP e rendimentos dos ativos da carteira ${esc(c.nome)}, pela quantidade que você tinha na data com.</p></div></div><div id="prov"><p class="fraco">Somando os proventos…</p></div>`;
+  const todos = await proventosDaCarteira(c);
   const alvo = $("#prov"); if (!alvo) return;
+  const provs = todos.filter((p) => !p.amort), amort = todos.filter((p) => p.amort && p.recebido);
   if (!provs.length) { alvo.innerHTML = `<div class="painel vazio"><h3>Nenhum provento ainda</h3><p>Quando os ativos da carteira pagarem dividendos depois da sua compra, eles aparecem aqui.</p></div>`; return; }
-  const ano = String(new Date().getFullYear());
-  const rec = provs.filter((p) => p.recebido), aReceber = provs.filter((p) => !p.recebido);
-  const ultimos12 = rec.filter((p) => p.pagamento >= new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10)).reduce((s, p) => s + p.total, 0);
-  const porAno = {};
-  for (const p of rec) { const a = (p.pagamento || p.data_com).slice(0, 4); porAno[a] = (porAno[a] || 0) + p.total; }
+  const ano = String(new Date().getFullYear()), hoje = hojeISO();
+  const desde = (dias) => new Date(Date.now() - dias * 864e5).toISOString().slice(0, 10);
+  const rec = provs.filter((p) => p.recebido), aReceber = provs.filter((p) => !p.recebido).sort((a, b) => (a.pagamento || "9").localeCompare(b.pagamento || "9"));
+  const soma = (l, f = (p) => p.total) => l.reduce((s, p) => s + f(p), 0);
+  const u12 = rec.filter((p) => p.pagamento >= desde(365)), u6 = rec.filter((p) => p.pagamento >= desde(182));
+  const pos = posicoes(c).filter((p) => p.qtd > 0), custo = pos.reduce((s, p) => s + p.custo, 0), patrimonio = pos.reduce((s, p) => s + (p.valor || 0), 0);
+  const meses = rec.length ? Math.max(1, Math.round((Date.parse(hoje) - Date.parse(rec.at(-1).pagamento)) / (30.44 * 864e5))) : 1;
+  const porAno = {}; for (const p of rec) { const a = (p.pagamento || p.data_com).slice(0, 4); porAno[a] = (porAno[a] || 0) + p.total; }
+  // escadinha: total recebido acumulado
+  let acum = 0; const escada = [...rec].sort((a, b) => a.pagamento.localeCompare(b.pagamento)).map((p) => ({ d: p.pagamento, v: (acum += p.total) }));
+  // quem mais pagou nos últimos 12 meses, com o yield sobre o preço que você pagou
+  const porAtivo = {}; for (const p of u12) porAtivo[p.ticker] = (porAtivo[p.ticker] || 0) + p.total;
+  const top = Object.entries(porAtivo).sort((a, b) => b[1] - a[1]), maxTop = top[0]?.[1] || 1;
+  const custoDe = Object.fromEntries(pos.map((p) => [p.ticker, p.custo]));
+  const porClasse = {}; for (const p of u12) { const k = exposicao(p.ticker); porClasse[k] = (porClasse[k] || 0) + p.total; }
+  const totClasse = soma(u12) || 1;
   alvo.innerHTML = `<div class="numeros">
       <div><span>Recebidos em ${ano}</span><strong class="ouro">${brl(porAno[ano] || 0)}</strong></div>
-      <div><span>Últimos 12 meses</span><strong>${brl(ultimos12)}</strong><small class="sutil">${brl(ultimos12 / 12)} por mês, em média</small></div>
-      <div><span>A receber</span><strong>${brl(aReceber.reduce((s, p) => s + p.total, 0))}</strong></div>
-      <div><span>Total recebido</span><strong>${brl(rec.reduce((s, p) => s + p.total, 0))}</strong></div></div>
-    <div class="painel"><h2>Recebido por ano</h2><div id="g-prov"></div></div>
-    <div class="painel"><h2>Pagamentos</h2><div class="rolagem"><table><thead><tr><th class="esq">Ativo</th><th class="esq">Tipo</th><th>Data com</th><th>Pagamento</th><th>Qtd.</th><th>Por ação ou cota</th><th>Total</th><th class="esq">Situação</th></tr></thead>
+      <div><span>Últimos 12 meses</span><strong>${brl(soma(u12))}</strong><small class="sutil">${brl(soma(u12) / 12)} por mês</small></div>
+      <div><span>Últimos 6 meses</span><strong>${brl(soma(u6))}</strong><small class="sutil">${brl(soma(u6) / 6)} por mês</small></div>
+      <div><span>Desde o início</span><strong>${brl(soma(rec))}</strong><small class="sutil">${brl(soma(rec) / meses)} por mês em ${meses} ${meses > 1 ? "meses" : "mês"}</small></div>
+      <div><span>A receber</span><strong>${brl(soma(aReceber))}</strong><small class="sutil">${brl(soma(aReceber, liquidoProv))} líquido</small></div></div>
+    <div class="cartoes c3" style="margin-top:18px">
+      <div><span>Yield sobre o que você pagou</span><strong class="ouro">${custo ? pct(soma(u12) / custo, 2) : "–"}</strong><p>Yield on cost: proventos dos últimos 12 meses sobre o preço médio das posições abertas. Sobe com o tempo quando as empresas aumentam o que pagam.</p></div>
+      <div><span>Yield sobre o valor de hoje</span><strong>${patrimonio ? pct(soma(u12) / patrimonio, 2) : "–"}</strong><p>Os mesmos proventos sobre quanto a carteira vale hoje. Por mês, ${patrimonio ? pct(soma(u12) / patrimonio / 12, 2) : "–"}.</p></div>
+      <div><span>JCP já sem o imposto</span><strong>${brl(soma(u12.filter((p) => /jcp|juros/i.test(p.tipo || "")), liquidoProv))}</strong><p>Nos últimos 12 meses. JCP tem 15% de IR retido na fonte; dividendos e rendimentos de FII chegam inteiros.</p></div></div>
+    <div class="painel"><h2>Mês a mês</h2>${blocoProventosMes(proventosPorMes(provs))}</div>
+    <div class="grade g-2">
+      <div class="painel"><h2>Recebido por ano</h2><div id="g-prov"></div></div>
+      <div class="painel"><h2>A escadinha</h2><p class="fraco" style="margin:-6px 0 6px">Tudo que você já recebeu, somado. Com aportes e reinvestimento, a curva vai ficando mais inclinada.</p><div id="g-escada"></div></div></div>
+    <div class="grade g-2">
+      <div class="painel"><h2>Quem mais pagou</h2><p class="fraco" style="margin:-6px 0 10px">Últimos 12 meses. À direita, o yield sobre o preço que você pagou.</p>
+        ${top.length ? `<div class="prov-top">${top.slice(0, 10).map(([t, v]) => `<div><a class="tk" href="#ativo-${t}">${t}</a><i><b style="width:${(v / maxTop * 100).toFixed(1)}%"></b></i><em>${brl(v)}</em><small title="Yield sobre o preço que você pagou">${custoDe[t] ? pct(v / custoDe[t], 1) : "vendido"}</small></div>`).join("")}</div>` : `<p class="fraco">Nada recebido nos últimos 12 meses.</p>`}</div>
+      <div class="painel"><h2>Por classe</h2><p class="fraco" style="margin:-6px 0 10px">De onde vieram os proventos dos últimos 12 meses.</p>
+        <div class="av-barras">${Object.entries(porClasse).sort((a, b) => b[1] - a[1]).map(([n, v]) => `<div><span>${esc(n)}</span><i><b style="width:${(v / totClasse * 100).toFixed(1)}%;background:var(--ouro)"></b></i><em>${pct(v / totClasse, 0)}</em></div>`).join("") || `<p class="fraco">Nada recebido nos últimos 12 meses.</p>`}</div></div></div>
+    ${aReceber.length ? `<div class="painel"><h2>A receber</h2><div class="rolagem"><table><thead><tr><th>Pagamento</th><th class="esq">Ativo</th><th class="esq">Tipo</th><th>Data com</th><th>Qtd.</th><th>Bruto</th><th>Líquido</th></tr></thead>
+      <tbody>${aReceber.map((p) => `<tr><td>${p.pagamento ? dataBR(p.pagamento) : "a definir"}</td><td class="esq"><a class="tk" href="#ativo-${p.ticker}">${p.ticker}</a></td><td class="esq">${esc(p.tipo)}</td><td>${dataBR(p.data_com)}</td><td>${F.n0.format(p.qtd)}</td><td>${brl(p.total)}</td><td><b class="ouro">${brl(liquidoProv(p))}</b></td></tr>`).join("")}</tbody></table></div></div>` : ""}
+    ${amort.length ? `<div class="painel"><h2>Devolução de capital</h2><p class="sutil" style="margin:-4px 0 10px">Amortizações e restituições: o fundo devolve parte do dinheiro aplicado. Não é rendimento e não entra nos totais acima: abate o preço médio (veja a conta clicando no preço médio da carteira). Total recebido: <b>${brl(soma(amort))}</b>.</p>
+      <div class="rolagem"><table><thead><tr><th>Pagamento</th><th class="esq">Ativo</th><th class="esq">Tipo</th><th>Qtd.</th><th>Por cota</th><th>Total</th></tr></thead><tbody>${amort.map((p) => `<tr><td>${dataBR(p.pagamento)}</td><td class="esq"><a class="tk" href="#ativo-${p.ticker}">${p.ticker}</a></td><td class="esq">${esc(p.tipo)}</td><td>${F.n0.format(p.qtd)}</td><td>${brl(p.valor, 4)}</td><td>${brl(p.total)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+    <div class="painel"><h2>Todos os pagamentos</h2><div class="rolagem"><table><thead><tr><th class="esq">Ativo</th><th class="esq">Tipo</th><th>Data com</th><th>Pagamento</th><th>Qtd.</th><th>Por ação ou cota</th><th>Total</th><th>Líquido</th><th class="esq">Situação</th></tr></thead>
     <tbody>${provs.map((p) => `<tr><td class="esq"><a class="tk" href="#ativo-${p.ticker}">${p.ticker}</a></td><td class="esq">${esc(p.tipo)}</td><td>${dataBR(p.data_com)}</td><td>${dataBR(p.pagamento)}</td>
-      <td>${F.n0.format(p.qtd)}</td><td>${brl(p.valor, 4)}</td><td><b>${brl(p.total)}</b></td><td class="esq ${p.recebido ? "" : "ouro"}">${p.recebido ? "Recebido" : "A receber"}</td></tr>`).join("")}</tbody></table></div></div>`;
+      <td>${F.n0.format(p.qtd)}</td><td>${brl(p.valor, 4)}</td><td><b>${brl(p.total)}</b></td><td>${brl(liquidoProv(p))}</td><td class="esq ${p.recebido ? "" : "ouro"}">${p.recebido ? "Recebido" : "A receber"}</td></tr>`).join("")}</tbody></table></div></div>`;
   graficoBarras($("#g-prov"), Object.entries(porAno).sort().map(([r, v]) => ({ r, v, parcial: r === ano })), { formato: (v) => compacto(v) });
+  if (escada.length > 1) graficoLinha($("#g-escada"), escada, { altura: 200, cor: "var(--ouro)", formato: compacto });
+  else $("#g-escada").innerHTML = `<p class="fraco">A escadinha aparece a partir do segundo pagamento.</p>`;
 };
 
 /* ---------- tela: ações e FIIs (rankings + filtros) ---------- */
@@ -3591,15 +3721,22 @@ const PAINEIS_ACAO = {
   dividendos: (d) => blocoProventos(d),
   preco: (d) => {
     const up = (v) => v && d.preco ? v / d.preco - 1 : null;
-    const fcd = precoJustoSugerido(d);
+    const fcd = precoJustoSugerido(d), ind = d.ind || {};
+    // Peter Lynch: o P/L justo é o crescimento do lucro mais o dividend yield (em pontos), limitado a 25
+    const pl_lynch = (ind.cagr_luc ?? -1) > 0 ? Math.min(ind.cagr_luc * 100 + (ind.dy || 0) * 100, 25) : null;
+    const lynch = pl_lynch && ind.lpa > 0 ? ind.lpa * pl_lynch : null;
+    // Bazin projetivo: o dividendo que o lucro atual permite pagar, pelo payout dos últimos 12 meses, para render 6%
+    const payout = Math.min(Math.max(ind.payout ?? 0, 0), 1), projetivo = ind.lpa > 0 && payout > 0 ? ind.lpa * payout / 0.06 : null;
     const metodos = [
       [d.banco ? "Pelos dividendos" : "Pelo caixa que a empresa gera", fcd, d.banco ? "Quanto valem hoje os dividendos que o banco deve pagar daqui para a frente." : "Quanto vale hoje todo o dinheiro que a empresa deve gerar nos próximos anos. É o método mais completo."],
       ["Graham", d.graham, "Fórmula clássica que usa só o lucro e o patrimônio por ação."],
       ["Bazin", d.bazin, "Preço máximo para a ação render 6% ao ano em dividendos."],
+      ["Peter Lynch", lynch, "Lucro por ação vezes o crescimento do lucro mais o dividend yield. Serve para empresas que crescem; não se aplica se o lucro caiu."],
+      ["Bazin projetivo", projetivo, `Usa o dividendo que o lucro de hoje permite pagar${payout ? ` (${pct(payout, 0)} do lucro, como nos últimos 12 meses)` : ""}, em vez do que já foi pago, para render 6% ao ano.`],
     ];
     return `${blocoVeredito(d, true)}
       ${blocoTeto(d)}
-      <div class="painel"><h2>Três jeitos de calcular</h2><div class="cartoes c3">${metodos.map(([n, v, tx]) => `<div><span>${n}</span><strong>${v ? brl(v) : "Não se aplica"}</strong>
+      <div class="painel"><h2>Cinco jeitos de calcular</h2><div class="cartoes c3">${metodos.map(([n, v, tx]) => `<div><span>${n}</span><strong>${v ? brl(v) : "Não se aplica"}</strong>
         ${v ? `<em class="${cls(up(v))}">${pct(up(v), 0, true)} em relação à cotação</em>` : ""}<p>${tx}</p></div>`).join("")}</div></div>
       <details class="painel ajustar"><summary><h2 style="display:inline">Ajustar as contas</h2> <span class="fraco">para quem quer mudar crescimento e taxa</span></summary>
         <div style="margin-top:16px">${blocoValuation(d)}</div></details>`;
@@ -4449,7 +4586,7 @@ function avaliarCarteira(escopo) {
   pos.sort((x, y) => y.peso - x.peso);
   const soma = (f, lista = pos) => lista.reduce((s, p) => s + (f(p) || 0), 0);
   const agrupar = (f) => { const g = {}; pos.forEach((p) => { const k = f(p) || "Outros"; g[k] = (g[k] || 0) + p.peso; }); return Object.entries(g).sort((x, y) => y[1] - x[1]); };
-  const setores = agrupar((p) => p.a.setor), classes = agrupar((p) => NOME_CLASSE[p.a.tipo] || "Outros");
+  const setores = agrupar((p) => p.a.setor), classes = agrupar((p) => exposicao(p.ticker));
   const efetivos = 1 / soma((p) => p.peso * p.peso);
   const acoes = pos.filter((p) => p.a.tipo === "acao"), fiis = pos.filter((p) => p.a.tipo === "fii" || p.a.tipo === "fiagro");
   const pesoAcoes = soma((p) => p.peso, acoes);
@@ -4512,6 +4649,7 @@ function avaliarCarteira(escopo) {
   if (caras.length) atencao.push(`${caras.map(tk).join(", ")} ${caras.length > 1 ? "estão" : "está"} mais de 30% acima do preço justo (Graham e Bazin). Não quer dizer que vai cair, mas a margem de segurança é menor.`);
   const baratas = pos.filter((p) => abaixo(p));
   if (baratas.length && pesoComPreco >= 0.2) fortes.push(`${baratas.map(tk).join(", ")} ${baratas.length > 1 ? "estão" : "está"} abaixo do preço justo estimado.`);
+  if (!planoDe(escopo)) ideias.push(`Monte o seu plano de alocação, logo abaixo, com a porcentagem que você quer em cada classe: o Milhão passa a mostrar para onde mandar cada aporte.`);
   if (classes.length === 1 && pos.length >= 3) ideias.push(`Tudo está em ${classes[0][0].toLowerCase()}. Ter mais de uma classe (ações, FIIs, ETFs, renda fixa no <a href="#consolidador">Consolidador</a>) suaviza os altos e baixos.`);
   if (!ideias.length) ideias.push("A carteira está equilibrada nos critérios que o Milhão olha. Reavalie depois de cada aporte e quando sair um balanço novo.");
   return { pos, total, setores, classes, efetivos, dy, rendaMes, plCarteira, notaMedia, pilares, nota, fortes, atencao, ideias, justo, abaixo };
@@ -4548,6 +4686,7 @@ rotas.avaliacao = (el, arg) => {
       </div>
       <div class="painel"><h2>Sugestões para a carteira</h2>${lista(av.ideias, "ideia")}
         <p class="fraco" style="margin:12px 0 0">Sugestões gerais sobre a montagem da carteira, não indicação de compra ou venda de nenhum ativo.</p></div>
+      ${blocoPlano(escopo, av)}
       <div class="grade av-duas">
         <div class="painel"><h2>Por setor</h2>${barras(av.setores)}</div>
         <div class="painel"><h2>Por classe</h2>${barras(av.classes)}</div>
@@ -4567,7 +4706,7 @@ rotas.avaliacao = (el, arg) => {
       <p class="fraco" style="margin-top:16px">Avaliação automática e educativa, feita com cotações de fechamento e balanços públicos da CVM. Preço justo (Graham e Bazin) é uma estimativa. Não é recomendação de investimento: a decisão é sempre sua.</p>`;
   }
   $$("[data-escopo]", el).forEach((b) => b.onclick = () => ir("#avaliacao-" + b.dataset.escopo));
-  if (av) contarAte($(".av-nota strong", el), av.nota);
+  if (av) { contarAte($(".av-nota strong", el), av.nota); ligarPlano(el, escopo, av); }
 };
 // número que sobe de 0 até o valor (some se a pessoa pediu menos movimento)
 function contarAte(el, fim, ms = 1100) {
@@ -4922,18 +5061,20 @@ function carteiraIR() {
 // vendas com o lucro pelo preço médio e a posição (quantidade e custo) em cada fim de ano
 function replayIR(c) {
   const pos = {}, vendas = [], fimAno = {};
-  const lanc = ordenados(c);
+  const lanc = comEventos(c);
   const compras = new Set(lanc.filter((l) => l.tipo === "C").map((l) => l.ticker + "|" + l.data));
   let anoAtual = lanc[0] ? +lanc[0].data.slice(0, 4) : null;
   const fechar = (ate) => { while (anoAtual !== null && anoAtual < ate) { fimAno[anoAtual] = JSON.parse(JSON.stringify(pos)); anoAtual++; } };
   for (const l of lanc) {
     fechar(+l.data.slice(0, 4));
     const p = pos[l.ticker] ??= { qtd: 0, custo: 0 };
-    if (l.tipo === "C" || l.tipo === "B") { p.custo += l.qtd * (l.preco || 0); p.qtd += l.qtd; }
+    const taxa = +l.taxa || 0;
+    if (l.tipo === "C" || l.tipo === "B") { p.custo += l.qtd * (l.preco || 0) + taxa; p.qtd += l.qtd; }
+    else if (l.tipo === "A") { if (p.qtd) p.custo = Math.max(p.custo - l.total, 0); }
     else if (l.tipo === "G") { p.qtd = Math.max(p.qtd - l.qtd, 0); if (!p.qtd) p.custo = 0; }
     else {
       const pm = p.qtd ? p.custo / p.qtd : 0, q = Math.min(l.qtd, p.qtd);
-      vendas.push({ data: l.data, ticker: l.ticker, qtd: q, valor: q * l.preco, lucro: q * (l.preco - pm), mesmoDia: compras.has(l.ticker + "|" + l.data) });
+      vendas.push({ data: l.data, ticker: l.ticker, qtd: q, valor: q * l.preco, lucro: q * (l.preco - pm) - taxa, mesmoDia: compras.has(l.ticker + "|" + l.data) });
       p.custo -= q * pm; p.qtd = Math.round((p.qtd - q) * 1e6) / 1e6;
     }
   }
@@ -4984,7 +5125,7 @@ async function bensIR(c, ano) {
   return linhas;
 }
 async function rendimentosIR(c, ano) {
-  const provs = (await proventosDaCarteira(c)).filter((p) => p.recebido && (p.pagamento || "").startsWith(String(ano)));
+  const provs = (await proventosDaCarteira(c)).filter((p) => p.recebido && !p.amort && (p.pagamento || "").startsWith(String(ano)));
   const grupos = {};
   for (const p of provs) {
     const tipo = tipoIR(p.ticker), jcp = /jcp|juros/i.test(p.tipo || "");
@@ -5021,11 +5162,13 @@ rotas.imposto = async (el) => {
         <label class="campo">Ano<select id="ir-ano">${anos.map((a) => `<option ${a === ano ? "selected" : ""}>${a}</option>`).join("")}</select></label></div></div>
     <div class="abas" role="tablist">${[["mensal", "Imposto mês a mês"], ["bens", "Bens e direitos"], ["rendimentos", "Proventos"]].map(([k, n]) => `<button role="tab" data-aba-ir="${k}" aria-selected="${UIR.aba === k}">${n}</button>`).join("")}</div>
     <div id="ir-corpo"><p class="fraco">Calculando…</p></div>
-    <p class="fraco" style="margin-top:16px">Cálculo de apoio pelo preço médio, sem taxas da corretora e da B3 (que podem entrar no custo e reduzir o lucro). Compras e vendas do mesmo ativo no mesmo dia (day trade) pagam 20% e não entram na isenção: o Milhão avisa quando encontra, mas calcula como operação comum. Não é consultoria tributária.</p>`;
+    <p class="fraco" style="margin-top:16px">Cálculo de apoio pelo preço médio, com as taxas da corretora e da B3 que você lançou em cada operação (elas entram no custo e reduzem o lucro). Compras e vendas do mesmo ativo no mesmo dia (day trade) pagam 20% e não entram na isenção: o Milhão avisa quando encontra, mas calcula como operação comum. Não é consultoria tributária.</p>`;
   $("#ir-ano").onchange = (e) => { UIR.ano = +e.target.value; render(); };
   if ($("#ir-carteira")) $("#ir-carteira").onchange = (e) => { UIR.carteira = e.target.value; render(); };
   $$("[data-aba-ir]").forEach((b) => b.onclick = () => { UIR.aba = b.dataset.abaIr; render(); });
   const corpo = $("#ir-corpo");
+  if (!c.id) await proventosDaCarteira(c); else if (!S.amort[c.id]) await proventosDaCarteira(c);   // amortizações abatem o custo
+  if (location.hash !== "#imposto") return;
   const vazioTxt = `<div class="painel vazio"><p>Nenhuma operação em ${ano}. Importe da B3 ou lance as suas compras e vendas.</p></div>`;
   if (UIR.aba === "mensal") {
     const meses = apuracaoIR(c, ano), com = meses.filter((m) => m.n);
@@ -5754,6 +5897,9 @@ async function painelRentabilidade(ev, c, provs) {
     $("#rent-nota").textContent = ini === primeira ? `Desde a primeira compra, em ${dataBR(primeira)}, até ${dataBR(ultima)}.` : `De ${dataBR(ini)} a ${dataBR(ultima)}.`;
     graficoMulti($("#g-rent"), [{ nome: "Carteira", pontos: pts(cotas), cor: "var(--verde)" },
       ...refs.filter(([k]) => series[k]?.length).map(([k, n], i) => ({ nome: n, pontos: pts(series[k], 1), cor: ["#A97A1C", "#3F7FA6", "#7A5BA6"][i], tracejado: true }))], { altura: 240, formato: (v) => pct(v, 1, true) });
+    if ($("#rent-risco")) $("#rent-risco").innerHTML = blocoRisco(cotas, series, ini, ultima);
+    const vez = (desenhar.vez = (desenhar.vez || 0) + 1);
+    contribuicoes(c, provs, ini, ultima).then((l) => { if (vez === desenhar.vez && $("#rent-pesos")) $("#rent-pesos").innerHTML = blocoPesos(l); });
   };
   $$("[data-rent]").forEach((b) => b.onclick = () => { per = S.rentPeriodo = b.dataset.rent; $$("[data-rent]").forEach((x) => x.setAttribute("aria-pressed", x === b)); desenhar(); });
   $$("[data-rent]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.rent === per));
@@ -5768,10 +5914,429 @@ async function painelRentabilidade(ev, c, provs) {
 // rentabilidade de cada ativo: valorização + lucro de vendas + proventos recebidos, sobre o que foi comprado
 function rentabilidadeAtivo(c, p, provs) {
   const comprado = c.lancamentos.filter((l) => l.ticker === p.ticker && l.tipo === "C").reduce((s, l) => s + l.qtd * (l.preco || 0), 0);
-  const recebido = provs.filter((x) => x.ticker === p.ticker && x.recebido).reduce((s, x) => s + x.total, 0);
+  const recebido = provs.filter((x) => x.ticker === p.ticker && x.recebido && !x.amort).reduce((s, x) => s + x.total, 0);
   const ganho = (p.resultado || 0) + p.realizado + recebido;
   return { ganho, pct: comprado ? ganho / comprado : null, recebido };
 }
+
+/* ---------- três formas de ver o resultado: simples, por cotas e TIR ---------- */
+// dinheiro que entrou e saiu da carteira: compra sai do bolso (negativo); venda e provento voltam (positivo)
+function fluxosCarteira(c, provs) {
+  const f = [];
+  for (const l of c.lancamentos) {
+    if (l.tipo !== "C" && l.tipo !== "V") continue;
+    const preco = l.evento === "Ajuste pela posição da B3" ? (precoAtual(l.ticker) ?? l.preco) : l.preco;
+    const bruto = l.qtd * (preco || 0), taxa = +l.taxa || 0;
+    f.push({ d: l.data, v: l.tipo === "C" ? -(bruto + taxa) : bruto - taxa });
+  }
+  for (const p of provs) if (p.recebido && p.pagamento) f.push({ d: p.pagamento, v: p.total });
+  return f.sort((a, b) => a.d.localeCompare(b.d));
+}
+// TIR: a taxa ao ano que faz o valor de hoje de todas as entradas e saídas dar zero (a TIR.X da planilha)
+function tir(fluxos) {
+  if (!fluxos.some((f) => f.v < 0) || !fluxos.some((f) => f.v > 0)) return null;
+  const t0 = Date.parse(fluxos[0].d), anos = fluxos.map((f) => (Date.parse(f.d) - t0) / 31557600000);
+  const vpl = (r) => fluxos.reduce((s, f, i) => s + f.v / Math.pow(1 + r, anos[i]), 0);
+  let lo = -0.95, hi = 5, flo = vpl(lo);
+  if (flo * vpl(hi) > 0) return null;
+  for (let k = 0; k < 120; k++) {
+    const m = (lo + hi) / 2, fm = vpl(m);
+    if (Math.abs(fm) < 1e-4) return m;
+    if (flo * fm < 0) hi = m; else { lo = m; flo = fm; }
+  }
+  return (lo + hi) / 2;
+}
+function tresFormas(c, provs, cotas, patrimonio) {
+  const fl = fluxosCarteira(c, provs);
+  const aportado = -fl.filter((f) => f.v < 0).reduce((s, f) => s + f.v, 0);
+  const voltou = fl.filter((f) => f.v > 0).reduce((s, f) => s + f.v, 0);
+  const ganho = patrimonio + voltou - aportado;
+  const fim = S.meta?.ultimo_pregao || hojeISO();
+  const taxa = tir([...fl, { d: fim, v: patrimonio }]);
+  const dias = fl.length ? (Date.parse(fim) - Date.parse(fl[0].d)) / 864e5 : 0;
+  return { ganho, simples: aportado ? ganho / aportado : null, cotas: cotas?.length ? cotas.at(-1).cota - 1 : null, tir: taxa, dias, aportado };
+}
+function blocoTresFormas(r) {
+  const curto = r.dias < 365;
+  const cartao = (nome, v, sufixo, texto) => `<div><span>${nome}</span><strong class="${cls(v)}">${vazio(v) ? "–" : pct(v, 1, true) + sufixo}</strong><p>${texto}</p></div>`;
+  return `<div class="cartoes c3">
+      ${cartao("Retorno sobre o que você aplicou", r.simples, "", `Você colocou ${brl(r.aportado)} e ${r.ganho >= 0 ? "ganhou" : "perdeu"} <b class="${cls(r.ganho)}">${brl(Math.abs(r.ganho))}</b>, somando cotação, vendas e proventos. Mostra o dinheiro.`)}
+      ${cartao("Rentabilidade por cotas", r.cotas, "", "Quanto os ativos renderam, como se você tivesse aplicado tudo de uma vez. É a conta que se compara com o CDI e o Ibovespa. Mostra a carteira.")}
+      ${cartao("TIR, ao ano", r.tir, " ao ano", `Pesa quando e quanto você aportou: quem compra mais na queda sai na frente. Mostra você como investidor.${curto ? " Com menos de um ano de carteira, ela ainda exagera para cima ou para baixo." : ""}`)}
+    </div>
+    <details class="explica"><summary>Por que os três números são diferentes?</summary>
+      <p>Imagine que você compra R$ 1.000 de uma ação e ela sobe 40%. Animado, você coloca mais R$ 9.000. No ano seguinte, ela cai 25%. Você aplicou R$ 10.000 e tem R$ 7.800.</p>
+      <table class="explica-tab"><tbody>
+        <tr><th class="esq">Retorno sobre o que aplicou</th><td class="baixa">−22%</td><td class="esq">Perdeu R$ 2.200 de R$ 10.000.</td></tr>
+        <tr><th class="esq">Por cotas</th><td class="alta">+5%</td><td class="esq">A ação subiu 40% e caiu 25%: 1,40 × 0,75 = 1,05. Não liga para o tamanho dos aportes.</td></tr>
+        <tr><th class="esq">TIR</th><td class="baixa">−20% ao ano</td><td class="esq">O dinheiro grande entrou bem na hora da queda, e ela conta isso.</td></tr></tbody></table>
+      <p>Nenhum dos três está errado: cada um responde uma pergunta. Olhe os três juntos antes de concluir que vai bem ou mal.</p></details>`;
+}
+
+/* ---------- risco: o quanto a carteira balança, a maior queda e o retorno pelo risco ---------- */
+function medidasRisco(serie, de, ate) {
+  const pts = serie.filter((p) => (p.d ?? p[0]) >= de && (p.d ?? p[0]) <= ate).map((p) => p.cota ?? p[1]).filter((v) => v > 0);
+  if (pts.length < 40) return null;
+  const r = []; for (let i = 1; i < pts.length; i++) r.push(pts[i] / pts[i - 1] - 1);
+  const media = r.reduce((s, x) => s + x, 0) / r.length;
+  const vol = Math.sqrt(r.reduce((s, x) => s + (x - media) ** 2, 0) / (r.length - 1)) * Math.sqrt(252);
+  let topo = pts[0], queda = 0;
+  for (const v of pts) { topo = Math.max(topo, v); queda = Math.min(queda, v / topo - 1); }
+  const total = pts.at(-1) / pts[0] - 1, anos = Math.max((Date.parse(ate) - Date.parse(de)) / 31557600000, 1 / 12);
+  return { vol, queda, anual: Math.pow(1 + total, 1 / anos) - 1, anos };
+}
+function blocoRisco(cotas, series, de, ate) {
+  const eu = medidasRisco(cotas, de, ate);
+  if (!eu) return `<p class="fraco" style="margin:0">As medidas de risco aparecem com pelo menos dois meses de carteira no período escolhido.</p>`;
+  const ibov = series.ibov?.length ? medidasRisco(series.ibov, de, ate) : null;
+  const cdi = series.cdi?.length ? retornoNoPeriodo(series.cdi, de, ate) : null;
+  const cdiAnual = cdi === null ? null : Math.pow(1 + cdi, 1 / eu.anos) - 1;
+  const sharpe = cdiAnual === null || !eu.vol ? null : (eu.anual - cdiAnual) / eu.vol;
+  const comp = (v, ref, menorMelhor) => ref === null || ref === undefined ? "" : `<em class="${(menorMelhor ? v <= ref : v >= ref) ? "alta" : "baixa"}">Ibovespa: ${pct(ref, 1)}</em>`;
+  const leSharpe = sharpe === null ? "" : sharpe >= 1 ? "Ótimo: ganhou bem mais que o CDI pelo risco que correu." : sharpe >= 0.5 ? "Bom: o risco está sendo pago." : sharpe >= 0 ? "Fraco: o risco rendeu pouco acima do CDI." : "Abaixo do CDI: correu risco e ganhou menos que a renda fixa.";
+  return `<div class="cartoes c3">
+      <div><span>Quanto a carteira balança</span><strong>${pct(eu.vol, 1)} ao ano</strong>${comp(eu.vol, ibov?.vol, true)}<p>Volatilidade: o tamanho típico das subidas e descidas. Quanto menor, mais tranquila a carteira.</p></div>
+      <div><span>Maior queda no período</span><strong class="${eu.queda < 0 ? "baixa" : ""}">${pct(eu.queda, 1, true)}</strong>${comp(eu.queda, ibov?.queda, false)}<p>A maior distância entre um topo e o fundo seguinte. É o quanto você precisou aguentar ver no vermelho.</p></div>
+      <div><span>Retorno pelo risco</span><strong>${sharpe === null ? "–" : nf(2).format(sharpe)}</strong><p>Índice de Sharpe: quanto a carteira rendeu acima do CDI para cada ponto de risco. ${leSharpe}</p></div>
+    </div>`;
+}
+
+/* ---------- o que mais somou e o que mais tirou no período ---------- */
+async function contribuicoes(c, provs, de, ate) {
+  const vesp = new Date(Date.parse(de) - 864e5).toISOString().slice(0, 10);
+  const tickers = [...new Set(c.lancamentos.map((l) => l.ticker))].filter((t) => S.porTicker[t]);
+  const out = [];
+  await Promise.all(tickers.map(async (t) => {
+    let precos; try { precos = (await detalhe(t)).precos; } catch (e) { return; }
+    if (!precos?.length) return;
+    const pIni = valorAte(precos, vesp), pFim = valorAte(precos, ate);
+    const vIni = pIni ? qtdEm(c, t, vesp) * pIni : 0, vFim = pFim ? qtdEm(c, t, ate) * pFim : 0;
+    let fluxo = 0;
+    for (const l of c.lancamentos) if (l.ticker === t && l.data > vesp && l.data <= ate && (l.tipo === "C" || l.tipo === "V"))
+      fluxo += (l.tipo === "C" ? 1 : -1) * (l.qtd * (l.preco || 0)) + (+l.taxa || 0);
+    const prov = provs.filter((p) => p.ticker === t && p.recebido && p.pagamento >= de && p.pagamento <= ate).reduce((s, p) => s + p.total, 0);
+    const v = vFim - vIni - fluxo + prov;
+    if (Math.abs(v) >= 0.01) out.push({ t, v, prov });
+  }));
+  return out.sort((a, b) => b.v - a.v);
+}
+function blocoPesos(lista) {
+  if (!lista.length) return `<p class="fraco" style="margin:0">Nada mudou de valor no período.</p>`;
+  const max = Math.max(...lista.map((x) => Math.abs(x.v)));
+  const linha = (x) => `<div><a class="tk" href="#ativo-${x.t}">${x.t}</a><i><b class="${x.v >= 0 ? "pos" : "neg"}" style="width:${(Math.abs(x.v) / max * 100).toFixed(1)}%"></b></i><em class="${cls(x.v)}">${x.v >= 0 ? "+" : "−"}${brl(Math.abs(x.v))}</em></div>`;
+  const sobe = lista.filter((x) => x.v > 0).slice(0, 5), desce = lista.filter((x) => x.v < 0).reverse().slice(0, 5);
+  return `<div class="pesos"><div><h4>Mais somaram</h4>${sobe.length ? sobe.map(linha).join("") : `<p class="fraco">Nenhum ativo somou.</p>`}</div>
+    <div><h4>Mais tiraram</h4>${desce.length ? desce.map(linha).join("") : `<p class="fraco">Nenhum ativo tirou.</p>`}</div></div>
+    <p class="fraco" style="margin:10px 0 0">Em reais: variação da cotação mais proventos recebidos no período, já tirando o que entrou em compras e saiu em vendas.</p>`;
+}
+
+/* ---------- como chegamos no preço médio: cada passo da conta, aberto ---------- */
+function abrirCalculoPM(c, t, provs) {
+  const passos = [];
+  let qtd = 0, custo = 0, realizado = 0;
+  for (const l of comEventos(c)) {
+    if (l.ticker !== t) continue;
+    const taxa = +l.taxa || 0;
+    let efeito = "";
+    if (l.tipo === "A") {
+      if (!qtd) continue;
+      custo = Math.max(custo - l.total, 0);
+      efeito = `O fundo devolveu ${brl(l.total)} do capital: não é rendimento, abate o custo`;
+    } else if (l.tipo === "C" || l.tipo === "B") {
+      custo += l.qtd * (l.preco || 0) + taxa; qtd += l.qtd;
+      efeito = l.tipo === "C" ? "Soma a quantidade e o valor pago" + (taxa ? " com as taxas" : "") : (l.preco ? "Entra com o custo informado pela empresa" : "Só aumenta a quantidade");
+    } else if (l.tipo === "G") {
+      qtd = Math.max(qtd - l.qtd, 0); if (!qtd) custo = 0;
+      efeito = "Só diminui a quantidade; o custo total fica";
+    } else {
+      const pm = qtd ? custo / qtd : 0, q = Math.min(l.qtd, qtd);
+      realizado += q * (l.preco - pm) - taxa; custo -= q * pm; qtd -= q;
+      efeito = `Venda não muda o preço médio. ${q * (l.preco - pm) - taxa >= 0 ? "Lucro" : "Prejuízo"} de ${brl(Math.abs(q * (l.preco - pm) - taxa))}`;
+    }
+    qtd = Math.round(qtd * 1e6) / 1e6;
+    passos.push({ l, qtd, custo, pm: qtd ? custo / qtd : 0, efeito });
+  }
+  const recebido = provs.filter((p) => p.ticker === t && p.recebido && !p.amort).reduce((s, p) => s + p.total, 0);
+  const pm = qtd ? custo / qtd : 0, pmAjust = qtd ? (custo - recebido) / qtd : 0;
+  let dlg = $("#dlg-pm");
+  if (!dlg) { document.body.insertAdjacentHTML("beforeend", `<dialog id="dlg-pm" class="largo"><form method="dialog"><div id="pm-corpo"></div><footer><button class="btn primario" value="ok">Fechar</button></footer></form></dialog>`); dlg = $("#dlg-pm"); }
+  $("#pm-corpo").innerHTML = `<h2 style="margin:0">Como chegamos no preço médio de ${esc(t)}</h2>
+    <p class="sutil" style="margin:6px 0 12px">Cada lançamento desta carteira, na ordem, e o que ele fez com a conta. Confira com as suas notas de corretagem.</p>
+    <div class="rolagem" style="max-height:46vh"><table class="tab-pm"><thead><tr><th class="esq">Data</th><th class="esq">Operação</th><th>Qtd.</th><th>Preço</th><th>Fica com</th><th>Custo total</th><th>Preço médio</th></tr></thead><tbody>
+      ${passos.map((p) => `<tr><td class="esq">${dataBR(p.l.data)}</td><td class="esq">${esc(nomeLanc(p.l))}<small>${esc(p.efeito)}</small></td>
+        <td>${p.l.tipo === "A" ? "–" : (p.l.tipo === "C" || p.l.tipo === "B" ? "+" : "−") + qtdF(p.l.qtd)}</td><td>${p.l.tipo === "A" ? "−" + brl(p.l.total) : p.l.tipo === "G" ? "–" : brl(p.l.preco)}${+p.l.taxa ? `<small>+ ${brl(+p.l.taxa)} de taxas</small>` : ""}</td>
+        <td>${qtdF(p.qtd)}</td><td>${brl(p.custo)}</td><td><b>${p.qtd ? brl(p.pm) : "–"}</b></td></tr>`).join("")}</tbody></table></div>
+    <div class="pm-fim">
+      <div><span>Preço médio</span><strong>${qtd ? brl(pm) : "–"}</strong><small>${brl(custo)} ÷ ${qtdF(qtd)}</small></div>
+      <div><span>Descontando os proventos</span><strong>${qtd && recebido ? brl(pmAjust) : "–"}</strong><small>${recebido ? `${brl(recebido)} recebidos, ${brl(recebido / (qtd || 1))} por ${classe(S.porTicker[t]?.tipo).unidade.replace(/s$/, "")}` : "Nenhum provento recebido ainda"}</small></div>
+      <div><span>Lucro em vendas</span><strong class="${cls(realizado)}">${brl(realizado)}</strong><small>Já realizado, fora do preço médio</small></div></div>
+    <p class="fraco" style="margin:10px 0 0">Regras: a compra soma quantidade e custo (com as taxas, se você lançou); a venda tira a quantidade pelo preço médio e não o muda; desdobramento e grupamento só mudam a quantidade; bonificação entra pelo custo que a empresa informa; amortização de fundo abate o custo.</p>`;
+  dlg.showModal();
+}
+
+/* ---------- posições encerradas: tudo que já foi vendido por completo ---------- */
+function posicoesEncerradas(c, provs) {
+  const ciclos = [], aberto = {};
+  for (const l of comEventos(c)) {
+    const z = aberto[l.ticker] ??= { ticker: l.ticker, ini: l.data, qtd: 0, custo: 0, comprado: 0, vendido: 0, resultado: 0 };
+    const taxa = +l.taxa || 0;
+    if (l.tipo === "C" || l.tipo === "B") { if (!z.qtd && !z.comprado) z.ini = l.data; z.custo += l.qtd * (l.preco || 0) + taxa; z.qtd += l.qtd; if (l.tipo === "C") z.comprado += l.qtd * (l.preco || 0) + taxa; }
+    else if (l.tipo === "A") { if (z.qtd) z.custo = Math.max(z.custo - l.total, 0); }
+    else if (l.tipo === "G") { z.qtd = Math.max(z.qtd - l.qtd, 0); if (!z.qtd) z.custo = 0; }
+    else {
+      const pm = z.qtd ? z.custo / z.qtd : 0, q = Math.min(l.qtd, z.qtd);
+      z.resultado += q * (l.preco - pm) - taxa; z.vendido += q * l.preco - taxa; z.custo -= q * pm; z.qtd = Math.round((z.qtd - q) * 1e6) / 1e6;
+    }
+    if ((l.tipo === "V" || l.tipo === "G") && z.qtd <= 0 && z.comprado) {
+      const recebido = provs.filter((p) => p.ticker === l.ticker && !p.amort && p.data_com >= z.ini && p.data_com <= l.data).reduce((s, p) => s + p.total, 0);
+      ciclos.push({ ...z, fim: l.data, proventos: recebido, total: z.resultado + recebido });
+      delete aberto[l.ticker];
+    }
+  }
+  return ciclos.sort((a, b) => b.fim.localeCompare(a.fim));
+}
+function blocoEncerradas(lista) {
+  if (!lista.length) return "";
+  const soma = (f) => lista.reduce((s, x) => s + f(x), 0);
+  const total = soma((x) => x.total), ordem = [...lista].sort((a, b) => b.total - a.total);
+  const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const prazo = (n) => n < 60 ? `${n} dias` : n < 730 ? `${Math.round(n / 30.4)} meses` : `${nf(1).format(n / 365.25)} anos`;
+  return `<div class="painel"><div class="cabeca" style="margin-bottom:10px"><div><h2 style="margin:0">Posições encerradas</h2>
+      <p class="fraco" style="margin:4px 0 0">Ativos que você vendeu por completo: o que ganhou ou perdeu na venda mais os proventos do período em que teve.</p></div></div>
+    <div class="numeros" style="margin-bottom:14px">
+      <div><span>Encerradas</span><strong>${lista.length}</strong></div>
+      <div><span>Resultado com proventos</span><strong class="${cls(total)}">${brl(total)}</strong></div>
+      <div><span>Melhor</span><strong class="${cls(ordem[0].total)}">${ordem[0].ticker}</strong><small class="${cls(ordem[0].total)}">${brl(ordem[0].total)}</small></div>
+      <div><span>Pior</span><strong class="${cls(ordem.at(-1).total)}">${ordem.at(-1).ticker}</strong><small class="${cls(ordem.at(-1).total)}">${brl(ordem.at(-1).total)}</small></div></div>
+    <div class="rolagem" style="max-height:360px"><table><thead><tr><th class="esq">Ativo</th><th>De</th><th>Até</th><th>Prazo</th><th>Comprado</th><th>Vendido</th><th>Na venda</th><th>Proventos</th><th>Resultado</th></tr></thead>
+    <tbody>${lista.map((x) => `<tr><td class="esq"><a class="tk" href="#ativo-${x.ticker}">${x.ticker}</a></td><td>${dataBR(x.ini)}</td><td>${dataBR(x.fim)}</td><td>${prazo(dias(x.ini, x.fim))}</td>
+      <td>${brl(x.comprado)}</td><td>${brl(x.vendido)}</td><td class="${cls(x.resultado)}">${brl(x.resultado)}</td><td class="ouro">${x.proventos ? brl(x.proventos) : "–"}</td>
+      <td class="${cls(x.total)}"><b>${pct(x.comprado ? x.total / x.comprado : null, 1, true)}</b><small style="display:block">${brl(x.total)}</small></td></tr>`).join("")}</tbody></table></div></div>`;
+}
+
+/* ---------- compras e vendas por mês: o giro da carteira ---------- */
+function blocoGiro(c) {
+  const meses = {};
+  for (const l of c.lancamentos) {
+    if (l.tipo !== "C" && l.tipo !== "V") continue;
+    const m = meses[l.data.slice(0, 7)] ??= { c: 0, v: 0 };
+    m[l.tipo === "C" ? "c" : "v"] += l.qtd * (l.preco || 0);
+  }
+  const chaves = Object.keys(meses).sort();
+  if (!chaves.length) return "";
+  // últimos 24 meses, com os meses sem operação no meio
+  const ult = hojeISO().slice(0, 7) > chaves.at(-1) ? hojeISO().slice(0, 7) : chaves.at(-1), lista = [];
+  let [a, m] = ult.split("-").map(Number);
+  for (let i = 0; i < 24; i++) { const k = `${a}-${String(m).padStart(2, "0")}`; if (k < chaves[0]) break; lista.unshift([k, meses[k] || { c: 0, v: 0 }]); if (--m === 0) { m = 12; a--; } }
+  const max = Math.max(...lista.map(([, x]) => Math.max(x.c, x.v)), 1);
+  const doze = lista.slice(-12), soma = (f) => doze.reduce((s, [, x]) => s + f(x), 0);
+  const comprou = soma((x) => x.c), vendeu = soma((x) => x.v);
+  return `<div class="painel"><div class="cabeca" style="margin-bottom:8px"><div><h2 style="margin:0">Compras e vendas por mês</h2>
+      <p class="fraco" style="margin:4px 0 0">Nos últimos 12 meses você comprou <b>${brl(comprou)}</b> e vendeu <b>${brl(vendeu)}</b>. Muita venda para comprar outra coisa pode ser sinal de que a carteira está girando demais.</p></div>
+      <div class="legenda"><span><i style="background:var(--verde)"></i>Compras</span><span><i style="background:var(--queda)"></i>Vendas</span></div></div>
+    <div class="giro">${lista.map(([k, x]) => `<div title="${MESES_CURTOS[+k.slice(5) - 1]}/${k.slice(0, 4)}: comprou ${brl(x.c)}, vendeu ${brl(x.v)}">
+      <span><b class="c" style="height:${(x.c / max * 100).toFixed(1)}%"></b><b class="v" style="height:${(x.v / max * 100).toFixed(1)}%"></b></span>
+      <em${k.slice(5) === "01" || k === lista[0][0] ? ` class="marco">${MESES_CURTOS[+k.slice(5) - 1]}<br>${k.slice(2, 4)}` : `>${MESES_CURTOS[+k.slice(5) - 1]}`}</em></div>`).join("")}</div></div>`;
+}
+
+/* ---------- exposição real: ETF de renda fixa conta como renda fixa, ETF de fora e BDR como exterior ---------- */
+const ETF_RF = new Set("LFTB11 LFTS11 IMAB11 IMBB11 B5P211 B5MB11 IRFM11 FIXA11 IB5M11 DEBB11 CDII11 ISNT11 ISTT11 ISNN11 ISEN11 KDIF11 JURO11 CPDI11 IFRI11 BINC11 IDKA11 SELI11 NTNS11 XFIX11X".split(" "));
+const ETF_CRIPTO = new Set("HASH11 BITH11 ETHE11 QBTC11 QETH11 HODL11 COIN11 BITI11 NFTS11 DEFI11 WEB311 SOLH11 XRPH11 CRPT11 QSOL11 BTCI11".split(" "));
+function exposicao(t) {
+  const a = S.porTicker[t]; const tipo = a?.tipo;
+  if (tipo === "acao") return "Ações";
+  if (tipo === "fii") return "Fundos imobiliários";
+  if (tipo === "fiagro") return "Fiagros";
+  if (tipo === "bdr") return "Exterior";
+  if (tipo === "etf") {
+    const n = String(a.n || "").toUpperCase();
+    if (ETF_CRIPTO.has(t) || /BITCOIN|ETHER|CRIPT|HODL|\bBTC\b|SOLANA/.test(n)) return "Cripto";
+    if (ETF_RF.has(t) || /\bIMA|IRF|LFT|TESOURO|SELIC|\bCDI|DEBENT|ISENTO|RENDA FIXA|IDKA|\bIB5|FIXA|CREDITO/.test(n)) return "Renda fixa";
+    if (/SP500|\bSPX|NASDAQ|S&P|WRLD|WORLD|ACWI|MSCI|\bUSA?\b|EUA|EUROPA|CHINA|CHIP|TECH|QQQ|MUND|GLOBAL|DOLAR|\bUSD|OURO|GOLD|IVVB/.test(n + " " + t)) return "Exterior";
+    return "ETFs de ações";
+  }
+  return "Outros";
+}
+
+/* ---------- proventos: médias, yield sobre o que você pagou, escadinha e quem mais pagou ---------- */
+const liquidoProv = (p) => /jcp|juros/i.test(p.tipo || "") ? p.total * 0.85 : p.total;
+function proventosPorMes(provs, meses = 24) {
+  const hoje = hojeISO().slice(0, 7), mapa = {};
+  for (const p of provs) { if (p.amort || !p.pagamento) continue; const k = p.pagamento.slice(0, 7); const m = mapa[k] ??= { r: 0, f: 0 }; m[p.recebido ? "r" : "f"] += p.total; }
+  const [ha, hm] = hoje.split("-").map(Number), teto = `${hm > 8 ? ha + 1 : ha}-${String((hm + 3) % 12 + 1).padStart(2, "0")}`;   // até 4 meses à frente
+  const maior = Object.keys(mapa).sort().filter((k) => k <= teto).at(-1) || hoje;
+  const fim = maior > hoje ? maior : hoje;
+  const out = []; let [a, m] = fim.split("-").map(Number);
+  const ini = Object.keys(mapa).sort()[0] || hoje;
+  for (let i = 0; i < meses; i++) { const k = `${a}-${String(m).padStart(2, "0")}`; if (k < ini && out.length) break; out.unshift([k, mapa[k] || { r: 0, f: 0 }]); if (--m === 0) { m = 12; a--; } }
+  return out;
+}
+function blocoProventosMes(lista) {
+  const max = Math.max(...lista.map(([, x]) => x.r + x.f), 1);
+  return `<div class="giro prov-mes">${lista.map(([k, x]) => `<div title="${MESES_CURTOS[+k.slice(5) - 1]}/${k.slice(0, 4)}: ${x.r ? brl(x.r) + " recebidos" : ""}${x.r && x.f ? ", " : ""}${x.f ? brl(x.f) + " a receber" : ""}${!x.r && !x.f ? "nada" : ""}">
+      <span><b class="r" style="height:${(x.r / max * 100).toFixed(1)}%"></b>${x.f ? `<b class="f" style="height:${(x.f / max * 100).toFixed(1)}%"></b>` : ""}</span>
+      <em${k.slice(5) === "01" || k === lista[0][0] ? ` class="marco">${MESES_CURTOS[+k.slice(5) - 1]}<br>${k.slice(2, 4)}` : `>${MESES_CURTOS[+k.slice(5) - 1]}`}</em></div>`).join("")}</div>
+    <div class="legenda" style="margin-top:8px"><span><i style="background:var(--ouro)"></i>Recebido</span><span><i style="background:var(--ouro-claro);border:1px dashed var(--ouro)"></i>A receber</span></div>`;
+}
+
+/* ---------- plano de alocação: meta por classe e por ativo, faixa de tolerância e onde aportar ---------- */
+const FAIXAS_PLANO = { apertada: ["Apertada", 0.2], media: ["Média", 0.35], folgada: ["Folgada (metade e o dobro)", 1] };
+function faixaDe(meta, tipo) {
+  const f = FAIXAS_PLANO[tipo]?.[1] ?? 0.35;
+  return f === 1 ? [meta / 2, Math.min(meta * 2, 1)] : [meta * (1 - f), Math.min(meta * (1 + f), 1)];
+}
+function planoDe(escopo) {
+  if (escopo === "todas") return (S.estado.planoGeral ??= null);
+  return S.estado.carteiras.find((c) => c.id === escopo)?.plano || null;
+}
+function gravarPlano(escopo, plano) {
+  if (escopo === "todas") S.estado.planoGeral = plano;
+  else { const c = S.estado.carteiras.find((x) => x.id === escopo); if (c) c.plano = plano; }
+  salvar();
+}
+function blocoPlano(escopo, av) {
+  const plano = planoDe(escopo);
+  const grupos = {}; av.pos.forEach((p) => { const k = exposicao(p.ticker); grupos[k] = (grupos[k] || 0) + p.peso; });
+  if (!plano) return `<div class="painel" id="plano"><h2>Plano de alocação</h2>
+      <p class="sutil" style="margin:0 0 12px">Diga quanto quer em cada classe (e, se quiser, em cada ativo). O Milhão mostra o que está fora da faixa e para onde mandar o próximo aporte, sem precisar vender nada.</p>
+      <div class="acoes"><button class="btn primario" id="plano-montar">Montar meu plano</button></div></div>`;
+  const linhas = (metas, atual, total) => Object.keys({ ...metas, ...atual }).map((k) => {
+    const meta = (metas[k] || 0) / 100, hoje = atual[k] || 0, [lo, hi] = faixaDe(meta, plano.faixa);
+    const sit = !meta && hoje ? "fora" : hoje < lo - 1e-9 ? "abaixo" : hoje > hi + 1e-9 ? "acima" : "dentro";
+    return { k, meta, hoje, lo, hi, sit, falta: (meta - hoje) * total };
+  }).sort((a, b) => b.meta - a.meta || b.hoje - a.hoje);
+  const tabela = (ls) => `<div class="rolagem"><table class="tab-plano"><thead><tr><th class="esq"></th><th>Meta</th><th>Hoje</th><th>Faixa</th><th class="esq">Situação</th><th>Para chegar na meta</th></tr></thead><tbody>
+    ${ls.map((l) => `<tr><td class="esq">${S.porTicker[l.k] ? `<a class="tk" href="#ativo-${l.k}">${l.k}</a>` : esc(l.k)}</td><td>${pct(l.meta, 0)}</td>
+      <td><div class="plano-barra"><i style="left:${(l.lo * 100).toFixed(1)}%;width:${((l.hi - l.lo) * 100).toFixed(1)}%"></i><b style="left:${Math.min(l.hoje * 100, 100).toFixed(1)}%"></b></div>${pct(l.hoje, 1)}</td>
+      <td>${l.meta ? `${pct(l.lo, 0)} a ${pct(l.hi, 0)}` : "–"}</td>
+      <td class="esq"><span class="selo-meta ${l.sit === "dentro" ? "ok" : "alerta"}">${{ dentro: "Dentro da faixa", abaixo: "Abaixo", acima: "Acima", fora: "Fora do plano" }[l.sit]}</span></td>
+      <td class="${l.falta > 0 ? "alta" : ""}">${Math.abs(l.falta) < 1 ? "–" : l.falta > 0 ? "+" + brl(l.falta) : "−" + brl(-l.falta)}</td></tr>`).join("")}</tbody></table></div>`;
+  const lsClasse = linhas(plano.classes || {}, grupos, av.total);
+  const pesosAtivos = Object.fromEntries(av.pos.map((p) => [p.ticker, p.peso]));
+  const temAtivos = plano.ativos && Object.values(plano.ativos).some((v) => v > 0);
+  const lsAtivo = temAtivos ? linhas(plano.ativos, pesosAtivos, av.total) : [];
+  return `<div class="painel" id="plano"><div class="cabeca" style="margin-bottom:8px"><div><h2 style="margin:0">Plano de alocação</h2>
+      <p class="fraco" style="margin:4px 0 0">Faixa ${FAIXAS_PLANO[plano.faixa]?.[0].toLowerCase() || "média"}: enquanto a classe fica dentro da faixa, não precisa mexer. Fora dela, ajuste com os próximos aportes.</p></div>
+      <button class="btn" id="plano-montar">Editar plano</button></div>
+    <h3 style="margin:8px 0">Por classe</h3>${tabela(lsClasse)}
+    ${temAtivos ? `<h3 style="margin:18px 0 8px">Por ativo</h3>${tabela(lsAtivo)}` : ""}
+    <div class="aporte"><h3 style="margin:18px 0 8px">Onde aportar</h3>
+      <form id="f-aporte" class="aporte-form"><label class="campo">Quanto você vai investir agora (R$)<input type="number" name="v" min="0" step="50" value="${plano.ultimoAporte || 1000}"></label></form>
+      <div id="r-aporte"></div></div></div>`;
+}
+// divide o aporte entre o que está mais abaixo da meta, sem vender nada
+function dividirAporte(metas, atual, total, aporte) {
+  const novo = total + aporte;
+  const faltas = Object.keys(metas).map((k) => ({ k, f: Math.max((metas[k] / 100) * novo - (atual[k] || 0) * total, 0) })).filter((x) => x.f > 0);
+  const soma = faltas.reduce((s, x) => s + x.f, 0);
+  if (!soma || !aporte) return [];
+  const fator = Math.min(aporte / soma, 1);
+  return faltas.map((x) => ({ k: x.k, v: x.f * fator })).filter((x) => x.v >= 1).sort((a, b) => b.v - a.v);
+}
+function ligarPlano(el, escopo, av) {
+  const plano = planoDe(escopo);
+  $("#plano-montar", el)?.addEventListener("click", () => editarPlano(escopo, av));
+  const f = $("#f-aporte", el); if (!f || !plano) return;
+  const grupos = {}; av.pos.forEach((p) => { const k = exposicao(p.ticker); grupos[k] = (grupos[k] || 0) + p.peso; });
+  const temAtivos = plano.ativos && Object.values(plano.ativos).some((v) => v > 0);
+  const calc = () => {
+    const v = Math.max(+f.v.value || 0, 0); plano.ultimoAporte = v;
+    const porClasse = dividirAporte(plano.classes || {}, grupos, av.total, v);
+    const porAtivo = temAtivos ? dividirAporte(plano.ativos, Object.fromEntries(av.pos.map((p) => [p.ticker, p.peso])), av.total, v) : [];
+    const lista = (ls) => ls.length ? `<ul class="av-lista ideia">${ls.map((x) => `<li><b>${S.porTicker[x.k] ? `<a href="#ativo-${x.k}">${x.k}</a>` : esc(x.k)}</b>: ${brl(x.v)}</li>`).join("")}</ul>` : `<p class="fraco" style="margin:0">Tudo está na meta ou acima: o aporte pode seguir a proporção do plano.</p>`;
+    $("#r-aporte", el).innerHTML = `<div class="grade av-duas" style="margin-top:4px"><div><h4 class="aporte-tit">Por classe</h4>${lista(porClasse)}</div>${temAtivos ? `<div><h4 class="aporte-tit">Por ativo</h4>${lista(porAtivo)}</div>` : ""}</div>
+      <p class="fraco" style="margin:10px 0 0">Conta de rebalanceamento: manda o dinheiro para o que está mais longe da meta. Não é indicação de compra: a escolha do ativo é sua.</p>`;
+  };
+  f.oninput = () => { calc(); clearTimeout(ligarPlano.t); ligarPlano.t = setTimeout(salvar, 800); };
+  calc();
+}
+function editarPlano(escopo, av) {
+  const plano = planoDe(escopo) || {};
+  const grupos = {}; av.pos.forEach((p) => { const k = exposicao(p.ticker); grupos[k] = (grupos[k] || 0) + p.peso; });
+  const classes = [...new Set([...Object.keys(grupos), "Ações", "Fundos imobiliários", "Renda fixa", "Exterior", "Cripto"])];
+  const metaC = plano.classes || Object.fromEntries(Object.entries(grupos).map(([k, v]) => [k, Math.round(v * 100)]));
+  const metaA = plano.ativos || {};
+  let dlg = $("#dlg-plano");
+  if (!dlg) { document.body.insertAdjacentHTML("beforeend", `<dialog id="dlg-plano" class="largo"><form method="dialog" id="form-plano"></form></dialog>`); dlg = $("#dlg-plano"); }
+  const f = $("#form-plano");
+  const campo = (grupo, k, v) => `<label class="plano-campo"><span>${esc(k)}</span><input type="number" min="0" max="100" step="1" data-g="${grupo}" data-k="${esc(k)}" value="${v || ""}" placeholder="0"><em>%</em></label>`;
+  f.innerHTML = `<h2>Plano de alocação</h2>
+    <p class="sutil" style="margin:-6px 0 0">Coloque a porcentagem que você quer em cada classe. A soma precisa dar 100%.</p>
+    <div class="plano-campos">${classes.map((k) => campo("c", k, metaC[k])).join("")}</div><p class="fraco" id="soma-c"></p>
+    <details ${Object.keys(metaA).length ? "open" : ""}><summary class="plano-sum">Metas por ativo (opcional)</summary>
+      <p class="fraco" style="margin:6px 0">Deixe em branco para não usar. <button type="button" class="btn texto" id="peso-igual">Dividir igual entre todos</button></p>
+      <div class="plano-campos">${av.pos.map((p) => campo("a", p.ticker, metaA[p.ticker])).join("")}</div><p class="fraco" id="soma-a"></p></details>
+    <label class="campo">Faixa de tolerância<select name="faixa">${Object.entries(FAIXAS_PLANO).map(([k, [n]]) => `<option value="${k}" ${(plano.faixa || "media") === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+    <p class="fraco" style="margin:-6px 0 0">Na média, uma meta de 20% aceita de 13% a 27% antes de pedir ajuste. Na folgada, de 10% a 40%.</p>
+    <footer>${planoDe(escopo) ? `<button class="btn texto perigo" value="apagar" formnovalidate style="margin-right:auto">Apagar plano</button>` : ""}<button class="btn" value="cancelar" formnovalidate>Cancelar</button><button class="btn primario" value="salvar">Salvar plano</button></footer>`;
+  const somas = () => {
+    for (const g of ["c", "a"]) {
+      const s = $$(`input[data-g="${g}"]`, f).reduce((t, i) => t + (+i.value || 0), 0);
+      const el = $("#soma-" + g, f); if (!el) continue;
+      el.textContent = g === "a" && !s ? "" : `Soma: ${nf(0).format(s)}%${Math.abs(s - 100) > 0.5 ? " (precisa dar 100%)" : ""}`;
+      el.className = Math.abs(s - 100) > 0.5 && (g === "c" || s) ? "baixa" : "fraco";
+    }
+  };
+  f.oninput = somas; somas();
+  $("#peso-igual", f).onclick = () => { const ins = $$('input[data-g="a"]', f), v = Math.floor(100 / ins.length); ins.forEach((i, n) => i.value = n < 100 - v * ins.length ? v + 1 : v); somas(); };
+  dlg.returnValue = ""; dlg.showModal();
+  dlg.onclose = () => {
+    if (dlg.returnValue === "apagar") { gravarPlano(escopo, null); render(); return; }
+    if (dlg.returnValue !== "salvar") return;
+    const ler = (g) => Object.fromEntries($$(`input[data-g="${g}"]`, f).filter((i) => +i.value > 0).map((i) => [i.dataset.k, +i.value]));
+    const c = ler("c"), a = ler("a"), sc = Object.values(c).reduce((s, v) => s + v, 0), sa = Object.values(a).reduce((s, v) => s + v, 0);
+    if (Math.abs(sc - 100) > 0.5) { aviso("As metas por classe precisam somar 100%"); setTimeout(() => editarPlano(escopo, av), 50); return; }
+    if (sa && Math.abs(sa - 100) > 0.5) { aviso("As metas por ativo precisam somar 100%"); setTimeout(() => editarPlano(escopo, av), 50); return; }
+    gravarPlano(escopo, { classes: c, ativos: sa ? a : null, faixa: f.faixa.value, ultimoAporte: plano.ultimoAporte });
+    aviso("Plano salvo"); render();
+  };
+}
+
+/* ---------- explicação ao passar o mouse (ou tocar) em qualquer [data-dica] ---------- */
+const dica = (texto) => `<button type="button" class="dica" data-dica="${esc(texto)}" aria-label="O que é isso? ${esc(texto)}">?</button>`;
+(() => {
+  let caixa = null, dono = null;
+  const mostrar = (el) => {
+    caixa ??= document.body.appendChild(Object.assign(document.createElement("div"), { className: "dica-caixa", role: "tooltip" }));
+    dono = el; caixa.textContent = el.dataset.dica; caixa.classList.add("on");
+    const r = el.getBoundingClientRect(), w = Math.min(300, innerWidth - 24);
+    caixa.style.maxWidth = w + "px";
+    const cw = caixa.offsetWidth, ch = caixa.offsetHeight;
+    caixa.style.left = Math.max(12, Math.min(r.left + r.width / 2 - cw / 2, innerWidth - cw - 12)) + "px";
+    caixa.style.top = (r.top - ch - 8 < 8 ? r.bottom + 8 : r.top - ch - 8) + "px";
+  };
+  const esconder = () => { caixa?.classList.remove("on"); dono = null; };
+  document.addEventListener("pointerover", (e) => { const el = e.target.closest?.("[data-dica]"); if (el && e.pointerType === "mouse") mostrar(el); });
+  document.addEventListener("pointerout", (e) => { if (e.target.closest?.("[data-dica]") && e.pointerType === "mouse") esconder(); });
+  document.addEventListener("focusin", (e) => { if (e.target.matches?.("[data-dica]")) mostrar(e.target); });
+  document.addEventListener("focusout", (e) => { if (e.target.matches?.("[data-dica]")) esconder(); });
+  document.addEventListener("click", (e) => { const el = e.target.closest?.("[data-dica]"); if (el) { e.preventDefault(); dono === el ? esconder() : mostrar(el); } else esconder(); });
+  addEventListener("scroll", esconder, { passive: true });
+})();
+
+/* ---------- ajuda: tutorial em vídeo e guias curtos ---------- */
+const GUIAS = [
+  ["Trazer a carteira da B3", `<ol><li>Entre na Área do Investidor da B3 (investidor.b3.com.br) com o seu CPF.</li><li>Vá em <b>Extratos</b>, aba <b>Movimentação</b>, escolha o período desde a sua primeira compra e baixe em Excel.</li><li>No Milhão, abra a carteira e clique em <b>Importar da B3</b>. Pode mandar vários arquivos de uma vez (de anos diferentes, por exemplo).</li><li>Confira a prévia e confirme. Compras sem preço (subscrições, trocas de código) pedem o valor na própria prévia.</li></ol><p>A B3 guarda a movimentação desde novembro de 2019. O que você comprou antes disso entra pela planilha de <b>Posição</b> ou lançado à mão.</p>`],
+  ["Como o preço médio é calculado", `<p>Clique no preço médio de qualquer ativo na carteira para ver a conta passo a passo. As regras:</p><ul><li><b>Compra</b> soma a quantidade e o valor pago, mais as taxas da nota se você lançou.</li><li><b>Venda</b> tira a quantidade pelo preço médio. O preço médio não muda; a diferença vira lucro ou prejuízo.</li><li><b>Desdobramento e grupamento</b> só mudam a quantidade.</li><li><b>Bonificação</b> entra pelo custo que a empresa informa.</li><li><b>Amortização de fundo</b> é dinheiro devolvido: abate o custo e não conta como rendimento.</li></ul>`],
+  ["As três formas de ver o resultado", `<ul><li><b>Retorno sobre o que você aplicou</b>: quanto o seu dinheiro rendeu, somando cotação, vendas e proventos. Aportes grandes puxam esse número para perto de zero.</li><li><b>Rentabilidade por cotas</b>: o rendimento dos ativos, como se tudo tivesse sido aplicado de uma vez. É a que se compara com o CDI e o Ibovespa.</li><li><b>TIR</b>: leva em conta quando e quanto você aportou. Mostra se você comprou nas horas certas. É ao ano e exagera com menos de um ano de carteira.</li></ul><p>Os três respondem perguntas diferentes. Olhe juntos.</p>`],
+  ["Risco da carteira", `<ul><li><b>Volatilidade</b>: o tamanho típico das subidas e descidas, ao ano. Quanto menor, mais tranquila.</li><li><b>Maior queda</b>: a maior distância entre um topo e o fundo seguinte.</li><li><b>Sharpe</b>: quanto a carteira rendeu acima do CDI para cada ponto de risco. Acima de 0,5 é bom; abaixo de zero, a renda fixa teria rendido mais.</li></ul>`],
+  ["Plano de alocação e onde aportar", `<p>Na <b>Avaliação da carteira</b>, monte o seu plano: a porcentagem que quer em ações, fundos, renda fixa, exterior e cripto, e, se quiser, em cada ativo. A faixa de tolerância diz quando vale ajustar.</p><p>Em <b>Onde aportar</b>, digite quanto vai investir: o Milhão divide o valor entre o que está mais abaixo da meta, para reequilibrar sem vender nada.</p>`],
+  ["Proventos", `<ul><li><b>Yield sobre o que você pagou</b> (yield on cost): proventos dos últimos 12 meses sobre o seu preço médio.</li><li><b>JCP</b> chega com 15% de imposto retido; o Milhão mostra o líquido.</li><li><b>A escadinha</b> soma tudo que você já recebeu.</li><li>Amortizações aparecem à parte, como devolução de capital.</li></ul>`],
+  ["Preço justo e preço teto", `<p>Na página de cada ação, a aba <b>Preço justo</b> mostra cinco jeitos de estimar quanto ela vale: fluxo de caixa (ou dividendos, para bancos), Graham, Bazin, Peter Lynch e Bazin projetivo. O preço teto aplica a sua margem de segurança.</p><p>São estimativas com dados públicos, para estudo. Não são recomendação de compra ou venda.</p>`],
+  ["Imposto de Renda", `<p>No Milhão Ouro, a aba <b>Imposto de Renda</b> calcula o DARF de cada mês (com a isenção de R$ 20 mil em ações e a compensação de prejuízos), monta Bens e direitos com o texto pronto e separa os proventos por ficha da declaração. Lance as taxas das notas de corretagem para pagar menos imposto.</p>`],
+];
+rotas.ajuda = (el) => {
+  el.innerHTML = `<div class="cabeca"><div><h1>Ajuda</h1><p class="sutil" style="margin:6px 0 0">Um vídeo de 3 minutos com o Milhão inteiro e guias curtos para cada parte.</p></div></div>
+    <div class="painel ajuda-video"><h2>Tutorial em vídeo</h2>
+      <video controls preload="none" playsinline poster="videos/tutorial.jpg" src="videos/tutorial.mp4"></video>
+      <p class="fraco oculto" id="video-falta" style="margin:8px 0 0">O vídeo ainda não foi publicado. Enquanto isso, os guias abaixo explicam cada parte.</p></div>
+    <div class="painel"><h2>Guias</h2><div class="guias">${GUIAS.map(([t, c], i) => `<details ${i ? "" : "open"}><summary>${t}</summary><div>${c}</div></details>`).join("")}</div></div>
+    <div class="painel"><h2>Ainda com dúvida?</h2><p class="sutil" style="margin:0 0 12px">Conte para a gente o que não ficou claro. Cada mensagem é lida.</p><a class="btn primario" href="#reclame">Falar com o Milhão</a></div>`;
+  const v = $("video", el);
+  const falta = () => { v.remove(); $("#video-falta", el).classList.remove("oculto"); };
+  v.addEventListener("error", falta);
+  fetch("videos/tutorial.mp4", { method: "HEAD" }).then((r) => { if (!r.ok || !/video/.test(r.headers.get("content-type") || "")) falta(); }).catch(() => {});
+};
 
 /* ---------- calculadoras extras ---------- */
 function ferramentasExtras() {
