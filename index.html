@@ -521,6 +521,46 @@ html.tema-suave,html.tema-suave *,html.tema-suave *::before,html.tema-suave *::a
 .selo-meta{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--papel);color:var(--tinta-2);white-space:nowrap}
 .selo-meta.ok{background:var(--verde-claro);color:var(--verde)}
 .selo-meta.alerta{background:var(--ouro-claro);color:var(--ouro)}
+.av-escopo{margin:0 0 16px;flex-wrap:wrap}
+.av-topo{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.av-nota{--cor:var(--verde);width:148px;height:148px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cor) calc(var(--p) * 1%),var(--linha-2) 0)}
+.av-nota.alerta{--cor:var(--ouro)}.av-nota.ruim{--cor:var(--queda)}
+.av-nota > div{width:118px;height:118px;border-radius:50%;background:var(--branco);display:grid;place-content:center;text-align:center}
+.av-nota strong{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.av-nota span{font-size:13px;color:var(--tinta-2)}
+.av-resumo h2{margin:10px 0 4px}
+.av-resumo > p{margin:0 0 14px}
+.av-pilares{display:grid;gap:10px}
+.av-pilares > div{display:grid;grid-template-columns:170px 1fr 36px;gap:4px 12px;align-items:center}
+.av-pilares span{font-size:14px;font-weight:600}
+.av-pilares i,.av-barras i{display:block;height:8px;border-radius:99px;background:var(--linha-2);overflow:hidden}
+.av-pilares b,.av-barras b{display:block;height:100%;border-radius:99px;background:var(--verde)}
+.av-pilares b.meio{background:var(--ouro)}.av-pilares b.ruim{background:var(--queda)}
+.av-pilares em,.av-barras em{font-style:normal;font-weight:700;font-size:13.5px;text-align:right}
+.av-pilares small{grid-column:2 / 4;font-size:12.5px;color:var(--tinta-2);margin-top:-2px}
+.av-duas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.av-duas > .painel{margin:0}
+.av-lista{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.av-lista li{position:relative;padding-left:22px;line-height:1.45}
+.av-lista li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.av-lista.atencao li::before{background:var(--ouro)}
+.av-lista.ideia li::before{background:var(--tinta-2);border-radius:2px}
+.av-lista a{color:var(--verde);font-weight:600}
+.av-barras{display:grid;gap:9px}
+.av-barras > div{display:grid;grid-template-columns:minmax(0,190px) 1fr 44px;gap:12px;align-items:center;font-size:14px}
+.av-barras span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av-tabela td,.av-tabela th{white-space:nowrap}
+.av-tabela small{font-size:12px;font-weight:600;margin-left:4px}
+@media (max-width:760px){
+  .av-topo{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px}
+  .av-resumo{width:100%}
+  .av-pilares{text-align:left}
+  .av-pilares > div{grid-template-columns:120px 1fr 32px}
+  .av-pilares small{grid-column:1 / 4}
+  .av-duas{grid-template-columns:1fr}
+  .av-barras > div{grid-template-columns:minmax(0,120px) 1fr 40px}
+  .av-tabela .av-setor{display:none}
+}
 .meta-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .meta-num strong{font-size:30px;font-weight:800;letter-spacing:-.02em}
 .meta-num span{color:var(--tinta-2)}
@@ -1853,6 +1893,7 @@ const ICO = {
   busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
   analise: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v18M12 6v14M18 2v16"/><rect x="4" y="7" width="4" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="10" y="10" width="4" height="5" rx="1"/><rect x="16" y="5" width="4" height="9" rx="1" fill="currentColor" stroke="none"/></svg>',
   importar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+  avaliacao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><path d="M4 21h16"/></svg>',
   comparar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>',
   agenda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>',
   indicadores: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>',
@@ -2197,7 +2238,7 @@ function telaCarteiras() {
   $("#raiz").innerHTML = `<header class="barra-topo"><div class="barra-dentro">
       <a href="#carteiras" class="marca-link" aria-label="Milhão, tela inicial">${logoHTML("pequena")}</a>
       <nav class="servicos" aria-label="Serviços do Milhão">
-        ${servico("carteira", "Carteira")}${servico("consolidador", "Consolidador")}${servico("analise", "Análise")}${servico("proventos", "Proventos")}${servico("agenda", "Agenda")}${servico("explorar", "Ativos da bolsa")}${servico("comparar", "Comparar")}${servico("indicadores", "Indicadores")}${servico("ferramentas", "Ferramentas")}${servico("imposto", "Imposto de Renda")}${servico("importar", "Importar da B3")}
+        ${servico("carteira", "Carteira")}${servico("consolidador", "Consolidador")}${servico("analise", "Análise")}${servico("avaliacao", "Avaliação")}${servico("proventos", "Proventos")}${servico("agenda", "Agenda")}${servico("explorar", "Ativos da bolsa")}${servico("comparar", "Comparar")}${servico("indicadores", "Indicadores")}${servico("ferramentas", "Ferramentas")}${servico("imposto", "Imposto de Renda")}${servico("importar", "Importar da B3")}
       </nav>
       <div class="busca">${ICO.busca}
         <input type="search" id="busca" placeholder="Buscar ativo" aria-label="Buscar ativo" autocomplete="off">
@@ -2251,11 +2292,11 @@ function telaCarteiras() {
   // serviços da barra: os que dependem de uma carteira usam a última aberta (ou a primeira)
   $$("[data-servico]").forEach((a) => a.onclick = async (e) => {
     const r = a.dataset.servico;
-    if (!["carteira", "proventos", "importar", "analise"].includes(r)) return;
+    if (!["carteira", "proventos", "importar", "analise", "avaliacao"].includes(r)) return;
     e.preventDefault();
     if (!carteira()) {
       if (cs.length) { S.estado.ativa = cs[0].id; salvar(); }
-      else if (r !== "analise" && !(await criarCarteira())) return;
+      else if (r !== "analise" && r !== "avaliacao" && !(await criarCarteira())) return;
     }
     if (r === "importar") { ir("#carteira"); setTimeout(abrirImportacao, 0); }
     else ir("#" + r);
@@ -2286,7 +2327,7 @@ function moldura(rota) {
       <a href="#carteiras" class="marca-link" aria-label="Milhão, voltar para a tela inicial">${logoHTML("pequena")}</a>
       <button class="carteira-atual" id="trocar-carteira"><small>Carteira</small><strong>${esc(c?.nome || "Escolher")}</strong></button>
       <nav class="menu" aria-label="Principal">
-        ${item("carteira", "Carteira")}${item("consolidador", "Consolidador")}${item("analise", "Análise")}${item("proventos", "Proventos")}${item("metas", "Metas")}${item("agenda", "Agenda de dividendos")}${item("explorar", "Ativos da bolsa")}${item("comparar", "Comparar")}${item("indicadores", "Indicadores")}${item("ferramentas", "Ferramentas")}${item("imposto", "Imposto de Renda")}${item("comunidade", "Comunidade", !(ehOuro() || ehCriadorMilhao()))}${item("perfil", "Perfil")}
+        ${item("carteira", "Carteira")}${item("consolidador", "Consolidador")}${item("analise", "Análise")}${item("avaliacao", "Avaliação da carteira")}${item("proventos", "Proventos")}${item("metas", "Metas")}${item("agenda", "Agenda de dividendos")}${item("explorar", "Ativos da bolsa")}${item("comparar", "Comparar")}${item("indicadores", "Indicadores")}${item("ferramentas", "Ferramentas")}${item("imposto", "Imposto de Renda")}${item("comunidade", "Comunidade", !(ehOuro() || ehCriadorMilhao()))}${item("perfil", "Perfil")}
       </nav>
       <div class="rodape">
         <span>Cotações de fechamento de ${dataBR(S.meta?.ultimo_pregao)}</span>
@@ -4290,6 +4331,142 @@ function ligarBuscaFundo(f) {
   q.onblur = () => setTimeout(() => { res = []; pintar(); }, 150);
 }
 const _semAcento = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/* ---------- avaliação da carteira: nota, pilares e pontos de atenção (educativo, sem indicar compra ou venda) ---------- */
+const NOME_CLASSE = { acao: "Ações", fii: "Fundos imobiliários", fiagro: "Fiagros", etf: "ETFs", bdr: "BDRs" };
+function avaliarCarteira(escopo) {
+  const mapa = {};
+  for (const c of carteirasDe(escopo)) for (const p of posicoes(c)) {
+    if (!(p.qtd > 0) || !(p.valor > 0)) continue;
+    const m = mapa[p.ticker] ??= { ticker: p.ticker, valor: 0, custo: 0 };
+    m.valor += p.valor; m.custo += p.custo;
+  }
+  const pos = Object.values(mapa).map((p) => ({ ...p, a: S.porTicker[p.ticker] })).filter((p) => p.a);
+  const total = pos.reduce((s, p) => s + p.valor, 0);
+  if (!total) return null;
+  pos.forEach((p) => { p.peso = p.valor / total; });
+  pos.sort((x, y) => y.peso - x.peso);
+  const soma = (f, lista = pos) => lista.reduce((s, p) => s + (f(p) || 0), 0);
+  const agrupar = (f) => { const g = {}; pos.forEach((p) => { const k = f(p) || "Outros"; g[k] = (g[k] || 0) + p.peso; }); return Object.entries(g).sort((x, y) => y[1] - x[1]); };
+  const setores = agrupar((p) => p.a.setor), classes = agrupar((p) => NOME_CLASSE[p.a.tipo] || "Outros");
+  const efetivos = 1 / soma((p) => p.peso * p.peso);
+  const acoes = pos.filter((p) => p.a.tipo === "acao"), fiis = pos.filter((p) => p.a.tipo === "fii" || p.a.tipo === "fiagro");
+  const pesoAcoes = soma((p) => p.peso, acoes);
+  // preço justo: ações pelo maior entre Graham e Bazin; fundos pelo P/VP abaixo de 1
+  const justo = (p) => p.a.tipo === "acao" ? Math.max(p.a.graham || 0, p.a.bazin || 0) || null : null;
+  const abaixo = (p) => p.a.tipo === "acao" ? (justo(p) ? p.a.preco < justo(p) : null) : (p.a.tipo === "fii" || p.a.tipo === "fiagro") && p.a.pvp ? p.a.pvp < 1 : null;
+  const comPreco = pos.filter((p) => abaixo(p) !== null), pesoComPreco = soma((p) => p.peso, comPreco);
+  const dy = soma((p) => p.peso * (p.a.dy || 0));
+  const prejuizo = acoes.filter((p) => !vazio(p.a.lucro) && p.a.lucro < 0);
+  const dividaAlta = acoes.filter((p) => !vazio(p.a.dl_ebitda) && p.a.dl_ebitda > 3.5);
+  const iliquidos = pos.filter((p) => !vazio(p.a.liq) && p.a.liq < 1e6);
+  const plCarteira = (() => { const g = acoes.filter((p) => p.a.pl > 0); const w = soma((p) => p.peso, g); return w ? w / soma((p) => p.peso / p.a.pl, g) : null; })();
+  const notaMedia = pesoAcoes ? soma((p) => p.peso * (p.a.pontos || 0), acoes) / pesoAcoes : null;
+  const pesoPrej = soma((p) => p.peso, prejuizo), pesoDiv = soma((p) => p.peso, dividaAlta), pesoIliq = soma((p) => p.peso, iliquidos);
+  const lim = (v) => Math.max(0, Math.min(10, v));
+  const pilares = [
+    { k: "diversificacao", nome: "Diversificação", nota: lim(Math.min(efetivos, 10) * 0.6 + Math.min(setores.length, 6) / 6 * 4 - (pos[0].peso > 0.35 ? 2 : 0)),
+      texto: `${pos.length} ativo${pos.length > 1 ? "s" : ""} em ${setores.length} setor${setores.length > 1 ? "es" : ""}. O maior pesa ${pct(pos[0].peso, 0)}.` },
+    notaMedia === null ? null : { k: "qualidade", nome: "Qualidade das empresas", nota: lim(notaMedia / 8 * 10 - pesoPrej / pesoAcoes * 4),
+      texto: `Média de ${xv(notaMedia, 1)} de 8 critérios de empresa sólida, pesando pelo tamanho de cada uma.` },
+    { k: "renda", nome: "Renda", nota: lim(dy / 0.06 * 10), texto: `Dividend yield da carteira de ${pct(dy)} nos últimos 12 meses.` },
+    pesoComPreco < 0.2 ? null : { k: "preco", nome: "Preço", nota: lim(soma((p) => p.peso * (abaixo(p) ? 1 : 0), comPreco) / pesoComPreco * 10),
+      texto: `${pct(soma((p) => p.peso * (abaixo(p) ? 1 : 0), comPreco) / pesoComPreco, 0)} do que tem preço justo está abaixo dele.` },
+    { k: "seguranca", nome: "Segurança", nota: lim(10 - pesoIliq * 10 - pesoDiv * 6 - pesoPrej * 4 - (setores[0][1] > 0.5 ? 2 : 0)),
+      texto: "Liquidez dos ativos, dívida das empresas, prejuízos e peso do maior setor." },
+  ].filter(Boolean);
+  // carteira concentrada demais não passa de "regular", por melhor que seja o ativo
+  const teto = efetivos < 3 ? 45 : pos[0].peso > 0.5 ? 55 : 100;
+  const nota = Math.min(teto, Math.round(pilares.reduce((s, p) => s + p.nota, 0) / pilares.length * 10));
+  const fortes = [], atencao = [], ideias = [];
+  const tk = (p) => `<a href="#ativo-${p.ticker}">${esc(p.ticker)}</a>`;
+  // concentração
+  if (pos[0].peso > 0.25) {
+    atencao.push(`${tk(pos[0])} é ${pct(pos[0].peso, 0)} da carteira. Se ela tropeçar, a carteira inteira sente.`);
+    ideias.push("Muita gente limita cada ativo a algo entre 10% e 20% da carteira. Direcionar os próximos aportes para outros ativos dilui a concentração sem precisar vender nada.");
+  } else if (pos.length >= 5) fortes.push(`Nenhum ativo passa de ${pct(Math.max(0.25, pos[0].peso), 0)} da carteira.`);
+  if (pos.length < 5) {
+    atencao.push(`${pos.length > 1 ? `São só ${pos.length} ativos` : "É só 1 ativo"}. Com poucos papéis, o resultado depende demais de cada um.`);
+    ideias.push(`Carteiras de ações costumam ter de 8 a 15 papéis de setores diferentes. Use <a href="#explorar">Ativos da bolsa</a> para estudar empresas de setores que você ainda não tem.`);
+  }
+  if (setores.length < 4 || setores[0][1] > 0.5) {
+    atencao.push(`${esc(setores[0][0])} concentra ${pct(setores[0][1], 0)} da carteira${setores.length < 4 ? `, que está em só ${setores.length} setor${setores.length > 1 ? "es" : ""}` : ""}. Uma notícia ruim para o setor afeta tudo junto.`);
+    if (pos.length >= 5) ideias.push(`Para reduzir o risco de setor, vale estudar empresas de áreas que andam de forma diferente (energia, saneamento, bancos, consumo, commodities). O <a href="#explorar">Ativos da bolsa</a> filtra por setor.`);
+  } else fortes.push(`Dividida em ${setores.length} setores, sem nenhum passar da metade.`);
+  // renda
+  const rendaMes = soma((p) => p.valor * (p.a.dy || 0)) / 12;
+  if (dy >= 0.06) fortes.push(`Paga bem: ${pct(dy)} ao ano, cerca de ${brl(rendaMes)} por mês no ritmo dos últimos 12 meses.`);
+  else if (dy < 0.03) {
+    atencao.push(`Renda baixa: ${pct(dy)} ao ano em proventos (cerca de ${brl(rendaMes)} por mês).`);
+    ideias.push("Se o seu objetivo é renda, ativos que distribuem mais (empresas maduras de energia, saneamento e bancos, ou fundos imobiliários) costumam ter um peso maior. Se o objetivo é crescimento, renda baixa pode estar de acordo com o plano.");
+  }
+  if (!fiis.length && pos.length >= 3) ideias.push("A carteira não tem fundos imobiliários. Quem busca renda todo mês costuma combinar ações com FIIs, que pagam rendimentos mensais.");
+  // empresas
+  prejuizo.forEach((p) => atencao.push(`${tk(p)} teve prejuízo nos últimos 12 meses (${compacto(p.a.lucro)}). Vale acompanhar o próximo balanço.`));
+  dividaAlta.forEach((p) => atencao.push(`${tk(p)} tem dívida alta: precisaria de ${xv(p.a.dl_ebitda, 1)} anos de geração de caixa para quitar.`));
+  iliquidos.forEach((p) => atencao.push(`${tk(p)} negocia pouco (${compacto(p.a.liq)} por dia). Em uma venda, pode ser difícil sair pelo preço da tela.`));
+  if (acoes.length && !prejuizo.length) fortes.push("Todas as empresas da carteira deram lucro nos últimos 12 meses.");
+  if (acoes.length && notaMedia >= 5) fortes.push(`Empresas sólidas: média de ${xv(notaMedia, 1)} de 8 na Nota do Milhão.`);
+  const caras = acoes.filter((p) => justo(p) && p.a.preco > justo(p) * 1.3);
+  if (caras.length) atencao.push(`${caras.map(tk).join(", ")} ${caras.length > 1 ? "estão" : "está"} mais de 30% acima do preço justo (Graham e Bazin). Não quer dizer que vai cair, mas a margem de segurança é menor.`);
+  const baratas = pos.filter((p) => abaixo(p));
+  if (baratas.length && pesoComPreco >= 0.2) fortes.push(`${baratas.map(tk).join(", ")} ${baratas.length > 1 ? "estão" : "está"} abaixo do preço justo estimado.`);
+  if (classes.length === 1 && pos.length >= 3) ideias.push(`Tudo está em ${classes[0][0].toLowerCase()}. Ter mais de uma classe (ações, FIIs, ETFs, renda fixa no <a href="#consolidador">Consolidador</a>) suaviza os altos e baixos.`);
+  if (!ideias.length) ideias.push("A carteira está equilibrada nos critérios que o Milhão olha. Reavalie depois de cada aporte e quando sair um balanço novo.");
+  return { pos, total, setores, classes, efetivos, dy, rendaMes, plCarteira, notaMedia, pilares, nota, fortes, atencao, ideias, justo, abaixo };
+}
+const rotuloNota = (n) => n >= 80 ? ["Muito boa", "ok"] : n >= 65 ? ["Boa", "ok"] : n >= 50 ? ["Regular", "alerta"] : ["Precisa de atenção", "ruim"];
+
+rotas.avaliacao = (el, arg) => {
+  const cs = S.estado.carteiras;
+  const escopo = cs.length < 2 ? "todas" : arg === "todas" || cs.some((c) => c.id === arg) ? arg : (S.estado.ativa || cs[0]?.id);
+  const av = avaliarCarteira(escopo);
+  const escolha = cs.length > 1 ? `<div class="segmentos av-escopo" role="group" aria-label="Carteira avaliada">${cs.map((c) =>
+      `<button data-escopo="${esc(c.id)}" aria-pressed="${escopo === c.id}">${esc(c.nome)}</button>`).join("")}<button data-escopo="todas" aria-pressed="${escopo === "todas"}">Todas juntas</button></div>` : "";
+  const cab = `<div class="cabeca"><div><h1>Avaliação da carteira</h1>
+      <p class="sutil" style="margin:6px 0 0">Uma leitura da sua carteira: diversificação, qualidade das empresas, renda, preço e risco, com o que merece atenção.</p></div></div>${escolha}`;
+  if (!av) {
+    el.innerHTML = `${cab}<div class="painel vazio"><h2>Nada para avaliar ainda</h2><p class="sutil">Lance as compras ou importe da B3 para ver a avaliação desta carteira.</p>
+      <div class="acoes"><a class="btn primario" href="#carteira">Ir para a carteira</a></div></div>`;
+  } else {
+    const [rot, tom] = rotuloNota(av.nota);
+    const lista = (itens, classe) => itens.length ? `<ul class="av-lista ${classe}">${itens.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<p class="fraco" style="margin:0">Nada por aqui.</p>`;
+    const barras = (grupos) => `<div class="av-barras">${grupos.map(([n, w]) => `<div><span>${esc(n)}</span><i><b style="width:${(w * 100).toFixed(1)}%"></b></i><em>${pct(w, 0)}</em></div>`).join("")}</div>`;
+    el.innerHTML = `${cab}
+      <div class="painel av-topo">
+        <div class="av-nota ${tom}" style="--p:${av.nota}"><div><strong>${av.nota}</strong><span>de 100</span></div></div>
+        <div class="av-resumo"><span class="selo-meta ${tom === "ok" ? "ok" : "alerta"}">${rot}</span>
+          <h2>${av.pos.length} ativo${av.pos.length > 1 ? "s" : ""}, ${brl(av.total)}</h2>
+          <p class="sutil">Renda estimada de ${brl(av.rendaMes)} por mês · P/L médio ${av.plCarteira ? xv(av.plCarteira, 1) : "–"} · equivale a ${xv(av.efetivos, 1)} ativos de mesmo peso</p>
+          <div class="av-pilares">${av.pilares.map((p) => `<div title="${esc(p.texto)}"><span>${p.nome}</span><i><b class="${p.nota >= 7 ? "ok" : p.nota >= 5 ? "meio" : "ruim"}" style="width:${p.nota * 10}%"></b></i><em>${xv(p.nota, 1)}</em><small>${esc(p.texto)}</small></div>`).join("")}</div>
+        </div>
+      </div>
+      <div class="grade av-duas">
+        <div class="painel"><h2>Pontos fortes</h2>${lista(av.fortes, "bom")}</div>
+        <div class="painel"><h2>Pontos de atenção</h2>${lista(av.atencao, "atencao")}</div>
+      </div>
+      <div class="painel"><h2>Sugestões para a carteira</h2>${lista(av.ideias, "ideia")}
+        <p class="fraco" style="margin:12px 0 0">Sugestões gerais sobre a montagem da carteira, não indicação de compra ou venda de nenhum ativo.</p></div>
+      <div class="grade av-duas">
+        <div class="painel"><h2>Por setor</h2>${barras(av.setores)}</div>
+        <div class="painel"><h2>Por classe</h2>${barras(av.classes)}</div>
+      </div>
+      <div class="painel"><h2>Ativo por ativo</h2><div style="overflow:auto"><table class="av-tabela"><thead><tr>
+        <th class="esq">Ativo</th><th>Peso</th><th class="esq av-setor">Setor</th><th>DY</th><th>P/L ou P/VP</th><th>Nota</th><th>Preço justo</th><th class="esq">Leitura</th></tr></thead><tbody>
+        ${av.pos.map((p) => { const a = p.a, j = av.justo(p), ab = av.abaixo(p), sinais = [];
+          if (a.tipo === "acao" && !vazio(a.lucro) && a.lucro < 0) sinais.push("prejuízo");
+          if (a.tipo === "acao" && a.dl_ebitda > 3.5) sinais.push("dívida alta");
+          if (!vazio(a.liq) && a.liq < 1e6) sinais.push("pouca liquidez");
+          if (p.peso > 0.25) sinais.push("peso alto");
+          return `<tr><td class="esq"><a class="tk" href="#ativo-${p.ticker}">${esc(p.ticker)}</a></td><td>${pct(p.peso, 1)}</td><td class="esq av-setor">${esc(a.setor || "–")}</td>
+            <td>${pct(a.dy)}</td><td>${a.tipo === "acao" ? (a.pl > 0 ? xv(a.pl, 1) : "–") : xv(a.pvp, 2)}</td><td>${a.tipo === "acao" ? `${a.pontos ?? 0}/8` : "–"}</td>
+            <td>${j ? `${brl(j)} <small class="${ab ? "alta" : "baixa"}">${ab ? "abaixo" : "acima"}</small>` : a.tipo !== "acao" && ab !== null ? `<small class="${ab ? "alta" : "baixa"}">${ab ? "abaixo do patrimônio" : "acima do patrimônio"}</small>` : "–"}</td>
+            <td class="esq">${sinais.length ? `<span class="selo-meta alerta">${sinais.join(", ")}</span>` : `<span class="selo-meta ok">ok</span>`}</td></tr>`; }).join("")}
+      </tbody></table></div></div>
+      <p class="fraco" style="margin-top:16px">Avaliação automática e educativa, feita com cotações de fechamento e balanços públicos da CVM. Preço justo (Graham e Bazin) é uma estimativa. Não é recomendação de investimento: a decisão é sempre sua.</p>`;
+  }
+  $$("[data-escopo]", el).forEach((b) => b.onclick = () => ir("#avaliacao-" + b.dataset.escopo));
+};
 
 rotas.consolidador = async (el) => {
   const cab = `<div class="cabeca"><div><h1>Consolidador de carteira</h1><p class="sutil" style="margin:6px 0 0">Bolsa, renda fixa, Tesouro, fundos, cripto e o que mais você tiver, somados num patrimônio só.</p></div>
