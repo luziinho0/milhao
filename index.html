@@ -213,7 +213,7 @@ nav.menu a[href="#consolidador"]:hover svg,.servicos a[href="#consolidador"]:hov
 .servicos svg{width:21px;height:21px;flex:none}
 @media (max-width:900px){.servicos{overflow-x:auto}.servicos a{flex:0 0 auto;min-width:84px;max-width:100px}}
 .barra-topo .busca{margin-left:auto;max-width:280px;min-width:214px}
-.barra-topo .usuario{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--tinta-2);white-space:nowrap}
+.barra-topo .usuario{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;color:var(--tinta-2);white-space:nowrap}
 @media (max-width:700px){.barra-topo{position:static}.barra-dentro{padding:10px 18px;gap:12px}.servicos{overflow-x:auto;margin:0 -18px;padding:0 12px;width:calc(100% + 36px)}.servicos a{flex:0 0 auto;min-width:76px;max-width:96px}.barra-topo .busca{order:6;max-width:none;width:100%;margin-left:0}.barra-topo .usuario{margin-left:auto}.barra-topo .usuario .nome{display:none}}
 .demo{background:var(--ouro-claro);color:#6B4D10;padding:9px 36px;font-size:13px;border-bottom:1px solid #E8D8B0}
 .conteudo{padding:28px 36px 64px;max-width:1280px}
@@ -2345,10 +2345,6 @@ function telaCarteiras() {
       <nav class="servicos" aria-label="Serviços do Milhão">
         ${servico("carteira", "Carteira")}${servico("consolidador", "Consolidador")}${servico("analise", "Análise")}${servico("avaliacao", "Avaliação")}${servico("proventos", "Proventos")}${servico("agenda", "Agenda")}${servico("explorar", "Ativos da bolsa")}${servico("comparar", "Comparar")}${servico("indicadores", "Indicadores")}${servico("ferramentas", "Ferramentas")}${servico("imposto", "Imposto de Renda")}${servico("importar", "Importar da B3")}
       </nav>
-      <div class="busca">${ICO.busca}
-        <input type="search" id="busca" placeholder="Buscar ativo" aria-label="Buscar ativo" autocomplete="off">
-        <div class="sugestoes oculto" id="sugestoes" role="listbox"></div>
-      </div>
       <span class="usuario">${usuarioTopo()}${botaoTema()}<button class="btn texto" id="sair" style="padding:4px 8px">Sair</button></span>
     </div></header>
     <main class="conteudo" style="margin:0 auto;padding-top:34px">
@@ -2406,7 +2402,7 @@ function telaCarteiras() {
     if (r === "importar") { ir("#carteira"); setTimeout(abrirImportacao, 0); }
     else ir("#" + r);
   });
-  ligarBusca(); ligarBotaoTema();
+  ligarBotaoTema();
   if ($("#busca-inicio")) {
     if (innerWidth < 600) $("#busca-inicio").placeholder = "Código ou nome da empresa";
     ligarBusca($("#busca-inicio"), $("#sugestoes-inicio"));
@@ -2507,7 +2503,7 @@ function ligarBusca(inp = $("#busca"), box = $("#sugestoes")) {
   inp.addEventListener("blur", () => setTimeout(() => box.classList.add("oculto"), 120));
 }
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { const b = $("#busca"); if (b) { e.preventDefault(); b.focus(); } }
+  if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { const b = $("#busca") || $("#busca-inicio"); if (b) { e.preventDefault(); b.focus(); } }
 });
 
 /* ---------- tela: carteira ---------- */
