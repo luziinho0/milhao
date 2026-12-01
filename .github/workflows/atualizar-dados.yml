@@ -47,7 +47,7 @@ jobs:
         run: python etl/conferencia.py --dados site/data --anterior https://milhao.pages.dev/data
 
       - name: Montar o site
-        run: cp index.html _headers site/ && python etl/icones.py --saida site && touch site/.nojekyll
+        run: cp index.html _headers site/ && if [ -d videos ]; then cp -r videos site/; fi && python etl/icones.py --saida site && touch site/.nojekyll
 
       # o site vai para milhao.pages.dev (Cloudflare Pages, plano gratuito), que atende usemilhao.com.br
       - uses: actions/setup-node@v4
