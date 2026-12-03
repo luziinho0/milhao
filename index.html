@@ -510,6 +510,41 @@ a.destaque:hover{border-color:var(--verde)}
 .esqueleto{display:block;border-radius:8px;background:var(--linha-2)}
 html.anima .esqueleto{background:linear-gradient(90deg,var(--linha-2) 30%,var(--papel) 50%,var(--linha-2) 70%);background-size:220% 100%;animation:brilho 1.3s linear infinite}
 @keyframes brilho{from{background-position:120% 0}to{background-position:-120% 0}}
+.noticias li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.n-foto{width:92px;height:62px;border-radius:8px;overflow:hidden;background:var(--linha-2);flex:none;display:block;margin-top:2px;text-decoration:none}
+.n-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.n-sigla{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;letter-spacing:.02em}
+.n-link{cursor:pointer}
+@media (max-width:600px){.n-foto{width:74px;height:54px}}
+dialog.noticia-dlg{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(520px,100vw);max-width:100vw;border-radius:16px 0 0 16px;background:var(--branco);color:var(--tinta);overflow:auto;overscroll-behavior:contain}
+@media (max-width:600px){dialog.noticia-dlg{border-radius:0}}
+html.anima dialog.noticia-dlg[open]{animation:aba-entra .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes aba-entra{from{transform:translateX(40px);opacity:0}}
+.nd-topo{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--branco);border-bottom:1px solid var(--linha-2)}
+.nd-topo span{font-size:13px;color:var(--tinta-3);font-weight:600}
+.nd-fechar{border:0;background:var(--papel);color:var(--tinta);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.nd-fechar:hover{background:var(--linha-2)}
+.nd-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--linha-2)}
+.nd-corpo{padding:18px 22px 26px}
+.nd-corpo h2{font-size:22px;line-height:1.25;margin:8px 0 12px}
+.nd-resumo{font-size:15.5px;line-height:1.55;color:var(--tinta-2);margin:0 0 18px}
+.nd-ler{display:flex;justify-content:center;text-decoration:none;width:100%}
+.nd-nota{font-size:12px;color:var(--tinta-3);margin:10px 0 0;line-height:1.45}
+.nd-corpo h3{font-size:14px;margin:22px 0 8px;color:var(--tinta-2)}
+.nd-ativos{display:grid;gap:8px}
+.nd-ativo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;text-decoration:none;color:var(--tinta)}
+.nd-ativo:hover{border-color:var(--verde)}
+.nd-ativo b{display:block}.nd-ativo small{display:block;font-size:12px;color:var(--tinta-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd-ativo span{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.nd-ativo em{display:block;font-style:normal;font-weight:700;font-size:12.5px}
+.nd-rel{list-style:none;margin:0;padding:0}
+.nd-rel li{border-top:1px solid var(--linha-2)}
+.nd-rel button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px 0;font:inherit;color:var(--tinta);cursor:pointer}
+.nd-rel button:hover strong{color:var(--verde);text-decoration:underline}
+.nd-rel strong{font-size:14px;font-weight:650;line-height:1.35}
+.nd-rel small{display:block;font-size:12px;color:var(--tinta-3);margin-top:3px}
+.nd-rel .n-foto{width:64px;height:44px}
+
 
 @media (hover:none){.lista-carteiras .renomear-carteira{opacity:1}}
 .titulo-carteira{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
@@ -4337,11 +4372,18 @@ function pintarNoticias() {
   $$("[data-filtro]").forEach((b) => b.onclick = () => { S.portal.filtro = b.dataset.filtro; S.portal.ver = innerWidth < 700 ? 6 : 12; pintarNoticias(); });
   const f = S.portal.filtro, vis = itens.filter((n) => f === "tudo" || (f === "minhas" ? n.minha : n.c === f));
   const ver = vis.slice(0, S.portal.ver);
-  lista.innerHTML = ver.length ? ver.map((n) => `<li><a class="n-link" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer nofollow"><strong>${esc(n.t)}</strong></a>
-      <span class="n-meta"><span class="n-tema ${esc(n.c.toLowerCase())}">${esc(n.c)}</span><span>${esc(n.f)}, ${haQuanto(n.d)}</span>${n.tks.map((t) => `<a class="n-tk" href="#ativo-${esc(t)}" title="Abrir ${esc(t)} no Milhão">${esc(t)}</a>`).join("")}</span></li>`).join("")
+  S.portal.vistos = itens;
+  lista.innerHTML = ver.length ? ver.map((n) => `<li><div><a class="n-link" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer nofollow" data-noticia="${itens.indexOf(n)}"><strong>${esc(n.t)}</strong></a>
+      <span class="n-meta"><span class="n-tema ${esc(n.c.toLowerCase())}">${esc(n.c)}</span><span>${esc(n.f)}, ${haQuanto(n.d)}</span>${n.tks.map((t) => `<a class="n-tk" href="#ativo-${esc(t)}" title="Abrir ${esc(t)} no Milhão">${esc(t)}</a>`).join("")}</span></div>
+      ${fotoNoticia(n, itens.indexOf(n))}</li>`).join("")
     : `<li class="fraco" style="padding:14px 0">Nenhuma notícia ${f === "minhas" ? "sobre os ativos da sua carteira" : "nesse tema"} nas últimas horas.</li>`;
   $("#portal-mais").innerHTML = vis.length > ver.length ? `<button class="btn texto" id="portal-ver-mais">Mostrar mais ${Math.min(12, vis.length - ver.length)} notícias</button>` : "";
   if ($("#portal-ver-mais")) $("#portal-ver-mais").onclick = () => { S.portal.ver += 12; pintarNoticias(); };
+  // clique abre a aba da notícia; Ctrl/⌘ ou o botão do meio abrem direto no site da fonte
+  $$("[data-noticia]", lista).forEach((a) => a.onclick = (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault(); abrirNoticia(+a.dataset.noticia);
+  });
   const ok = N.fontes.filter((x) => x.ok).map((x) => x.nome);
   $("#portal-aviso").innerHTML = `Manchetes e links publicados pelas próprias fontes${ok.length ? ` (${esc(ok.join(", ").replace(/, ([^,]*)$/, " e $1"))})` : ""}; o Milhão não muda o texto. ${S.portal.mercado?.itens?.length ? `Cotações: ${esc([...new Set(S.portal.mercado.itens.map((i) => i.fonte))].join(", ").replace(/, ([^,]*)$/, " e $1"))}, atualizadas a cada 2 minutos.` : ""} Ibovespa e ações: fechamento da B3. Nada aqui é recomendação de investimento.`;
 }
@@ -4401,6 +4443,53 @@ function ligarPortal() {
   portalTimer = setInterval(() => { if (!$("#portal")) { clearInterval(portalTimer); return; } volta++; atualizarPortal(volta % 5 === 0); }, 120000);
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && $("#portal") && Date.now() - S.portal.quandoM > 120000) atualizarPortal(Date.now() - S.portal.quandoN > 600000); });
+
+/* ---------- aba da notícia: imagem, resumo da fonte, ativos citados e mais sobre o assunto ---------- */
+const HOSTS_IMG = new Set(["www.infomoney.com.br", "imagens.ebc.com.br", "portaldobitcoin.uol.com.br", "www.moneytimes.com.br"]);
+const COR_FONTE = { "InfoMoney": "#0E4C92", "Money Times": "#1D1D1B", "Agência Brasil": "#00843D", "Portal do Bitcoin": "#E8871E" };
+const SIGLA_FONTE = { "InfoMoney": "IM", "Money Times": "MT", "Agência Brasil": "AB", "Portal do Bitcoin": "PB" };
+function imgSegura(u) { try { const x = new URL(u); return x.protocol === "https:" && HOSTS_IMG.has(x.hostname) ? x.toString() : null; } catch (e) { return null; } }
+function fotoNoticia(n, i, extra = "") {
+  const src = n.i && imgSegura(n.i);
+  const sigla = SIGLA_FONTE[n.f] || n.f.slice(0, 2).toUpperCase();
+  return src ? `<a class="n-foto" href="${esc(n.u)}" data-noticia="${i}" tabindex="-1" aria-hidden="true"${extra}><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('n-sigla');this.parentNode.style.background='${COR_FONTE[n.f] || "#4A5D53"}';this.parentNode.textContent='${sigla}'"></a>`
+    : `<a class="n-foto n-sigla" href="${esc(n.u)}" data-noticia="${i}" tabindex="-1" aria-hidden="true" style="background:${COR_FONTE[n.f] || "#4A5D53"}"${extra}>${esc(sigla)}</a>`;
+}
+const CRIPTO_NOMES = { BTC: /\bbitcoin|\bBTC\b/i, ETH: /\bethereum|\bether\b|\bETH\b/i, SOL: /\bsolana\b/i, XRP: /\bXRP\b|\bripple\b/i, USD: /\bd[óo]lar\b/i, EUR: /\beuro\b/i };
+function abrirNoticia(i) {
+  const lista = S.portal.vistos || [], n = lista[i]; if (!n || !/^https:\/\//.test(n.u)) return;
+  let dlg = $("#dlg-noticia");
+  if (!dlg) {
+    document.body.insertAdjacentHTML("beforeend", `<dialog id="dlg-noticia" class="noticia-dlg" aria-labelledby="nd-titulo"></dialog>`);
+    dlg = $("#dlg-noticia");
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });   // clique fora fecha
+  }
+  const src = n.i && imgSegura(n.i);
+  const grande = src && new URL(src).hostname === "www.infomoney.com.br" ? src.split("?")[0] : src;
+  const ativos = n.tks.map((t) => S.porTicker[t]).filter(Boolean);
+  const vivos = (S.portal.mercado?.itens || []).filter((c) => CRIPTO_NOMES[c.id]?.test(n.t + " " + (n.r || "")));
+  const rel = lista.map((x, k) => ({ x, k, peso: (x.tks.some((t) => n.tks.includes(t)) ? 3 : 0) + (x.c === n.c ? 1 : 0) }))
+    .filter((o) => o.k !== i && o.peso > 0).sort((a, b) => b.peso - a.peso || b.x.d.localeCompare(a.x.d)).slice(0, 4);
+  dlg.innerHTML = `<div class="nd-topo"><span>${esc(n.f)}</span><button class="nd-fechar" id="nd-fechar" aria-label="Fechar">×</button></div>
+    ${grande ? `<img class="nd-img" src="${esc(grande)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+    <div class="nd-corpo">
+      <span class="n-meta"><span class="n-tema ${esc(n.c.toLowerCase())}">${esc(n.c)}</span><span>${esc(n.f)}, ${haQuanto(n.d)}</span></span>
+      <h2 id="nd-titulo">${esc(n.t)}</h2>
+      ${n.r ? `<p class="nd-resumo">${esc(n.r)}</p>` : ""}
+      <a class="btn primario nd-ler" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer nofollow">Ler a matéria completa no ${esc(n.f)}</a>
+      <p class="nd-nota">Título, resumo e imagem publicados pelo próprio ${esc(n.f)}. O Milhão não muda o conteúdo; a matéria completa abre no site da fonte.</p>
+      ${ativos.length || vivos.length ? `<h3>Citados na notícia</h3><div class="nd-ativos">
+        ${ativos.map((a) => `<a class="nd-ativo" href="#ativo-${esc(a.t)}"><div><b>${esc(a.t)}</b><small>${esc(a.n)}</small></div><span>${brl(a.preco)}<em class="${cls(a.var_dia)}">${pct(a.var_dia, 2, true)} no pregão</em></span></a>`).join("")}
+        ${vivos.map((c) => `<div class="nd-ativo"><div><b>${esc(c.nome)}</b><small>Agora. Fonte: ${esc(c.fonte)}</small></div><span>${c.tipo === "moeda" ? brl(c.preco, 4) : brl(c.preco, c.preco < 100 ? 2 : 0)}<em class="${cls(c.var)}">${pct(c.var, 2, true)} ${c.janela === "24h" ? "em 24h" : "hoje"}</em></span></div>`).join("")}
+      </div>` : ""}
+      ${rel.length ? `<h3>Mais sobre o assunto</h3><ul class="nd-rel">${rel.map(({ x, k }) => `<li><button data-rel="${k}"><span><strong>${esc(x.t)}</strong><small>${esc(x.f)}, ${haQuanto(x.d)}</small></span>${x.i && imgSegura(x.i) ? `<span class="n-foto"><img src="${esc(imgSegura(x.i))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>` : ""}</button></li>`).join("")}</ul>` : ""}
+    </div>`;
+  $("#nd-fechar", dlg).onclick = () => dlg.close();
+  $$("[data-rel]", dlg).forEach((b) => b.onclick = () => { abrirNoticia(+b.dataset.rel); dlg.scrollTop = 0; });
+  $$(".nd-ativo[href]", dlg).forEach((a) => a.addEventListener("click", () => dlg.close()));
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
 
 /* ---------- tela: ferramentas ---------- */
 rotas.ferramentas = async (el) => {
