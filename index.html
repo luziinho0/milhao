@@ -4303,7 +4303,7 @@ function pintarDestaques() {
     if (i.id !== "BTC" && forte < 1) continue;
     c.push({ peso: i.id === "BTC" ? 99 : forte, v: i.var,
       titulo: `${i.nome} ${verbo(i.var)} ${pct(Math.abs(i.var), i.tipo === "moeda" ? 2 : 1)} ${i.janela === "24h" ? "em 24 horas" : "hoje"}`,
-      sub: `${i.tipo === "moeda" ? brl(i.preco, 4) : brl(i.preco, 0)}. Fonte: ${i.fonte}${i.quando ? ", às " + horaBR(i.quando) : ""}` });
+      sub: `${i.tipo === "moeda" ? brl(i.preco, 4) : brl(i.preco, i.preco < 100 ? 2 : 0)}. Fonte: ${i.fonte}${i.quando ? ", às " + horaBR(i.quando) : ""}` });
   }
   const pregao = dataBR(S.meta?.ultimo_pregao), bova = S.porTicker.BOVA11;
   if (bova?.var_dia != null) c.push({ peso: 50, v: bova.var_dia, href: "#ativo-BOVA11",
