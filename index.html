@@ -4287,7 +4287,7 @@ function pintarCotas() {
   const box = $("#portal-cotas"); if (!box) return;
   const m = S.portal.mercado, bova = S.porTicker.BOVA11;
   const cel = (nome, preco, v, janela, titulo) => `<div class="cota" title="${esc(titulo)}"><span>${nome}<small>${janela}</small></span><strong>${preco}</strong><em class="${cls(v)}">${v == null ? "–" : pct(v, Math.abs(v) < 0.1 ? 2 : 1, true)}</em></div>`;
-  const vivos = (m?.itens || []).map((i) => cel(esc(i.nome), precoCota(i), i.var, i.janela === "24h" ? "24h" : "hoje", `${i.nome}: ${precoCota(i)}, pela ${i.fonte}${i.quando ? " às " + horaBR(i.quando) : ""}`));
+  const vivos = (m?.itens || []).map((i) => cel(esc(i.nome), precoCota(i), i.var, i.janela === "24h" ? "24h" : "hoje", `${i.nome}: ${precoCota(i)}. Fonte: ${i.fonte}${i.quando ? ", às " + horaBR(i.quando) : ""}`));
   const ibov = bova?.var_dia != null ? `<div class="cota" title="Ibovespa pelo BOVA11, o ETF que segue o índice. Fechamento de ${esc(dataBR(S.meta?.ultimo_pregao))} na B3"><span>Ibovespa<small>fech. ${esc(dataBR(S.meta?.ultimo_pregao).slice(0, 5))}</small></span><strong class="${cls(bova.var_dia)}">${pct(bova.var_dia, 2, true)}</strong><em style="font-weight:500;color:var(--tinta-3)">pelo BOVA11</em></div>` : "";
   if (!vivos.length && S.portal.erroM) { box.innerHTML = ibov || ""; return; }
   if (!vivos.length) return;
@@ -4303,7 +4303,7 @@ function pintarDestaques() {
     if (i.id !== "BTC" && forte < 1) continue;
     c.push({ peso: i.id === "BTC" ? 99 : forte, v: i.var,
       titulo: `${i.nome} ${verbo(i.var)} ${pct(Math.abs(i.var), i.tipo === "moeda" ? 2 : 1)} ${i.janela === "24h" ? "em 24 horas" : "hoje"}`,
-      sub: `${i.tipo === "moeda" ? brl(i.preco, 4) : brl(i.preco, 0)}, pela ${i.fonte}${i.quando ? " às " + horaBR(i.quando) : ""}` });
+      sub: `${i.tipo === "moeda" ? brl(i.preco, 4) : brl(i.preco, 0)}. Fonte: ${i.fonte}${i.quando ? ", às " + horaBR(i.quando) : ""}` });
   }
   const pregao = dataBR(S.meta?.ultimo_pregao), bova = S.porTicker.BOVA11;
   if (bova?.var_dia != null) c.push({ peso: 50, v: bova.var_dia, href: "#ativo-BOVA11",
@@ -4343,7 +4343,7 @@ function pintarNoticias() {
   $("#portal-mais").innerHTML = vis.length > ver.length ? `<button class="btn texto" id="portal-ver-mais">Mostrar mais ${Math.min(12, vis.length - ver.length)} notícias</button>` : "";
   if ($("#portal-ver-mais")) $("#portal-ver-mais").onclick = () => { S.portal.ver += 12; pintarNoticias(); };
   const ok = N.fontes.filter((x) => x.ok).map((x) => x.nome);
-  $("#portal-aviso").innerHTML = `Manchetes e links publicados pelas próprias fontes${ok.length ? ` (${esc(ok.join(", ").replace(/, ([^,]*)$/, " e $1"))})` : ""}; o Milhão não muda o texto. Dólar e euro pela AwesomeAPI e cripto pela ${esc(S.portal.mercado?.itens?.find((i) => i.tipo === "cripto")?.fonte || "CoinGecko")}, atualizados a cada 2 minutos. Ibovespa e ações: fechamento da B3. Nada aqui é recomendação de investimento.`;
+  $("#portal-aviso").innerHTML = `Manchetes e links publicados pelas próprias fontes${ok.length ? ` (${esc(ok.join(", ").replace(/, ([^,]*)$/, " e $1"))})` : ""}; o Milhão não muda o texto. ${S.portal.mercado?.itens?.length ? `Cotações: ${esc([...new Set(S.portal.mercado.itens.map((i) => i.fonte))].join(", ").replace(/, ([^,]*)$/, " e $1"))}, atualizadas a cada 2 minutos.` : ""} Ibovespa e ações: fechamento da B3. Nada aqui é recomendação de investimento.`;
 }
 function pintarHoraPortal() {
   const h = $("#portal-hora"); if (!h) return;
