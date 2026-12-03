@@ -1,12 +1,15 @@
 // Cotações ao vivo para a tela inicial do Milhão: criptomoedas, dólar e euro em reais.
 // Roda na Cloudflare (Pages Functions), sem chave nenhuma, e fica 2 minutos em cache.
-// Cripto: CoinGecko, com o Mercado Bitcoin de reserva. Moedas: AwesomeAPI.
+// Cripto: Mercado Bitcoin (corretora brasileira, em reais), com a CoinGecko de reserva.
+// Moedas: AwesomeAPI, com a PTAX do Banco Central de reserva (oficial, atualizada algumas vezes por dia).
 
 const CRIPTO = [["bitcoin", "BTC", "Bitcoin"], ["ethereum", "ETH", "Ethereum"], ["solana", "SOL", "Solana"], ["ripple", "XRP", "XRP"]];
 const COINGECKO = "https://api.coingecko.com/api/v3/simple/price?ids=" + CRIPTO.map((c) => c[0]).join(",") +
   "&vs_currencies=brl&include_24hr_change=true&include_last_updated_at=true";
 const MERCADO_BITCOIN = "https://api.mercadobitcoin.net/api/v4/tickers?symbols=" + CRIPTO.map((c) => c[1] + "-BRL").join(",");
 const MOEDAS = "https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL";
+const PTAX = (moeda, de, ate) => "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)" +
+  `?@moeda='${moeda}'&@dataInicial='${de}'&@dataFinalCotacao='${ate}'&$format=json&$select=cotacaoVenda,dataHoraCotacao,tipoBoletim`;
 const CACHE_S = 120, ESPERA_MS = 5000;
 
 const num = (v) => { const n = typeof v === "number" ? v : parseFloat(v); return Number.isFinite(n) ? n : null; };
@@ -44,17 +47,41 @@ function lerMoedas(d) {
       quando: quandoISO(num(x.timestamp)), fonte: "AwesomeAPI" } : null;
   }).filter(Boolean);
 }
+// PTAX: último boletim do dia contra o fechamento do dia útil anterior
+function lerPtax(d, sigla, nome) {
+  const v = (d?.value || []).filter((x) => num(x.cotacaoVenda) > 0 && /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(x.dataHoraCotacao || ""));
+  const ult = v.at(-1); if (!ult) return null;
+  const dia = ult.dataHoraCotacao.slice(0, 10);
+  const antes = [...v].reverse().find((x) => x.dataHoraCotacao.slice(0, 10) < dia && x.tipoBoletim === "Fechamento");
+  const preco = num(ult.cotacaoVenda), base = num(antes?.cotacaoVenda);
+  return { id: sigla, nome, tipo: "moeda", preco, var: base ? preco / base - 1 : null, janela: "dia",
+    quando: new Date(ult.dataHoraCotacao.slice(0, 19).replace(" ", "T") + "-03:00").toISOString(), fonte: "Banco Central (PTAX)" };
+}
+const mmddaaaa = (t) => { const d = new Date(t); return `${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}-${d.getUTCFullYear()}`; };
 
 async function montar() {
-  const [cg, moedas] = await Promise.allSettled([json(COINGECKO), json(MOEDAS)]);
-  let cripto = cg.status === "fulfilled" ? lerCoinGecko(cg.value) : [];
+  const falhas = [];   // só o nome da fonte e o motivo (ex.: HTTP 429), para saber quando alguma cai
+  const motivo = (e) => String(e?.name === "AbortError" ? "tempo esgotado" : e?.message || e).slice(0, 60);
+  const [mb, moedas] = await Promise.allSettled([json(MERCADO_BITCOIN), json(MOEDAS)]);
+  let cripto = mb.status === "fulfilled" ? lerMercadoBitcoin(mb.value) : [];
+  if (mb.status === "rejected") falhas.push({ fonte: "Mercado Bitcoin", motivo: motivo(mb.reason) });
   if (cripto.length < 2) {
-    try { cripto = lerMercadoBitcoin(await json(MERCADO_BITCOIN)); } catch { /* fica sem cripto */ }
+    try { cripto = lerCoinGecko(await json(COINGECKO)); } catch (e) { falhas.push({ fonte: "CoinGecko", motivo: motivo(e) }); }
   }
-  const fx = moedas.status === "fulfilled" ? lerMoedas(moedas.value) : [];
+  let fx = moedas.status === "fulfilled" ? lerMoedas(moedas.value) : [];
+  if (moedas.status === "rejected") falhas.push({ fonte: "AwesomeAPI", motivo: motivo(moedas.reason) });
+  if (fx.length < 2) {   // reserva oficial: PTAX do Banco Central
+    const de = mmddaaaa(Date.now() - 10 * 864e5), ate = mmddaaaa(Date.now() + 864e5);
+    const pt = await Promise.allSettled([json(PTAX("USD", de, ate)), json(PTAX("EUR", de, ate))]);
+    const lidos = [[pt[0], "USD", "Dólar"], [pt[1], "EUR", "Euro"]].map(([r, s, n]) => {
+      if (r.status === "rejected") { falhas.push({ fonte: "PTAX " + s, motivo: motivo(r.reason) }); return null; }
+      return lerPtax(r.value, s, n);
+    }).filter(Boolean);
+    if (lidos.length) fx = lidos;
+  }
   // sanidade: descarta variação absurda (erro da fonte), nunca o preço inteiro
   const itens = [...fx, ...cripto].map((i) => (i.var != null && Math.abs(i.var) > 0.9 ? { ...i, var: null } : i));
-  return { atualizado: new Date().toISOString(), itens };
+  return { atualizado: new Date().toISOString(), itens, falhas };
 }
 
 export async function onRequestGet({ request, waitUntil }) {
