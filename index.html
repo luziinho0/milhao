@@ -4350,6 +4350,32 @@ function pintarHoraPortal() {
   const m = S.portal.mercado;
   h.innerHTML = m ? `<i></i>Ao vivo, atualizado às ${horaBR(m.atualizado)}` : S.portal.erroM ? "Cotações indisponíveis agora" : "Carregando…";
 }
+// dólar e euro: se o servidor não conseguir (as fontes limitam acessos vindos da nuvem), o navegador busca direto
+async function moedasNoNavegador() {
+  const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+  try {
+    const d = await (await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL", { headers: { accept: "application/json" } })).json();
+    const fx = [["USDBRL", "USD", "Dólar"], ["EURBRL", "EUR", "Euro"]].map(([k, id, nome]) => {
+      const x = d?.[k], preco = num(x?.bid), v = num(x?.pctChange), ts = num(x?.timestamp);
+      return preco > 0 ? { id, nome, tipo: "moeda", preco, var: v == null ? null : v / 100, janela: "dia", quando: ts ? new Date(ts * 1000).toISOString() : null, fonte: "AwesomeAPI" } : null;
+    }).filter(Boolean);
+    if (fx.length) return fx;
+  } catch (e) { /* tenta a PTAX */ }
+  const data = (t) => { const d = new Date(t); return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}-${d.getFullYear()}`; };
+  const fx = await Promise.all([["USD", "Dólar"], ["EUR", "Euro"]].map(async ([id, nome]) => {
+    try {
+      const url = "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)" +
+        `?@moeda='${id}'&@dataInicial='${data(Date.now() - 10 * 864e5)}'&@dataFinalCotacao='${data(Date.now() + 864e5)}'&$format=json&$select=cotacaoVenda,dataHoraCotacao,tipoBoletim`;
+      const v = ((await (await fetch(url)).json())?.value || []).filter((x) => num(x.cotacaoVenda) > 0 && /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(x.dataHoraCotacao || ""));
+      const ult = v.at(-1); if (!ult) return null;
+      const dia = ult.dataHoraCotacao.slice(0, 10), antes = [...v].reverse().find((x) => x.dataHoraCotacao.slice(0, 10) < dia && x.tipoBoletim === "Fechamento");
+      const preco = num(ult.cotacaoVenda), base = num(antes?.cotacaoVenda);
+      return { id, nome, tipo: "moeda", preco, var: base ? preco / base - 1 : null, janela: "dia",
+        quando: new Date(ult.dataHoraCotacao.slice(0, 19).replace(" ", "T") + "-03:00").toISOString(), fonte: "Banco Central (PTAX)" };
+    } catch (e) { return null; }
+  }));
+  return fx.filter(Boolean);
+}
 async function atualizarPortal(comNoticias) {
   if (!$("#portal") || document.hidden) return;
   const tarefas = [apiPortal("/api/mercado").then((d) => { if (d.itens.length) { S.portal.mercado = d; S.portal.quandoM = Date.now(); } S.portal.erroM = !d.itens.length; })
@@ -4357,6 +4383,11 @@ async function atualizarPortal(comNoticias) {
   if (comNoticias) tarefas.push(apiPortal("/api/noticias").then((d) => { if (d.itens.length) { S.portal.noticias = d; S.portal.quandoN = Date.now(); } S.portal.erroN = !d.itens.length && !S.portal.noticias; })
     .catch(() => { S.portal.erroN = !S.portal.noticias; }));
   await Promise.all(tarefas);
+  const m = S.portal.mercado;
+  if (!m?.itens.some((i) => i.tipo === "moeda")) {
+    const fx = await moedasNoNavegador().catch(() => []);
+    if (fx.length) { S.portal.mercado = { atualizado: m?.atualizado || new Date().toISOString(), itens: [...fx, ...(m?.itens || [])] }; S.portal.erroM = false; S.portal.quandoM = Date.now(); }
+  }
   pintarHoraPortal(); pintarCotas(); pintarDestaques(); pintarNoticias();
 }
 function ligarPortal() {
