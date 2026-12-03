@@ -419,6 +419,98 @@ th.ordena[aria-sort=descending]::after{content:" ▾"} th.ordena[aria-sort=ascen
 .lista-carteiras .renomear-carteira{position:absolute;top:10px;right:46px;padding:7px;border:1px solid transparent;border-radius:8px;background:none;color:var(--tinta-3);cursor:pointer;opacity:0;display:flex}
 .cartao-carteira:hover .renomear-carteira,.lista-carteiras .renomear-carteira:focus-visible{opacity:1}
 .lista-carteiras .renomear-carteira:hover{color:var(--verde);background:var(--verde-claro)}
+/* tela inicial: carteiras em pilha e o portal de mercado e notícias */
+.inicio-grade{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:22px;align-items:start}
+.inicio-esq{display:flex;flex-direction:column;gap:20px;min-width:0}
+@media (max-width:1080px){.inicio-grade{display:flex;flex-direction:column}.inicio-esq{display:contents}
+  .pilha-area{order:1}.portal{order:2}.pesquisa-inicio{order:3}.inicio-grade .aloc{order:4}}
+.pilha-area,.portal{min-width:0;max-width:100%}
+@media (max-width:1080px){.inicio-grade > *,.inicio-esq > *{width:100%;min-width:0}}
+.pilha-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.pilha-cab h2{margin:0;font-size:19px}
+.pilha{position:relative;height:250px;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pilha.n2{height:268px}.pilha.n3{height:286px}.pilha.n4{height:304px}
+.pilha:focus-visible{box-shadow:0 0 0 3px var(--verde-claro);border-radius:18px}
+.cc{position:absolute;left:0;right:0;bottom:0;height:250px;border-radius:18px;padding:16px 18px 14px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 52%,#06130d));box-shadow:0 10px 26px -14px rgba(8,30,20,.55);
+  display:flex;flex-direction:column;transform-origin:50% 0;
+  transform:translateY(calc(var(--d,0) * -18px)) scale(calc(1 - var(--d,0) * .045));cursor:pointer}
+.cc::after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.cc:not(.frente){filter:saturate(.85) brightness(.93)}
+.cc.escondida{opacity:0;pointer-events:none}
+.cc-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
+.cc-topo strong{font-size:16.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-acoes{display:flex;gap:2px;flex:none}
+.cc-icone{display:flex;padding:6px;border-radius:8px;border:0;background:none;color:rgba(255,255,255,.75);cursor:pointer}
+.cc-icone:hover,.cc-icone:focus-visible{background:rgba(255,255,255,.16);color:#fff}
+.cc .cc-valor{font-size:27px;margin-top:4px;font-variant-numeric:tabular-nums}
+.cc .cc-dia{color:rgba(255,255,255,.85)}
+.cc .alta{color:#A6F3CF}.cc .baixa{color:#FFC4B8}
+.cc .cc-spark{height:40px;margin:8px 0 6px}
+.cc .cc-spark svg{height:40px}
+.cc .cc-spark polyline{stroke:rgba(255,255,255,.9)}
+.cc .cc-dados{border-top:1px solid rgba(255,255,255,.18);padding-top:9px;margin-top:auto}
+.cc .cc-dados small{color:rgba(255,255,255,.7)}
+.cc-vazia{margin:14px 0 0;color:rgba(255,255,255,.85);max-width:300px}
+.cc-abrir{position:absolute;right:16px;top:58px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;
+  padding:6px 13px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.cc-abrir:hover,.cc-abrir:focus-visible{background:#fff;color:var(--cc)}
+.cc-vazia + .cc-abrir,.cc .cc-vazia ~ .cc-abrir{position:static;align-self:flex-start;margin-top:auto}
+.pilha-ctrl{display:flex;align-items:center;gap:8px;margin-top:12px}
+.pilha-seta{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--linha);background:var(--branco);color:var(--tinta);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pilha-seta:hover{border-color:var(--verde);color:var(--verde)}
+.pilha-nomes{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.pilha-nomes::-webkit-scrollbar{display:none}
+.pilha-nomes button{flex:none;border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--tinta-2);cursor:pointer;display:flex;align-items:center;gap:6px}
+.pilha-nomes button i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.pilha-nomes button[aria-selected=true]{border-color:var(--tinta);color:var(--tinta)}
+.pilha-area .nova{margin-top:10px;width:100%;border:1px dashed var(--linha);background:none;border-radius:var(--r);padding:11px;color:var(--verde);font:inherit;font-weight:650;cursor:pointer}
+.pilha-area .nova:hover{border-color:var(--verde);background:var(--verde-claro)}
+.pilha-area.vazia{border:1px dashed var(--linha);border-radius:18px;padding:24px}
+html.anima .pilha .cc{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s,opacity .3s}
+html.anima .pilha .cc.frente:hover{transform:translateY(-3px)}
+html.anima .pilha .cc.saindo{animation:cc-sai .32s cubic-bezier(.5,0,.75,0) forwards}
+html.anima .pilha .cc.voltando{animation:cc-volta .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes cc-sai{to{transform:translate(-18%,24px) rotate(-5deg);opacity:0}}
+@keyframes cc-volta{from{transform:translate(-18%,24px) rotate(-5deg);opacity:0}}
+.portal{padding:18px 20px 16px;min-width:0}
+.portal-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.portal-cab h2{margin:0;font-size:19px}
+.portal-hora{font-size:12.5px;color:var(--tinta-3);display:flex;align-items:center;gap:6px}
+.portal-hora i{width:7px;height:7px;border-radius:50%;background:var(--verde-2)}
+html.anima .portal-hora i{animation:pulsa 2s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.25}}
+.cotas{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin-bottom:14px}
+.cota{border:1px solid var(--linha-2);border-radius:10px;padding:9px 11px;background:var(--papel);min-width:0}
+.cota span{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--tinta-3)}
+.cota strong{display:block;font-size:15.5px;font-variant-numeric:tabular-nums;margin:2px 0 1px;white-space:nowrap}
+.cota em{font-style:normal;font-size:12.5px;font-weight:700}
+.destaques{display:grid;gap:8px;margin-bottom:16px}
+.destaque{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--papel);border:1px solid var(--linha-2);text-decoration:none;color:var(--tinta)}
+a.destaque:hover{border-color:var(--verde)}
+.destaque .d-num{flex:none;min-width:64px;text-align:center;font-weight:800;font-size:14px;padding:6px 8px;border-radius:8px;background:var(--verde-claro);color:var(--verde);font-variant-numeric:tabular-nums}
+.destaque .d-num.baixa{background:var(--queda-claro);color:var(--queda)}
+.destaque strong{display:block;font-size:14.5px;line-height:1.3}
+.destaque small{display:block;font-size:12px;color:var(--tinta-3);margin-top:1px}
+.portal-filtros{margin:0 0 6px}
+.noticias{list-style:none;margin:0;padding:0}
+.noticias li{border-top:1px solid var(--linha-2);padding:10px 0}
+.noticias li:first-child{border-top:none}
+.n-link{display:block;text-decoration:none;color:var(--tinta)}
+.n-link strong{display:block;font-size:14.5px;line-height:1.35;font-weight:650}
+.n-link:hover strong{color:var(--verde);text-decoration:underline;text-underline-offset:2px}
+.n-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--tinta-3)}
+.n-tema{font-weight:700;color:var(--verde)}
+.n-tema.cripto{color:var(--ouro)}.n-tema.economia{color:#3F7FA6}
+.n-tk{font-weight:700;font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--verde-claro);color:var(--verde);text-decoration:none}
+.n-tk:hover{background:var(--verde);color:#fff}
+.portal-mais{margin-top:6px}
+.portal-aviso{margin:12px 0 0;font-size:12px;color:var(--tinta-3);line-height:1.45}
+.portal-erro{padding:14px;border:1px dashed var(--linha);border-radius:10px;color:var(--tinta-2);font-size:14px}
+.esqueleto{display:block;border-radius:8px;background:var(--linha-2)}
+html.anima .esqueleto{background:linear-gradient(90deg,var(--linha-2) 30%,var(--papel) 50%,var(--linha-2) 70%);background-size:220% 100%;animation:brilho 1.3s linear infinite}
+@keyframes brilho{from{background-position:120% 0}to{background-position:-120% 0}}
+
 @media (hover:none){.lista-carteiras .renomear-carteira{opacity:1}}
 .titulo-carteira{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
 .titulo-carteira h1{margin:0}
@@ -793,6 +885,10 @@ html.anima .av-pilares b,html.anima .av-barras b,html.anima .aloc-barra span,htm
 html.anima .aloc-grafico svg{animation:rosca .8s cubic-bezier(.2,.8,.3,1) backwards}
 html.anima .av-nota{animation:encher 1.2s cubic-bezier(.2,.8,.3,1) .15s backwards}
 html.anima .traco{stroke-dasharray:1;animation:desenhar 1.1s cubic-bezier(.4,0,.2,1) backwards}
+/* linhas com espessura fixa (vector-effect) não aceitam o tracejado: revelam da esquerda para a direita */
+html.anima .traco[vector-effect]{stroke-dasharray:none;animation:none}
+html.anima svg:has(> .traco[vector-effect]){animation:revela-x 1.1s cubic-bezier(.4,0,.2,1) backwards}
+@keyframes revela-x{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 html.anima .area-surge{animation:aparecer .9s ease .35s backwards}
 html.anima .barra-sobe{transform-box:fill-box;transform-origin:50% 100%;animation:sobe .6s cubic-bezier(.2,.8,.3,1) calc(var(--k, 0) * 45ms) backwards}
 /* mouse por cima */
@@ -2425,38 +2521,20 @@ function telaCarteiras() {
     </div></header>
     <main class="conteudo" style="margin:0 auto;padding-top:34px">
     <div class="cabeca"><div><h1>Olá, ${esc(S.estado.perfil.nome.split(" ")[0])}. Qual carteira vamos abrir?</h1></div></div>
-    <div class="topo-carteiras">
-    <div class="coluna-carteiras">
-    <div class="lista-carteiras">
-      ${cs.map((c) => { const r = resumoCarteira(c);
-        return `<div class="cartao-carteira"><button data-id="${c.id}"><strong>${esc(c.nome)}</strong>
-          ${r.pos.length ? `<span class="cc-valor">${brl(r.total)}</span>
-          <span class="cc-dia ${cls(r.dia)}">${r.dia >= 0 ? "+" : "-"}${brl(Math.abs(r.dia)).replace("-", "")} (${pct(r.diaPct, 2, true)}) hoje</span>
-          <span class="cc-spark" data-spark="${c.id}"></span>
-          <span class="cc-dados"><span><small>Resultado</small><b class="${cls(r.resultado)}">${pct(r.resultadoPct, 1, true)}</b></span>
-            <span><small>Yield</small><b>${pct(r.yield, 1)}</b></span><span><small>Ativos</small><b>${r.pos.length}</b></span></span>`
-          : `<span class="sutil">Ainda sem ativos. Abra para importar da B3 ou lançar compras.</span>`}</button>
-          <button class="renomear-carteira" data-renomear="${c.id}" aria-label="Renomear a carteira ${esc(c.nome)}" title="Renomear carteira">${ICO.lapis}</button>
-          <button class="excluir-carteira" data-excluir="${c.id}" aria-label="Excluir a carteira ${esc(c.nome)}" title="Excluir carteira">${ICO.lixo}</button></div>`; }).join("")}
-      <button class="nova" id="nova-carteira">Criar carteira</button>
-    </div>
-    ${S.ativos.length ? blocoPesquisa() : ""}
-    </div>
-    ${blocoAlocacao()}
+    <div class="inicio-grade">
+      <div class="inicio-esq">
+        ${blocoPilha(cs)}
+        ${S.ativos.length ? blocoPesquisa() : ""}
+        ${blocoAlocacao()}
+      </div>
+      ${blocoPortal()}
     </div>
     ${blocoRumo()}
     ${S.ativos.length ? blocoMercado() : ""}</main>${rodapeSite()}`;
-  // mini gráfico da evolução de cada carteira nos últimos 3 meses
-  for (const c of cs) {
-    if (!c.lancamentos.length) continue;
-    evolucao(c).then((ev) => {
-      const corte = new Date(Date.now() - 92 * 864e5).toISOString().slice(0, 10);
-      const el = $(`[data-spark="${c.id}"]`); if (el) el.innerHTML = miniGrafico(ev.filter((p) => p.d >= corte && p.v > 0));
-    }).catch(() => {});
-  }
-  $$(".lista-carteiras button[data-id]").forEach((b) => b.onclick = () => { S.estado.ativa = b.dataset.id; salvar(); ir("#carteira"); });
-  $$("[data-excluir]").forEach((b) => b.onclick = async () => { if (await excluirCarteira(b.dataset.excluir)) telaCarteiras(); });
-  $$("[data-renomear]").forEach((b) => b.onclick = async () => { if (await renomearCarteira(b.dataset.renomear)) telaCarteiras(); });
+  $$("[data-excluir]").forEach((b) => b.onclick = async (e) => { e.stopPropagation(); if (await excluirCarteira(b.dataset.excluir)) telaCarteiras(); });
+  $$("[data-renomear]").forEach((b) => b.onclick = async (e) => { e.stopPropagation(); if (await renomearCarteira(b.dataset.renomear)) telaCarteiras(); });
+  ligarPilha(cs);
+  ligarPortal();
   const criarCarteira = async () => {
     if (!ehOuro() && cs.length >= LIMITES_GRATIS.carteiras) { pedirOuro("carteiras"); return false; }
     const nome = await perguntar({ titulo: "Criar carteira", rotulo: "Nome da carteira", botao: "Criar carteira",
@@ -4039,6 +4117,259 @@ function blocoMercado() {
   return `<section class="mercado"><div class="cabeca" style="margin:34px 0 12px"><h2 style="margin:0">Mercado hoje</h2><span class="fraco">Fechamento de ${dataBR(S.meta?.ultimo_pregao)}</span></div>
     <div class="grade g-3">${lista("Maiores altas", altas)}${lista("Maiores baixas", baixas)}${lista("Mais negociadas", negociadas, "liq")}</div></section>`;
 }
+
+/* ---------- tela inicial: as carteiras numa pilha de cartões ---------- */
+let pilhaFrente = 0;
+function cartaoPilha(c, i) {
+  const r = resumoCarteira(c);
+  return `<article class="cc" data-i="${i}" style="--cc:${PALETA[i % PALETA.length]}" aria-label="Carteira ${esc(c.nome)}">
+    <header class="cc-topo"><strong>${esc(c.nome)}</strong><span class="cc-acoes">
+      <button class="cc-icone" data-renomear="${c.id}" aria-label="Renomear a carteira ${esc(c.nome)}" title="Renomear carteira">${ICO.lapis}</button>
+      <button class="cc-icone" data-excluir="${c.id}" aria-label="Excluir a carteira ${esc(c.nome)}" title="Excluir carteira">${ICO.lixo}</button></span></header>
+    ${r.pos.length ? `<span class="cc-valor">${brl(r.total)}</span>
+      <span class="cc-dia"><b class="${cls(r.dia)}">${r.dia >= 0 ? "+" : "−"}${brl(Math.abs(r.dia)).replace("-", "")} (${pct(r.diaPct, 2, true)})</b> no último pregão</span>
+      <span class="cc-spark" data-spark="${c.id}"></span>
+      <span class="cc-dados"><span><small>Resultado</small><b class="${cls(r.resultado)}">${pct(r.resultadoPct, 1, true)}</b></span>
+        <span><small>Yield</small><b>${pct(r.yield, 1)}</b></span><span><small>Ativos</small><b>${r.pos.length}</b></span></span>`
+    : `<p class="cc-vazia">Ainda sem ativos. Abra para importar da B3 ou lançar compras.</p>`}
+    <button class="cc-abrir" data-abrir="${c.id}">Abrir carteira</button>
+  </article>`;
+}
+function blocoPilha(cs) {
+  if (!cs.length) return `<section class="pilha-area vazia" aria-labelledby="pilha-t"><h2 id="pilha-t" style="margin:0 0 6px;font-size:19px">Suas carteiras</h2>
+      <p class="sutil" style="margin:0 0 14px">Crie a primeira carteira para acompanhar seus investimentos num lugar só.</p>
+      <button class="btn primario" id="nova-carteira">Criar carteira</button></section>`;
+  const ativa = cs.findIndex((c) => c.id === S.estado.ativa);
+  pilhaFrente = ativa >= 0 ? ativa : Math.min(pilhaFrente, cs.length - 1);
+  const varias = cs.length > 1;
+  return `<section class="pilha-area" aria-labelledby="pilha-t">
+    <div class="pilha-cab"><h2 id="pilha-t">Suas carteiras</h2>${varias ? `<span class="fraco" id="pilha-pos" aria-live="polite"></span>` : ""}</div>
+    <div class="pilha n${Math.min(cs.length, 4)}" id="pilha" ${varias ? `tabindex="0" aria-label="Carteiras. Use as setas do teclado ou arraste para trocar."` : ""}>${cs.map(cartaoPilha).join("")}</div>
+    ${varias ? `<div class="pilha-ctrl"><button class="pilha-seta" id="pilha-ant" aria-label="Carteira anterior">‹</button>
+      <div class="pilha-nomes" role="tablist" aria-label="Escolher carteira">${cs.map((c, i) => `<button role="tab" data-pilha="${i}" style="--cc:${PALETA[i % PALETA.length]}"><i></i>${esc(c.nome)}</button>`).join("")}</div>
+      <button class="pilha-seta" id="pilha-prox" aria-label="Próxima carteira">›</button></div>` : ""}
+    <button class="nova" id="nova-carteira">Criar carteira</button></section>`;
+}
+function pintarPilha() {
+  const cartoes = $$("#pilha .cc"), n = cartoes.length;
+  for (const el of cartoes) {
+    const d = (+el.dataset.i - pilhaFrente + n) % n;
+    el.style.setProperty("--d", Math.min(d, 3));
+    el.style.zIndex = String(20 - d);
+    el.classList.toggle("frente", d === 0);
+    el.classList.toggle("escondida", d > 3);
+    el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+    $$("button", el).forEach((b) => (b.tabIndex = d === 0 ? 0 : -1));
+  }
+  $$("[data-pilha]").forEach((b) => { const on = +b.dataset.pilha === pilhaFrente; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  const sel = $(`[data-pilha="${pilhaFrente}"]`), trilho = sel?.parentElement;
+  if (trilho && (sel.offsetLeft < trilho.scrollLeft || sel.offsetLeft + sel.offsetWidth > trilho.scrollLeft + trilho.clientWidth))
+    trilho.scrollTo({ left: sel.offsetLeft - 8, behavior: "smooth" });
+  if ($("#pilha-pos")) $("#pilha-pos").textContent = `${pilhaFrente + 1} de ${n}`;
+}
+function ligarPilha(cs) {
+  const pilha = $("#pilha"); if (!pilha) return;
+  for (const c of cs) {   // mini gráfico dos últimos 3 meses de cada carteira
+    if (!c.lancamentos.length) continue;
+    evolucao(c).then((ev) => {
+      const corte = new Date(Date.now() - 92 * 864e5).toISOString().slice(0, 10);
+      const el = $(`[data-spark="${c.id}"]`); if (el) el.innerHTML = miniGrafico(ev.filter((p) => p.d >= corte && p.v > 0));
+    }).catch(() => {});
+  }
+  const n = cs.length, anima = () => document.documentElement.classList.contains("anima");
+  let ocupado = false;
+  const mostrar = (i, dir) => {
+    i = (i + n) % n;
+    if (i === pilhaFrente || ocupado) return;
+    S.estado.ativa = cs[i].id;   // os atalhos do topo (Carteira, Proventos…) passam a abrir esta
+    if (!anima()) { pilhaFrente = i; pintarPilha(); return; }
+    ocupado = true;
+    const velha = $(`#pilha .cc[data-i="${pilhaFrente}"]`);
+    if (dir > 0 && velha) {   // a da frente sai pela esquerda e vai para o fundo
+      velha.classList.add("saindo");
+      setTimeout(() => { velha.classList.remove("saindo"); pilhaFrente = i; pintarPilha(); ocupado = false; }, 300);
+    } else {   // a escolhida volta para a frente
+      pilhaFrente = i; pintarPilha();
+      const nova = $(`#pilha .cc[data-i="${i}"]`); nova?.classList.add("voltando");
+      setTimeout(() => { nova?.classList.remove("voltando"); ocupado = false; }, 430);
+    }
+  };
+  const abrir = (id) => { S.estado.ativa = id; salvar(); ir("#carteira"); };
+  pintarPilha();
+  if (n > 1) {
+    $("#pilha-ant").onclick = () => mostrar(pilhaFrente - 1, -1);
+    $("#pilha-prox").onclick = () => mostrar(pilhaFrente + 1, 1);
+    $$("[data-pilha]").forEach((b) => b.onclick = () => mostrar(+b.dataset.pilha, +b.dataset.pilha > pilhaFrente ? 1 : -1));
+    $(".pilha-nomes").onkeydown = (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); mostrar(pilhaFrente + (e.key === "ArrowRight" ? 1 : -1), e.key === "ArrowRight" ? 1 : -1); $(`[data-pilha="${pilhaFrente}"]`)?.focus(); } };
+    pilha.onkeydown = (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); mostrar(pilhaFrente + 1, 1); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); mostrar(pilhaFrente - 1, -1); }
+      else if (e.key === "Enter" && e.target === pilha) abrir(cs[pilhaFrente].id);
+    };
+  }
+  // arrastar para o lado troca; tocar na da frente abre; tocar numa de trás traz para a frente
+  let x0 = null, y0 = 0, arrastou = false;
+  pilha.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; arrastou = false; });
+  pilha.addEventListener("pointermove", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) arrastou = true; });
+  pilha.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (n > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostrar(pilhaFrente + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  });
+  pilha.addEventListener("click", (e) => {
+    if (arrastou) { arrastou = false; return; }
+    if (e.target.closest(".cc-icone")) return;
+    const cartao = e.target.closest(".cc"); if (!cartao) return;
+    const i = +cartao.dataset.i;
+    if (i === pilhaFrente) abrir(cs[i].id); else mostrar(i, -1);
+  });
+}
+
+/* ---------- tela inicial: portal de mercado e notícias (cotações ao vivo e manchetes das fontes) ---------- */
+S.portal = { mercado: null, noticias: null, filtro: "tudo", ver: 12, erroM: false, erroN: false, quandoM: 0, quandoN: 0 };
+let portalTimer = null;
+const APELIDOS = { PETR: "Petrobras", ITUB: "Itaú", BBDC: "Bradesco", BBAS: "Banco do Brasil", WEGE: "WEG", ABEV: "Ambev", ELET: "Eletrobras",
+  TAEE: "Taesa", BPAC: "BTG", SANB: "Santander", SUZB: "Suzano", GGBR: "Gerdau", GOAU: "Gerdau", EMBR: "Embraer", EMBJ: "Embraer", RENT: "Localiza",
+  MGLU: "Magalu|Magazine Luiza", RAIZ: "Raízen", SBSP: "Sabesp", CPLE: "Copel", CMIG: "Cemig", KLBN: "Klabin", JBSS: "JBS", RDOR: "Rede D'Or",
+  HAPV: "Hapvida", USIM: "Usiminas", CSNA: "CSN", PRIO: "PRIO|PetroRio", EGIE: "Engie", BBSE: "BB Seguridade", CXSE: "Caixa Seguridade",
+  VIVT: "Vivo|Telefônica", TIMS: "TIM", RADL: "RD Saúde|Raia Drogasil", LREN: "Renner", ITSA: "Itaúsa", CMIN: "CSN Mineração", MRFG: "Marfrig",
+  BRFS: "BRF", MBRF: "MBRF|Marfrig|BRF", SAPR: "Sanepar", TTEN: "3tentos", CYRE: "Cyrela", MRVE: "MRV", NTCO: "Natura", VBBR: "Vibra", UGPA: "Ultrapar",
+  CSAN: "Cosan", RAIL: "Rumo", AZZA: "Azzas", ASAI: "Assaí", CRFB: "Carrefour", SMTO: "São Martinho", POMO: "Marcopolo", ENEV: "Eneva", EQTL: "Equatorial", ISAE: "ISA Energia" };
+function blocoPortal() {
+  const cel = (n) => Array.from({ length: n }, () => `<div class="cota"><span class="esqueleto" style="height:11px;width:55%"></span><span class="esqueleto" style="height:16px;width:80%;margin:6px 0 4px"></span><span class="esqueleto" style="height:11px;width:40%"></span></div>`).join("");
+  const linha = () => `<li><span class="esqueleto" style="height:14px;width:92%"></span><span class="esqueleto" style="height:14px;width:60%;margin-top:6px"></span><span class="esqueleto" style="height:10px;width:34%;margin-top:8px"></span></li>`;
+  return `<section class="painel portal" id="portal" aria-labelledby="portal-t">
+    <div class="portal-cab"><h2 id="portal-t">Mercado e notícias</h2><span class="portal-hora" id="portal-hora" aria-live="polite">Carregando…</span></div>
+    <div class="cotas" id="portal-cotas">${cel(6)}</div>
+    <div class="destaques" id="portal-destaques"></div>
+    <div class="chips portal-filtros" id="portal-filtros" role="group" aria-label="Filtrar notícias"></div>
+    <ol class="noticias" id="portal-noticias">${linha()}${linha()}${linha()}${linha()}</ol>
+    <div class="portal-mais" id="portal-mais"></div>
+    <p class="portal-aviso" id="portal-aviso"></p></section>`;
+}
+const horaBR = (iso) => iso ? new Date(iso).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }) : "";
+function haQuanto(iso) {
+  const s = (Date.now() - Date.parse(iso)) / 1000;
+  if (!Number.isFinite(s)) return "";
+  if (s < 90) return "agora";
+  if (s < 3600) return `há ${Math.round(s / 60)} min`;
+  if (s < 6 * 3600) return `há ${Math.floor(s / 3600)} h`;
+  const d = new Date(iso), hoje = new Date();
+  const dia = (x) => x.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  const ontem = new Date(Date.now() - 864e5);
+  return (dia(d) === dia(hoje) ? "hoje, " : dia(d) === dia(ontem) ? "ontem, " : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" }) + ", ") + horaBR(iso);
+}
+const precoCota = (i) => i.tipo === "moeda" ? brl(i.preco, 2) : i.preco >= 100000 ? "R$ " + nf(1).format(i.preco / 1000) + " mil" : brl(i.preco, i.preco < 10 ? 2 : 0);
+async function apiPortal(caminho) {
+  const r = await fetch(caminho, { headers: { accept: "application/json" } });
+  if (!r.ok && r.status !== 503) throw new Error("HTTP " + r.status);
+  const d = await r.json();
+  if (!d || !Array.isArray(d.itens)) throw new Error("resposta inválida");
+  return d;
+}
+function tickersDaCarteira() {
+  const set = new Set();
+  for (const c of S.estado.carteiras) for (const p of posicoes(c)) if (p.qtd > 0) set.add(p.ticker);
+  return set;
+}
+// códigos de ativos citados na manchete (PETR4, MXRF11…) e se ela fala de algo da carteira
+function ativosNaManchete(titulo, minhas) {
+  const achados = new Set();
+  for (const m of titulo.toUpperCase().matchAll(/\b([A-Z0-9]{4}\d{1,2})\b/g)) if (S.porTicker[m[1]]) achados.add(m[1]);
+  let minha = [...achados].some((t) => minhas.has(t));
+  if (!minha) for (const t of minhas) {
+    const raiz = t.slice(0, 4), ap = APELIDOS[raiz];
+    if (ap && new RegExp(`(^|[^\\p{L}])(${ap})([^\\p{L}]|$)`, "u").test(titulo)) { minha = true; achados.add(t); }
+  }
+  return { tks: [...achados].slice(0, 3), minha };
+}
+function pintarCotas() {
+  const box = $("#portal-cotas"); if (!box) return;
+  const m = S.portal.mercado, bova = S.porTicker.BOVA11;
+  const cel = (nome, preco, v, janela, titulo) => `<div class="cota" title="${esc(titulo)}"><span>${nome}<small>${janela}</small></span><strong>${preco}</strong><em class="${cls(v)}">${v == null ? "–" : pct(v, Math.abs(v) < 0.1 ? 2 : 1, true)}</em></div>`;
+  const vivos = (m?.itens || []).map((i) => cel(esc(i.nome), precoCota(i), i.var, i.janela === "24h" ? "24h" : "hoje", `${i.nome}: ${precoCota(i)}, pela ${i.fonte}${i.quando ? " às " + horaBR(i.quando) : ""}`));
+  const ibov = bova?.var_dia != null ? `<div class="cota" title="Ibovespa pelo BOVA11, o ETF que segue o índice. Fechamento de ${esc(dataBR(S.meta?.ultimo_pregao))} na B3"><span>Ibovespa<small>fech. ${esc(dataBR(S.meta?.ultimo_pregao).slice(0, 5))}</small></span><strong class="${cls(bova.var_dia)}">${pct(bova.var_dia, 2, true)}</strong><em style="font-weight:500;color:var(--tinta-3)">pelo BOVA11</em></div>` : "";
+  if (!vivos.length && S.portal.erroM) { box.innerHTML = ibov || ""; return; }
+  if (!vivos.length) return;
+  box.innerHTML = vivos.slice(0, 2).join("") + ibov + vivos.slice(2).join("");
+}
+function pintarDestaques() {
+  const box = $("#portal-destaques"); if (!box) return;
+  const m = S.portal.mercado?.itens || [], c = [];
+  const verbo = (v) => (v < 0 ? "cai" : "sobe");
+  for (const i of m) {
+    if (i.var == null) continue;
+    const forte = i.tipo === "cripto" ? Math.abs(i.var) / 0.03 : Math.abs(i.var) / 0.005;
+    if (i.id !== "BTC" && forte < 1) continue;
+    c.push({ peso: i.id === "BTC" ? 99 : forte, v: i.var,
+      titulo: `${i.nome} ${verbo(i.var)} ${pct(Math.abs(i.var), i.tipo === "moeda" ? 2 : 1)} ${i.janela === "24h" ? "em 24 horas" : "hoje"}`,
+      sub: `${i.tipo === "moeda" ? brl(i.preco, 4) : brl(i.preco, 0)}, pela ${i.fonte}${i.quando ? " às " + horaBR(i.quando) : ""}` });
+  }
+  const pregao = dataBR(S.meta?.ultimo_pregao), bova = S.porTicker.BOVA11;
+  if (bova?.var_dia != null) c.push({ peso: 50, v: bova.var_dia, href: "#ativo-BOVA11",
+    titulo: `Ibovespa fechou em ${bova.var_dia >= 0 ? "alta" : "queda"} de ${pct(Math.abs(bova.var_dia), 2)}`, sub: `No pregão de ${pregao}, pelo BOVA11, o ETF que segue o índice. Fonte: B3.` });
+  const minhas = tickersDaCarteira();
+  const mexeu = [...minhas].map((t) => S.porTicker[t]).filter((a) => a?.var_dia != null).sort((a, b) => Math.abs(b.var_dia) - Math.abs(a.var_dia))[0];
+  if (mexeu && Math.abs(mexeu.var_dia) >= 0.02) c.push({ peso: Math.abs(mexeu.var_dia) / 0.03, v: mexeu.var_dia, href: "#ativo-" + mexeu.t,
+    titulo: `Da sua carteira: ${mexeu.t} ${mexeu.var_dia < 0 ? "caiu" : "subiu"} ${pct(Math.abs(mexeu.var_dia), 1)}`, sub: `No pregão de ${pregao}, a ${brl(mexeu.preco)}. Fonte: B3.` });
+  else {
+    const liq = S.ativos.filter((a) => a.var_dia != null && (a.liq || 0) >= 2e7).sort((a, b) => Math.abs(b.var_dia) - Math.abs(a.var_dia))[0];
+    if (liq) c.push({ peso: 1, v: liq.var_dia, href: "#ativo-" + liq.t, titulo: `${liq.var_dia >= 0 ? "Maior alta" : "Maior queda"} entre as mais negociadas: ${liq.t}, ${pct(liq.var_dia, 1, true)}`, sub: `No pregão de ${pregao}. Fonte: B3.` });
+  }
+  const top = c.sort((a, b) => b.peso - a.peso).slice(0, 4);
+  box.innerHTML = top.map((d) => { const tag = d.href ? "a" : "div";
+    return `<${tag} class="destaque"${d.href ? ` href="${d.href}"` : ""}><span class="d-num ${cls(d.v)}">${pct(d.v, Math.abs(d.v) < 0.1 ? 2 : 1, true)}</span><div><strong>${esc(d.titulo)}</strong><small>${esc(d.sub)}</small></div></${tag}>`; }).join("");
+}
+function pintarNoticias() {
+  const lista = $("#portal-noticias"); if (!lista) return;
+  const N = S.portal.noticias;
+  if (!N) {
+    if (S.portal.erroN) { lista.innerHTML = `<li class="portal-erro">Não deu para carregar as notícias agora. <button class="btn texto" id="portal-tentar" style="padding:0 4px">Tentar de novo</button></li>`;
+      $("#portal-tentar").onclick = () => atualizarPortal(true); }
+    return;
+  }
+  const minhas = tickersDaCarteira();
+  const itens = N.itens.filter((n) => /^https:\/\//.test(n.u)).map((n) => ({ ...n, ...ativosNaManchete(n.t, minhas) }));
+  const temMinhas = itens.some((n) => n.minha);
+  const filtros = [["tudo", "Tudo"], ["Mercado", "Mercado"], ["Economia", "Economia"], ["Cripto", "Cripto"], ...(temMinhas ? [["minhas", "Da sua carteira"]] : [])];
+  if (!filtros.some(([k]) => k === S.portal.filtro)) S.portal.filtro = "tudo";
+  $("#portal-filtros").innerHTML = filtros.map(([k, nome]) => `<button class="chip" data-filtro="${k}" aria-pressed="${S.portal.filtro === k}">${nome}</button>`).join("");
+  $$("[data-filtro]").forEach((b) => b.onclick = () => { S.portal.filtro = b.dataset.filtro; S.portal.ver = innerWidth < 700 ? 6 : 12; pintarNoticias(); });
+  const f = S.portal.filtro, vis = itens.filter((n) => f === "tudo" || (f === "minhas" ? n.minha : n.c === f));
+  const ver = vis.slice(0, S.portal.ver);
+  lista.innerHTML = ver.length ? ver.map((n) => `<li><a class="n-link" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer nofollow"><strong>${esc(n.t)}</strong></a>
+      <span class="n-meta"><span class="n-tema ${esc(n.c.toLowerCase())}">${esc(n.c)}</span><span>${esc(n.f)}, ${haQuanto(n.d)}</span>${n.tks.map((t) => `<a class="n-tk" href="#ativo-${esc(t)}" title="Abrir ${esc(t)} no Milhão">${esc(t)}</a>`).join("")}</span></li>`).join("")
+    : `<li class="fraco" style="padding:14px 0">Nenhuma notícia ${f === "minhas" ? "sobre os ativos da sua carteira" : "nesse tema"} nas últimas horas.</li>`;
+  $("#portal-mais").innerHTML = vis.length > ver.length ? `<button class="btn texto" id="portal-ver-mais">Mostrar mais ${Math.min(12, vis.length - ver.length)} notícias</button>` : "";
+  if ($("#portal-ver-mais")) $("#portal-ver-mais").onclick = () => { S.portal.ver += 12; pintarNoticias(); };
+  const ok = N.fontes.filter((x) => x.ok).map((x) => x.nome);
+  $("#portal-aviso").innerHTML = `Manchetes e links publicados pelas próprias fontes${ok.length ? ` (${esc(ok.join(", ").replace(/, ([^,]*)$/, " e $1"))})` : ""}; o Milhão não muda o texto. Dólar e euro pela AwesomeAPI e cripto pela ${esc(S.portal.mercado?.itens?.find((i) => i.tipo === "cripto")?.fonte || "CoinGecko")}, atualizados a cada 2 minutos. Ibovespa e ações: fechamento da B3. Nada aqui é recomendação de investimento.`;
+}
+function pintarHoraPortal() {
+  const h = $("#portal-hora"); if (!h) return;
+  const m = S.portal.mercado;
+  h.innerHTML = m ? `<i></i>Ao vivo, atualizado às ${horaBR(m.atualizado)}` : S.portal.erroM ? "Cotações indisponíveis agora" : "Carregando…";
+}
+async function atualizarPortal(comNoticias) {
+  if (!$("#portal") || document.hidden) return;
+  const tarefas = [apiPortal("/api/mercado").then((d) => { if (d.itens.length) { S.portal.mercado = d; S.portal.quandoM = Date.now(); } S.portal.erroM = !d.itens.length; })
+    .catch(() => { S.portal.erroM = !S.portal.mercado; })];
+  if (comNoticias) tarefas.push(apiPortal("/api/noticias").then((d) => { if (d.itens.length) { S.portal.noticias = d; S.portal.quandoN = Date.now(); } S.portal.erroN = !d.itens.length && !S.portal.noticias; })
+    .catch(() => { S.portal.erroN = !S.portal.noticias; }));
+  await Promise.all(tarefas);
+  pintarHoraPortal(); pintarCotas(); pintarDestaques(); pintarNoticias();
+}
+function ligarPortal() {
+  clearInterval(portalTimer);
+  if (!$("#portal")) return;
+  S.portal.ver = innerWidth < 700 ? 6 : 12;
+  if (S.portal.mercado || S.portal.noticias) { pintarHoraPortal(); pintarCotas(); pintarDestaques(); pintarNoticias(); }
+  const velho = (q, s) => Date.now() - q > s * 1000;
+  atualizarPortal(!S.portal.noticias || velho(S.portal.quandoN, 300));
+  let volta = 0;
+  portalTimer = setInterval(() => { if (!$("#portal")) { clearInterval(portalTimer); return; } volta++; atualizarPortal(volta % 5 === 0); }, 120000);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $("#portal") && Date.now() - S.portal.quandoM > 120000) atualizarPortal(Date.now() - S.portal.quandoN > 600000); });
 
 /* ---------- tela: ferramentas ---------- */
 rotas.ferramentas = async (el) => {
