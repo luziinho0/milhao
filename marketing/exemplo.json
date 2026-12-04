@@ -1,0 +1,116 @@
+{
+ "dia": "03-12",
+ "capa_titulo": "Posts do dia · 3 de dezembro",
+ "capa_texto": "Exemplo do formato. Cada página traz a arte e a legenda pronta para copiar.",
+ "posts": [
+  {
+   "nome": "mercado-hoje",
+   "modelo": "resumo",
+   "fundo": "queda",
+   "eyebrow": "Resumo do mercado",
+   "data": "3 de dezembro",
+   "titulo": "Dia de tensão: bolsa cai, dólar dispara",
+   "blocos": [
+    {
+     "rotulo": "Ibovespa",
+     "valor": "−1,11%",
+     "tom": "cai",
+     "detalhe": "Fechou em queda com as incertezas fiscais"
+    },
+    {
+     "rotulo": "Dólar",
+     "valor": "R$ 5,68",
+     "detalhe": "+1,77% no dia",
+     "detalhe_tom": "sobe"
+    },
+    {
+     "rotulo": "Bitcoin",
+     "valor": "R$ 302 mil",
+     "detalhe": "−8,9% em 24 horas",
+     "detalhe_tom": "cai"
+    },
+    {
+     "rotulo": "Selic",
+     "valor": "13,75%",
+     "detalhe": "ao ano, a meta do Banco Central"
+    }
+   ],
+   "fontes": "Fontes: Money Times (Ibovespa), Agência Brasil (dólar), Mercado Bitcoin às 20h40 (bitcoin) e Banco Central (Selic).",
+   "horario": "20h",
+   "legenda": "Dia de tensão no mercado 📉\n\nIbovespa fechou em queda de 1,11%, o dólar subiu 1,77% e foi a R$ 5,68, e o bitcoin caiu cerca de 8,9% em 24 horas. Por trás de quase tudo, a preocupação com as contas do governo.\n\nArrasta pro lado: explicamos o dólar, o bitcoin e por que bolsa e dólar costumam andar em sentidos opostos.\n\nFontes: Money Times, Agência Brasil, Mercado Bitcoin e Banco Central.\nConteúdo informativo, não é recomendação de investimento.\n\n#bolsadevalores #ibovespa #dolar #bitcoin #investimentos #b3 #educacaofinanceira #milhao"
+  },
+  {
+   "nome": "dolar",
+   "modelo": "lista",
+   "fundo": "dolar",
+   "eyebrow": "Dólar",
+   "data": "3 de dezembro",
+   "titulo": "O dólar subiu 1,77% e fechou a R$ 5,68",
+   "lead": "O motivo foi a preocupação com as contas do governo. E no seu bolso?",
+   "itens": [
+    {
+     "t": "Viagem e compras lá fora",
+     "d": "Ficam mais caras, inclusive o que você paga em dólar no cartão."
+    },
+    {
+     "t": "Investimentos no exterior",
+     "d": "BDRs e ETFs de fora sobem em reais quando o dólar sobe."
+    },
+    {
+     "t": "Empresas que exportam",
+     "d": "Recebem em dólar e podem ganhar com a moeda mais alta."
+    }
+   ],
+   "fontes": "Fonte do fechamento: Agência Brasil. Conteúdo informativo, não é recomendação.",
+   "legenda": "O dólar subiu 1,77% hoje e fechou a R$ 5,68 💵\n\nO motivo principal foi a preocupação com as contas do governo. Na prática, isso mexe com a viagem, com quem tem BDR e ETF de fora e com as empresas que exportam.\n\nFonte do fechamento: Agência Brasil.\nConteúdo informativo, não é recomendação de investimento.\n\n#dolar #cambio #economia #investimentos #bdr #educacaofinanceira #milhao"
+  },
+  {
+   "nome": "bitcoin",
+   "modelo": "numero",
+   "fundo": "bitcoin",
+   "eyebrow": "Cripto",
+   "data": "3 de dezembro",
+   "numero": "−8,9%",
+   "tom": "cai",
+   "subtitulo": "o Bitcoin em 24 horas",
+   "texto": "Vale cerca de <b>R$ 302 mil</b>. O medo do dia: computadores quânticos um dia conseguirem quebrar a criptografia que protege as carteiras. <b>Especialistas ainda discutem se o pânico faz sentido.</b>",
+   "fontes": "Preço: Mercado Bitcoin, às 20h40. Notícias: Portal do Bitcoin. Cripto oscila muito; nada aqui é recomendação.",
+   "legenda": "−8,9% em 24 horas ₿\n\nO bitcoin vale cerca de R$ 302 mil (Mercado Bitcoin, às 20h40). O assunto do dia é o medo de que computadores quânticos um dia consigam quebrar a criptografia que protege as carteiras. Especialistas ainda discutem se o pânico faz sentido.\n\nCripto oscila muito. Nada aqui é recomendação.\nFontes: Mercado Bitcoin e Portal do Bitcoin.\n\n#bitcoin #cripto #criptomoedas #btc #computacaoquantica #investimentos #milhao"
+  },
+  {
+   "nome": "voce-sabia",
+   "modelo": "passos",
+   "fundo": "sobe-desce",
+   "eyebrow": "Você sabia?",
+   "data": "3 de dezembro",
+   "titulo": "Por que o dólar sobe quando a bolsa cai?",
+   "passos": [
+    {
+     "t": "O investidor fica inseguro",
+     "d": "Medo com as contas do governo, juros ou o cenário lá fora."
+    },
+    {
+     "t": "Ele tira dinheiro do Brasil",
+     "d": "Vende ações (a bolsa cai) e troca reais por dólares (o dólar sobe)."
+    },
+    {
+     "t": "Foi o que aconteceu hoje",
+     "d": "Ibovespa −1,11% e dólar +1,77%, no mesmo dia."
+    }
+   ],
+   "legenda": "Você sabia? 🤔 Por que o dólar sobe quando a bolsa cai?\n\nQuando o investidor fica inseguro, ele tira dinheiro do Brasil: vende ações (a bolsa cai) e troca reais por dólares (o dólar sobe). Foi exatamente o que aconteceu hoje.\n\nSalva pra lembrar e manda pra quem está começando a investir.\nConteúdo educativo, não é recomendação de investimento.\n\n#educacaofinanceira #investimentosparainiciantes #dolar #bolsadevalores #b3 #milhao"
+  },
+  {
+   "nome": "governo",
+   "modelo": "manchete",
+   "fundo": "governo",
+   "eyebrow": "Economia",
+   "data": "3 de dezembro",
+   "titulo": "Gastos com saúde e educação fora do teto? Planalto diz que não",
+   "lead": "A dúvida sobre as contas públicas foi o que mais pesou no mercado hoje.",
+   "texto": "Segundo o Planalto, o presidente <b>não cogitou</b> submeter esses gastos ao teto do arcabouço fiscal. O mercado acompanha cada sinal sobre as contas do governo, porque elas mexem com <b>juros, dólar e bolsa</b>.",
+   "fontes": "Fonte: InfoMoney. Conteúdo informativo, não é recomendação.",
+   "legenda": "Exemplo de post de manchete.\n\n#economia #milhao"
+  }
+ ]
+}
