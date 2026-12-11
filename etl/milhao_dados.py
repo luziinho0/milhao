@@ -1088,6 +1088,10 @@ def main() -> None:
 
     print("3/5 FIIs", flush=True)
     fgeral, fcomp, fativo = carregar_fii(fonte)
+    saida.mkdir(parents=True, exist_ok=True)
+    (saida / "fii_colunas.json").write_text(json.dumps({   # conferência: nomes das colunas do informe da CVM
+        "geral": list(fgeral.columns), "complemento": list(fcomp.columns), "ativo_passivo": list(fativo.columns)},
+        ensure_ascii=False), encoding="utf-8")
     fii_info: dict[str, dict] = {}
     if not fcomp.empty:
         fcomp = fcomp.sort_values("Data_Referencia")
