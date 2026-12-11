@@ -25,6 +25,7 @@ import re
 import statistics
 import sys
 import time
+import unicodedata
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -395,21 +396,66 @@ def fator_ajuste(evento: dict) -> float | None:
 # --------------------------------------------------------------------------
 # 4. FIIs (informe mensal CVM)
 # --------------------------------------------------------------------------
-def carregar_fii(fonte: Fonte) -> tuple[pd.DataFrame, pd.DataFrame]:
-    geral, comp = [], []
+def carregar_fii(fonte: Fonte) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    geral, comp, ativo = [], [], []
     for ano in (HOJE.year - 1, HOJE.year):
         b = fonte.baixar(URL_FII.format(ano=ano), cache_dias=1)
         if not b:
             continue
-        g, c = ler_csv_zip(b, "_geral_"), ler_csv_zip(b, "_complemento_")
+        g, c, a = ler_csv_zip(b, "_geral_"), ler_csv_zip(b, "_complemento_"), ler_csv_zip(b, "_ativo_passivo_")
         if g is not None:
             geral.append(g)
         if c is not None:
             comp.append(c)
+        if a is not None:
+            ativo.append(a)
     if not comp:
         aviso("informe mensal de FII indisponível")
-        return pd.DataFrame(), pd.DataFrame()
-    return pd.concat(geral, ignore_index=True), pd.concat(comp, ignore_index=True)
+        return pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
+    return (pd.concat(geral, ignore_index=True), pd.concat(comp, ignore_index=True),
+            pd.concat(ativo, ignore_index=True) if ativo else pd.DataFrame())
+
+
+def _norm_col(c: str) -> str:
+    return unicodedata.normalize("NFKD", str(c)).encode("ascii", "ignore").decode().lower().strip()
+
+
+def coluna(df: pd.DataFrame, *partes: str, evitar: tuple = ()) -> str | None:
+    """Acha a coluna cujo nome tem todos os trechos pedidos (a CVM muda nomes entre versões do informe)."""
+    for c in df.columns:
+        n = _norm_col(c)
+        if all(p in n for p in partes) and not any(e in n for e in evitar):
+            return c
+    return None
+
+
+# o que o fundo tem, pelo ativo do informe mensal: cada coluna cai em um grupo
+GRUPOS_FII = {
+    "imoveis": ("terrenos", "imoveis_renda_acabados", "imoveis_renda_construcao", "imoveis_venda_acabados",
+                "imoveis_venda_construcao", "outros_direitos_reais"),
+    "papel": ("cri", "lci", "lig", "letras_hipotecarias", "cepac"),
+    "fiis": ("fii",),
+    "caixa": ("disponibilidades", "titulos_publicos", "titulos_privados", "fundos_renda_fixa"),
+    "outros": ("acoes", "debentures", "bonus_subscricao", "certificados_deposito_valores_mobiliarios",
+               "cedulas_debentures", "fundo_acoes", "fip", "fidc", "fdic", "outras_cotas_fi", "notas_promissorias",
+               "acoes_sociedades_atividades_fii", "cotas_sociedades_atividades_fii", "outros_valores_mobliarios",
+               "outros_valores_mobiliarios"),
+}
+
+
+def composicao_fii(linha: pd.Series) -> dict | None:
+    """Quanto do fundo está em imóveis, em CRI/LCI (papel), em cotas de outros FIIs, em caixa e no resto."""
+    nomes = {_norm_col(c): c for c in linha.index}
+    soma = {}
+    for grupo, cols in GRUPOS_FII.items():
+        vals = [num(linha.get(nomes[c])) for c in cols if c in nomes]
+        if grupo == "imoveis" and not any(v for v in vals if v) and "direitos_bens_imoveis" in nomes:
+            vals = [num(linha.get(nomes["direitos_bens_imoveis"]))]   # informe que só traz o subtotal
+        soma[grupo] = sum(v for v in vals if v and v > 0)
+    total = sum(soma.values())
+    if not total > 0:
+        return None
+    return {k: round(v, 2) for k, v in soma.items()}
 
 
 # --------------------------------------------------------------------------
@@ -882,7 +928,8 @@ def montar_fii(t, preco, pontos, info, provs) -> dict:
                 "ultimo_rendimento": ult, "magic_number": math.ceil(preco / ult) if ult else None},
         "yields": yields,
         "fundo": {k: info.get(k) for k in ("cnpj", "segmento", "mandato", "gestao", "publico",
-                                             "cotistas", "cotas", "patrimonio", "taxa_adm")},
+                                             "cotistas", "cotas", "patrimonio", "taxa_adm", "administrador",
+                                             "site", "inicio", "prazo", "composicao", "ref")},
         "proventos": lista[:120],
         "proventos_estimados": info.get("estimado", False),
     }
@@ -1040,13 +1087,26 @@ def main() -> None:
     capital = dem.get("CAPITAL", pd.DataFrame())
 
     print("3/5 FIIs", flush=True)
-    fgeral, fcomp = carregar_fii(fonte)
+    fgeral, fcomp, fativo = carregar_fii(fonte)
     fii_info: dict[str, dict] = {}
     if not fcomp.empty:
         fcomp = fcomp.sort_values("Data_Referencia")
         ultimo = fcomp.drop_duplicates("CNPJ_Fundo_Classe" if "CNPJ_Fundo_Classe" in fcomp else "CNPJ_Fundo", keep="last")
         col_cnpj = "CNPJ_Fundo_Classe" if "CNPJ_Fundo_Classe" in fcomp else "CNPJ_Fundo"
         g = fgeral.drop_duplicates(col_cnpj, keep="last").set_index(col_cnpj) if not fgeral.empty else None
+        cg = {k: coluna(fgeral, *p, evitar=e) for k, p, e in (
+            ("administrador", ("nome", "administrador"), ()), ("site", ("site",), ()),
+            ("inicio", ("funcionamento",), ()), ("prazo", ("prazo", "duracao"), ("data",)))} if g is not None else {}
+        comp_por_cnpj = {}
+        col_cnpj_at = coluna(fativo, "cnpj") if not fativo.empty else None
+        if col_cnpj_at:
+            col_ref = coluna(fativo, "data_referencia")
+            ult_at = (fativo.sort_values(col_ref) if col_ref else fativo).drop_duplicates(col_cnpj_at, keep="last")
+            for _, la in ult_at.iterrows():
+                cpo = composicao_fii(la)
+                if cpo:
+                    cpo["ref"] = str(la.get(col_ref) or "")[:10] if col_ref else None
+                    comp_por_cnpj[la[col_cnpj_at]] = cpo
         for _, row in ultimo.iterrows():
             cnpj = row[col_cnpj]
             isin = g.loc[cnpj].get("Codigo_ISIN") if g is not None and cnpj in g.index else None
@@ -1062,6 +1122,10 @@ def main() -> None:
                 "gestao": g.loc[cnpj].get("Tipo_Gestao") if g is not None else None,
                 "publico": g.loc[cnpj].get("Publico_Alvo") if g is not None else None,
                 "nome": g.loc[cnpj].get("Nome_Fundo_Classe") or g.loc[cnpj].get("Nome_Fundo") if g is not None else None,
+                **{k: (str(g.loc[cnpj].get(c)).strip() or None) if g is not None and c and pd.notna(g.loc[cnpj].get(c)) else None
+                   for k, c in cg.items()},
+                "composicao": comp_por_cnpj.get(cnpj),
+                "ref": str(row.get("Data_Referencia") or "")[:10] or None,
                 "dy_mes": [(d, num(v)) for d, v in fcomp[fcomp[col_cnpj] == cnpj][["Data_Referencia", "Percentual_Dividend_Yield_Mes"]].values],
             }
 
