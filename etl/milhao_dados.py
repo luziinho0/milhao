@@ -433,7 +433,7 @@ def coluna(df: pd.DataFrame, *partes: str, evitar: tuple = ()) -> str | None:
 GRUPOS_FII = {
     "imoveis": ("terrenos", "imoveis_renda_acabados", "imoveis_renda_construcao", "imoveis_venda_acabados",
                 "imoveis_venda_construcao", "outros_direitos_reais"),
-    "papel": ("cri", "lci", "lig", "letras_hipotecarias", "cepac"),
+    "papel": ("lig", "letras_hipotecarias", "cepac"),   # CRI e LCI entram à parte (duas colunas cada)
     "fiis": ("fii",),
     "caixa": ("disponibilidades", "titulos_publicos", "titulos_privados", "fundos_renda_fixa"),
     "outros": ("acoes", "debentures", "bonus_subscricao", "certificados_deposito_valores_mobiliarios",
@@ -452,6 +452,9 @@ def composicao_fii(linha: pd.Series) -> dict | None:
         if grupo == "imoveis" and not any(v for v in vals if v) and "direitos_bens_imoveis" in nomes:
             vals = [num(linha.get(nomes["direitos_bens_imoveis"]))]   # informe que só traz o subtotal
         soma[grupo] = sum(v for v in vals if v and v > 0)
+    # o informe tem "CRI" e "CRI_CRA", "LCI" e "LCI_LCA"; o fundo preenche uma ou outra: fica a maior de cada par
+    for par in (("cri", "cri_cra"), ("lci", "lci_lca")):
+        soma["papel"] += max([v for v in (num(linha.get(nomes[c])) for c in par if c in nomes) if v and v > 0] or [0])
     total = sum(soma.values())
     if not total > 0:
         return None
