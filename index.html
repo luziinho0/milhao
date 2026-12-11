@@ -675,6 +675,18 @@ html.tema-suave,html.tema-suave *,html.tema-suave *::before,html.tema-suave *::a
 .av-lista.atencao li::before{background:var(--ouro)}
 .av-lista.ideia li::before{background:var(--tinta-2);border-radius:2px}
 .av-lista a{color:var(--verde);font-weight:600}
+/* ---------- visitante ---------- */
+.convite h2{margin:0 0 8px;font-size:21px}
+.convite p{margin:0 0 14px;line-height:1.55}
+.convite p.fraco{margin:12px 0 0}
+.convite-acoes{display:flex;gap:10px;flex-wrap:wrap}
+.usuario a.btn,.convite-acoes a.btn,a.carteira-atual{text-decoration:none}
+a.carteira-atual{display:block;color:inherit}
+.usuario .entrar-topo{padding:6px 10px}
+.usuario .criar-topo{padding:8px 14px;white-space:nowrap}
+.voltar-site{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--tinta-2);text-decoration:none;font-weight:600;font-size:14px}
+.voltar-site:hover{color:var(--verde)}
+@media (max-width:700px){a.carteira-atual{display:none}.usuario .entrar-topo{display:none}.usuario .criar-topo{padding:7px 12px;font-size:13.5px}}
 /* ---------- Sobre o fundo (FII) ---------- */
 .sobre-fii .sf-nome{margin:0 0 6px;font-weight:700;font-size:15px;color:var(--tinta-2)}
 .sobre-fii .sf-texto{margin:0;line-height:1.65;max-width:820px;font-size:15.5px}
@@ -1571,7 +1583,7 @@ async function sairDaConta() {
   if (S.nuvem) await S.nuvem.auth.signOut();
   S.usuario = null; S.plano = { plano: "gratis" }; S.estado = { perfil: null, carteiras: [], ativa: null };
   try { localStorage.removeItem(CHAVE); } catch (e) { /* sem storage */ }
-  ir("#entrada");
+  ir("#carteiras");
 }
 const carteira = () => S.estado.carteiras.find((c) => c.id === S.estado.ativa) || null;
 const novoId = () => Math.random().toString(36).slice(2, 10);
@@ -1610,6 +1622,7 @@ function comEventos(c) {
     .sort((a, b) => a.data.localeCompare(b.data) || (ORDEM_TIPO[a.tipo] ?? 9) - (ORDEM_TIPO[b.tipo] ?? 9));
 }
 function posicoes(c) {
+  if (!c) return [];
   const m = {};
   for (const l of comEventos(c)) {
     const p = m[l.ticker] ??= { ticker: l.ticker, qtd: 0, custo: 0, realizado: 0 };
@@ -2266,6 +2279,20 @@ new MutationObserver(() => { if (!revelarAgendado && MQ_ANIMA.matches) revelarAg
 /* ---------- roteador ---------- */
 const rotas = {};
 function ir(h) { if (location.hash === h) render(); else location.hash = h; }
+/* ---------- visitante: o site abre sem conta; só o que é da pessoa pede login ---------- */
+const logado = () => !!S.estado?.perfil;
+const ROTAS_ABERTAS = new Set(["carteiras", "explorar", "ativo", "comparar", "indicadores", "ferramentas", "dica", "ajuda", "conferencia"]);
+const MOTIVO_LOGIN = { carteira: "ver a sua carteira", importar: "importar a sua carteira da B3", consolidador: "usar o Consolidador", analise: "ver a Análise da sua carteira",
+  avaliacao: "ver a Avaliação da sua carteira", proventos: "ver os seus proventos", metas: "acompanhar as suas metas", agenda: "ver a Agenda de dividendos",
+  imposto: "calcular o seu Imposto de Renda", comunidade: "entrar na Comunidade", perfil: "ver o seu perfil", reclame: "reportar um erro ou sugestão" };
+function pedirConta(motivo, modo = "entrar") {
+  S.destino = location.hash || "#carteiras"; S.motivoLogin = motivo;
+  ir(modo === "criar" ? "#entrar-criar" : "#entrar");
+}
+function irDepoisDeEntrar() {
+  const d = S.destino && !/^#(entrar|entrada)/.test(S.destino) ? S.destino : "#carteiras";
+  S.destino = null; S.motivoLogin = null; ir(d);
+}
 window.addEventListener("hashchange", () => render());
 
 function render() {
@@ -2276,7 +2303,14 @@ function render() {
   const rota = h.split("-")[0], args = h.includes("-") ? [h.slice(rota.length + 1)] : [];
   document.documentElement.classList.toggle("plano-ouro", !!S.estado.perfil && ehOuro());   // Milhão Ouro: logo dourada
   if (rota === "termos" || rota === "privacidade") { document.body.classList.remove("com-filtrao"); return telaDocumento(rota); }
-  if (!S.estado.perfil) return telaEntrada();
+  if (!logado()) {
+    if (rota === "entrar" || rota === "entrada") return telaEntrada(args[0] === "criar" ? "criar" : "entrar");
+    if (rota && !ROTAS_ABERTAS.has(rota)) {
+      S.destino = "#" + h; S.motivoLogin = MOTIVO_LOGIN[rota] || null;
+      return telaEntrada("entrar");
+    }
+    S.voltarSite = "#" + (h || "carteiras"); S.destino = null; S.motivoLogin = null;
+  } else if (rota === "entrar" || rota === "entrada") return irDepoisDeEntrar();
   const novaTela = (rota || "carteiras") !== S.telaAnimada; S.telaAnimada = rota || "carteiras";
   const animarEntrada = (el) => { if (!novaTela || !el) return; el.classList.add("entrando"); setTimeout(() => el.classList.remove("entrando"), 1200); };
   if (!rota || rota === "carteiras" || !carteira() && rota === "carteira") { telaCarteiras(); animarEntrada($("main.conteudo")); return; }
@@ -2339,9 +2373,9 @@ const curvaEntrada = () => Array.from({ length: 60 }, (_, i) => {
   const x = i / 59, y = 0.85 - 0.75 * Math.pow(x, 1.6) + 0.04 * Math.sin(i * 1.3);
   return `${(x * 100).toFixed(2)},${(y * 100).toFixed(2)}`;
 }).join(" ");
-function telaEntrada() {
+function telaEntrada(modo = "entrar") {
   const curva = curvaEntrada();
-  if (S.nuvem) return telaLogin(curva);
+  if (S.nuvem) return telaLogin(curva, modo);
   $("#raiz").innerHTML = `<main class="entrada">
     ${arteEntrada()}
     <section class="entrada-form">
@@ -2358,7 +2392,7 @@ function telaEntrada() {
     e.preventDefault();
     const f = new FormData(e.target);
     S.estado.perfil = { nome: f.get("nome").trim(), email: f.get("email").trim() };
-    salvar(); ir("#carteiras");
+    salvar(); irDepoisDeEntrar();
   });
 }
 
@@ -2370,10 +2404,14 @@ function telaLogin(curva, modo = "entrar") {
     nova: { titulo: "Criar nova senha", botao: "Salvar nova senha", troca: "" },
   }[modo];
   const ja = $("#entrada-arte") && $("#entrada-form");
-  const boas = { entrar: "Entre para ver as suas carteiras.", criar: "Crie a sua conta em menos de um minuto.", nova: "Escolha uma senha que você não usa em outro site." }[modo];
+  const motivo = S.motivoLogin && (modo === "entrar" || modo === "criar") ? `Entre ou crie a sua conta grátis para ${esc(S.motivoLogin)}.` : null;
+  if (motivo && modo === "entrar") textos.titulo = "Entre no Milhão";
+  const boas = motivo || { entrar: "Entre para ver as suas carteiras.", criar: "Crie a sua conta em menos de um minuto.", nova: "Escolha uma senha que você não usa em outro site." }[modo];
+  const voltar = modo !== "nova" ? `<a class="voltar-site" href="${esc(S.voltarSite || "#carteiras")}">← Voltar ao site sem entrar</a>` : "";
   const alternar = modo === "entrar" || modo === "criar" ? `<nav class="alternar" aria-label="Entrar ou criar conta">
         <a href="#" data-modo="entrar"${modo === "entrar" ? ' aria-current="page"' : ""}>Entrar</a><a href="#" data-modo="criar"${modo === "criar" ? ' aria-current="page"' : ""}>Criar conta</a></nav>` : "";
   const formulario = `
+      ${voltar}
       <form id="form-login" novalidate>
         ${alternar}
         <h1>${textos.titulo}</h1>
@@ -2428,7 +2466,7 @@ function telaLogin(curva, modo = "entrar") {
       if (modo === "criar" && !r.data.session) { telaLogin(curva, "entrar"); aviso("Conta criada! Abra o e-mail que mandamos para " + email + " e clique no link para confirmar. Confira também o spam."); return; }
       if (modo === "nova") aviso("Senha nova salva");
       await abrirConta(r.data.user || r.data.session.user);
-      ir("#carteiras");
+      irDepoisDeEntrar();
     } catch (err) {
       const m = String(err?.message || err).toLowerCase();
       if (m.includes("email not confirmed")) {
@@ -2604,15 +2642,15 @@ function telaCarteiras() {
       <nav class="servicos" aria-label="Serviços do Milhão">
         ${servico("carteira", "Carteira")}${servico("consolidador", "Consolidador")}${servico("analise", "Análise")}${servico("avaliacao", "Avaliação")}${servico("proventos", "Proventos")}${servico("agenda", "Agenda")}${servico("explorar", "Ativos da bolsa")}${servico("comparar", "Comparar")}${servico("indicadores", "Indicadores")}${servico("ferramentas", "Ferramentas")}${servico("imposto", "Imposto de Renda")}${servico("importar", "Importar da B3")}
       </nav>
-      <span class="usuario">${usuarioTopo()}${botaoTema()}<button class="btn texto" id="sair" style="padding:4px 8px">Sair</button></span>
+      <span class="usuario">${usuarioTopo()}${botaoTema()}${logado() ? `<button class="btn texto" id="sair" style="padding:4px 8px">Sair</button>` : ""}</span>
     </div></header>
     <main class="conteudo" style="margin:0 auto;padding-top:34px">
-    <div class="cabeca"><div><h1>Olá, ${esc(S.estado.perfil.nome.split(" ")[0])}. Qual carteira vamos abrir?</h1></div></div>
+    <div class="cabeca"><div><h1>${logado() ? `Olá, ${esc(S.estado.perfil.nome.split(" ")[0])}. Qual carteira vamos abrir?` : "Toda a sua carteira, num lugar só."}</h1></div></div>
     <div class="inicio-grade">
       <div class="inicio-esq">
-        ${blocoPilha(cs)}
+        ${logado() ? blocoPilha(cs) : blocoConvite()}
         ${S.ativos.length ? blocoPesquisa() : ""}
-        ${blocoAlocacao()}
+        ${logado() ? blocoAlocacao() : ""}
       </div>
       ${blocoPortal()}
     </div>
@@ -2630,11 +2668,11 @@ function telaCarteiras() {
     const c = { id: novoId(), nome: nome.trim(), lancamentos: [], criada: hojeISO() };
     S.estado.carteiras.push(c); S.estado.ativa = c.id; salvar(); return true;
   };
-  $("#nova-carteira").onclick = async () => { if (await criarCarteira()) ir("#carteira"); };
+  if ($("#nova-carteira")) $("#nova-carteira").onclick = async () => { if (await criarCarteira()) ir("#carteira"); };
   // serviços da barra: os que dependem de uma carteira usam a última aberta (ou a primeira)
   $$("[data-servico]").forEach((a) => a.onclick = async (e) => {
     const r = a.dataset.servico;
-    if (!["carteira", "proventos", "importar", "analise", "avaliacao"].includes(r)) return;
+    if (!logado() || !["carteira", "proventos", "importar", "analise", "avaliacao"].includes(r)) return;
     e.preventDefault();
     if (!carteira()) {
       if (cs.length) { S.estado.ativa = cs[0].id; salvar(); }
@@ -2650,13 +2688,13 @@ function telaCarteiras() {
   }
   pintarAlocacao();
   $$("[data-aloc]").forEach((b) => b.onclick = () => { alocModo = b.dataset.aloc; $$("[data-aloc]").forEach((x) => x.setAttribute("aria-pressed", x === b)); pintarAlocacao(); });
-  $("#sair").onclick = async () => {
+  if ($("#sair")) $("#sair").onclick = async () => {
     if (S.nuvem && S.usuario) {
       if (await perguntar({ titulo: "Sair da sua conta?", texto: "Suas carteiras continuam salvas na conta. É só entrar de novo.", botao: "Sair" })) sairDaConta();
       return;
     }
     if (await perguntar({ titulo: "Sair do Milhão?", texto: "Suas carteiras continuam salvas neste navegador.", botao: "Sair" })) {
-      S.estado.perfil = null; salvar(); ir("#entrada"); }
+      S.estado.perfil = null; salvar(); ir("#carteiras"); }
   };
 }
 
@@ -2667,7 +2705,8 @@ function moldura(rota) {
   $("#raiz").innerHTML = `<div class="app">
     <aside class="lateral">
       <a href="#carteiras" class="marca-link" aria-label="Milhão, voltar para a tela inicial">${logoHTML("pequena")}</a>
-      <button class="carteira-atual" id="trocar-carteira"><small>Carteira</small><strong>${esc(c?.nome || "Escolher")}</strong></button>
+      ${logado() ? `<button class="carteira-atual" id="trocar-carteira"><small>Carteira</small><strong>${esc(c?.nome || "Escolher")}</strong></button>`
+        : `<a class="carteira-atual" href="#entrar-criar"><small>Sua carteira</small><strong>Criar conta grátis</strong></a>`}
       <nav class="menu" aria-label="Principal">
         ${item("carteira", "Carteira")}${item("consolidador", "Consolidador")}${item("analise", "Análise")}${item("avaliacao", "Avaliação da carteira")}${item("proventos", "Proventos")}${item("metas", "Metas")}${item("dica", "Dica do mês")}${item("agenda", "Agenda de dividendos")}${item("explorar", "Ativos da bolsa")}${item("comparar", "Comparar")}${item("indicadores", "Indicadores")}${item("ferramentas", "Ferramentas")}${item("imposto", "Imposto de Renda")}${item("comunidade", "Comunidade", !(ehOuro() || ehCriadorMilhao()))}${item("perfil", "Perfil")}
       </nav>
@@ -2677,8 +2716,8 @@ function moldura(rota) {
         <a href="#conferencia" style="color:inherit">${S.meta?.conferencia ? "Dados conferidos em " + dataBR(S.meta.conferencia.feito_em.slice(0, 10)) : "Conferência dos dados"}</a>
         <a href="#ajuda" style="color:inherit">Ajuda e tutorial</a>
         <a href="#reclame" style="color:inherit">Reportar erro ou sugestão</a>
-        <button class="btn texto" style="padding:0;text-align:left" id="exportar">Exportar backup</button>
-        <button class="btn texto" style="padding:0;text-align:left" id="importar-backup">Restaurar backup</button>
+        ${logado() ? `<button class="btn texto" style="padding:0;text-align:left" id="exportar">Exportar backup</button>
+        <button class="btn texto" style="padding:0;text-align:left" id="importar-backup">Restaurar backup</button>` : ""}
       </div>
     </aside>
     <div class="principal">
@@ -2693,12 +2732,12 @@ function moldura(rota) {
       <main class="conteudo" id="conteudo"></main>
       ${rodapeSite()}
     </div></div>`;
-  $("#trocar-carteira").onclick = () => ir("#carteiras");
+  if ($("#trocar-carteira")) $("#trocar-carteira").onclick = () => ir("#carteiras");
   if ($("#sair-topo")) $("#sair-topo").onclick = async () => {
     if (await perguntar({ titulo: "Sair da sua conta?", texto: "Suas carteiras continuam salvas na conta. É só entrar de novo.", botao: "Sair" })) sairDaConta();
   };
-  $("#exportar").onclick = exportarBackup;
-  $("#importar-backup").onclick = () => $("#arquivo-backup").click();
+  if ($("#exportar")) $("#exportar").onclick = exportarBackup;
+  if ($("#importar-backup")) $("#importar-backup").onclick = () => $("#arquivo-backup").click();
   ligarBusca(); ligarBotaoTema();
   // menu em fila (celular): mantém onde a pessoa estava e traz a aba aberta para a vista
   const menu = document.querySelector("nav.menu"), aberta = menu?.querySelector("a.ativo");
@@ -3775,8 +3814,9 @@ rotas.ativo = async (el, t) => {
     <div class="abas" role="tablist">${abas.map(([k, n], i) => `<button role="tab" aria-selected="${i === 0}" data-aba="${k}">${n}</button>`).join("")}</div>
     ${abas.map(([k], i) => `<section data-painel="${k}" class="${i ? "oculto" : ""}">${(fii ? PAINEIS_FII : simples ? PAINEIS_MERCADO : PAINEIS_ACAO)[k](d, ind, med)}</section>`).join("")}
     <p class="fraco" style="margin-top:18px">Calculado pelo Milhão com ${simples ? "" : `dados da CVM${d.base?.referencia ? " até " + dataBR(d.base.referencia) : ""} e `}cotações da B3. Não é recomendação de investimento. Viu algo estranho neste ativo? <a href="#reclame-dado-${encodeURIComponent(d.ticker)}">Avise a gente</a>. Quer trocar ideia sobre ${esc(d.ticker)}? <a href="#comunidade-ativo-${encodeURIComponent(d.ticker)}">Veja na Comunidade</a>.</p>`;
-  $("#add").onclick = () => abrirLancamento(d.ticker);
+  $("#add").onclick = () => logado() ? abrirLancamento(d.ticker) : pedirConta(`adicionar ${d.ticker} à sua carteira`, "criar");
   $("#fav").onclick = (e) => {
+    if (!logado()) return pedirConta(`favoritar ${d.ticker}`);
     const agora = alternarFavorito(d.ticker), b = e.currentTarget;
     b.setAttribute("aria-pressed", agora); b.innerHTML = ICO.estrela + (agora ? "Favorito" : "Favoritar");
     aviso(agora ? `${d.ticker} entrou nos favoritos` : `${d.ticker} saiu dos favoritos`);
@@ -4263,6 +4303,14 @@ function cartaoPilha(c, i) {
     : `<p class="cc-vazia">Ainda sem ativos. Abra para importar da B3 ou lançar compras.</p>`}
     <button class="cc-abrir" data-abrir="${c.id}">Abrir carteira</button>
   </article>`;
+}
+function blocoConvite() {
+  return `<section class="pilha-area convite" aria-labelledby="convite-t">
+      <h2 id="convite-t">Acompanhe os seus investimentos de graça</h2>
+      <p>Importe a carteira da B3, veja quanto ela rende, os dividendos que vão pingar e o Imposto de Renda calculado. Sem cartão.</p>
+      <div class="convite-acoes"><a class="btn primario" href="#entrar-criar">Criar conta grátis</a><a class="btn" href="#entrar">Já tenho conta</a></div>
+      <p class="fraco">Sem conta, você já pode pesquisar ações e FIIs, comparar ativos, ver os indicadores e usar as ferramentas.</p>
+    </section>`;
 }
 function blocoPilha(cs) {
   if (!cs.length) return `<section class="pilha-area vazia" aria-labelledby="pilha-t"><h2 id="pilha-t" style="margin:0 0 6px;font-size:19px">Suas carteiras</h2>
@@ -5313,6 +5361,18 @@ function dicaDoMes(arg) {
 }
 rotas.dica = (el, arg) => {
   const aceite = S.estado.dicaAceite;
+  if (!logado()) {
+    const d0 = dicaDoMes(arg).dica;
+    el.innerHTML = `<div class="cabeca"><div><h1>Dica do mês</h1>
+        <p class="sutil" style="margin:6px 0 0">Todo mês, um assunto de investimento explicado a fundo, com exemplos e um checklist para você usar na sua carteira.</p></div></div>
+      <div class="painel dica-capa"><span class="dica-mes">${esc(d0.nomeMes)}</span><h2>${esc(d0.titulo)}</h2><p>${esc(d0.resumo)}</p></div>
+      <div class="painel" style="margin-top:16px"><h2 style="margin:0 0 6px;font-size:19px">A Dica do mês é para quem tem conta</h2>
+        <p class="sutil" style="margin:0 0 14px">A conta é grátis. Depois de entrar, você lê os termos uma vez e libera todas as dicas.</p>
+        <div class="convite-acoes"><button class="btn primario" id="dica-criar">Criar conta grátis</button><button class="btn" id="dica-entrar">Já tenho conta</button></div></div>`;
+    $("#dica-criar").onclick = () => pedirConta("ler a Dica do mês", "criar");
+    $("#dica-entrar").onclick = () => pedirConta("ler a Dica do mês");
+    return;
+  }
   if (!aceite || aceite.versao !== DICA_TERMO_VERSAO) {
     el.innerHTML = `<div class="cabeca"><div><h1>Dica do mês</h1>
         <p class="sutil" style="margin:6px 0 0">Todo mês, um assunto de investimento explicado a fundo, com exemplos e um checklist para você usar na sua carteira.</p></div></div>
@@ -7100,7 +7160,7 @@ function avatarHTML(tam = 32, cls = "") {
   return foto ? `<img class="avatar ${cls}" src="${esc(foto)}" alt="" width="${tam}" height="${tam}" style="--tam:${tam}px">`
     : `<span class="avatar iniciais ${cls}" style="--tam:${tam}px" aria-hidden="true">${esc(ini)}</span>`;
 }
-const usuarioTopo = () => `<a href="#perfil" class="usuario-link" title="Abrir o seu perfil (plano ${ehOuro() ? "Ouro" : "Grátis"})">${avatarHTML(30)}<span class="nome">${esc(S.estado.perfil.nome)}</span></a>`;
+const usuarioTopo = () => !logado() ? `<a class="btn texto entrar-topo" href="#entrar">Entrar</a><a class="btn primario criar-topo" href="#entrar-criar">Criar conta grátis</a>` : `<a href="#perfil" class="usuario-link" title="Abrir o seu perfil (plano ${ehOuro() ? "Ouro" : "Grátis"})">${avatarHTML(30)}<span class="nome">${esc(S.estado.perfil.nome)}</span></a>`;
 /* recorta a foto em quadrado de 256 px antes de enviar */
 async function fotoQuadrada(arquivo) {
   const img = await createImageBitmap(arquivo);
