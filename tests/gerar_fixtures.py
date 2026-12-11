@@ -246,13 +246,18 @@ escrever_zip(f"fca_cia_aberta_{HOJE.year}.zip", {
 })
 
 # Informe mensal de FII
-g_cab = ["CNPJ_Fundo_Classe", "Data_Referencia", "Versao", "Nome_Fundo_Classe", "Codigo_ISIN", "Segmento_Atuacao",
-         "Mandato", "Tipo_Gestao", "Publico_Alvo"]
+g_cab = ["CNPJ_Fundo_Classe", "Data_Referencia", "Versao", "Nome_Fundo_Classe", "Data_Funcionamento", "Codigo_ISIN",
+         "Segmento_Atuacao", "Mandato", "Tipo_Gestao", "Prazo_Duracao", "Publico_Alvo", "Nome_Administrador", "Site"]
+a_cab = ["CNPJ_Fundo_Classe", "Data_Referencia", "Versao", "Total_Necessidades_Liquidez", "Disponibilidades",
+         "Titulos_Publicos", "Titulos_Privados", "Fundos_Renda_Fixa", "Total_Investido", "Direitos_Bens_Imoveis",
+         "Terrenos", "Imoveis_Renda_Acabados", "Imoveis_Renda_Construcao", "Imoveis_Venda_Acabados",
+         "Imoveis_Venda_Construcao", "Outros_Direitos_Reais", "Acoes", "Debentures", "FII", "CRI", "LCI",
+         "Letras_Hipotecarias", "Total_Passivo", "Rendimentos_Distribuir", "Taxa_Administracao_Pagar"]
 c_cab = ["CNPJ_Fundo_Classe", "Data_Referencia", "Versao", "Total_Numero_Cotistas", "Patrimonio_Liquido",
          "Cotas_Emitidas", "Valor_Patrimonial_Cotas", "Percentual_Despesas_Taxa_Administracao",
          "Percentual_Dividend_Yield_Mes"]
 for a in (HOJE.year - 1, HOJE.year):
-    gl, cl = [], []
+    gl, cl, al = [], [], []
     for i, (tk, nome, seg, vp, pvp, dy) in enumerate(FIIS):
         cnpj = f"{40 + i:02d}.{500 + i:03d}.{600 + i:03d}/0001-{20 + i:02d}"
         cotas = random.randint(5, 80) * 1e6
@@ -260,14 +265,20 @@ for a in (HOJE.year - 1, HOJE.year):
             ref = dt.date(a, m, 1)
             if ref >= HOJE.replace(day=1):
                 break
-            gl.append([cnpj, ref.isoformat(), "1", nome, isin(tk), seg,
+            gl.append([cnpj, ref.isoformat(), "1", nome, f"{2010 + i}-05-1{i % 9}", isin(tk), seg,
                        "Renda" if seg != "Títulos e Val. Mob." else "Títulos e Valores Mobiliários",
-                       "Ativa", "Investidores em Geral"])
+                       "Ativa", "Indeterminado", "Investidores em Geral", "ADMINISTRADORA EXEMPLO DTVM S.A.", "www.exemplo-fii.com.br"])
+            pl = vp * cotas
+            papel = seg == "Títulos e Val. Mob."
+            imv, cri = (0.0, 0.9 * pl) if papel else (0.88 * pl, 0.04 * pl)
+            al.append([cnpj, ref.isoformat(), "1", 0.06 * pl, 0.01 * pl, 0.03 * pl, 0, 0.02 * pl, 0.94 * pl, imv,
+                       0, imv, 0, 0, 0, 0, 0, 0, 0.02 * pl if not papel else 0.04 * pl, cri, 0, 0, 0.01 * pl, 0.005 * pl, 0.001 * pl])
             cl.append([cnpj, ref.isoformat(), "1", int(cotas / random.uniform(400, 900)), round(vp * cotas, 2),
                        int(cotas), vp, 0.0009, round(dy / 12 * random.uniform(0.9, 1.1), 5)])
     escrever_zip(f"inf_mensal_fii_{a}.zip", {
         f"inf_mensal_fii_geral_{a}.csv": csv_bytes(g_cab, gl),
         f"inf_mensal_fii_complemento_{a}.csv": csv_bytes(c_cab, cl),
+        f"inf_mensal_fii_ativo_passivo_{a}.csv": csv_bytes(a_cab, al),
     })
 
 # Proventos no formato da B3
