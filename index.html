@@ -7631,12 +7631,12 @@ async function perguntarFiltrao(texto) {
     // a camada grátis do Google limita por minuto: quando lota, espera e tenta mais duas vezes antes de avisar
     for (const espera of [0, 7000, 15000]) {
       if (espera) await new Promise((r) => setTimeout(r, espera));
-      const res = await S.nuvem.functions.invoke("filtrao", { body: corpo });
+      const t0 = Date.now(), res = await S.nuvem.functions.invoke("filtrao", { body: corpo });
       data = res.data; codigo = null;
       if (res.error) {
         codigo = "falha"; try { codigo = (await res.error.context.json()).erro || codigo; } catch (e) { codigo = res.error.name === "FunctionsFetchError" ? "rede" : codigo; }
       }
-      if (codigo !== "limite") break;
+      if (codigo !== "limite" || Date.now() - t0 > 10000) break;   // só tenta de novo quando o Google recusou na hora
     }
     if (codigo) throw Object.assign(new Error(codigo), { codigo });
     resposta = data?.texto || "Fiquei sem palavras agora. Pode perguntar de outro jeito?";
@@ -7647,6 +7647,7 @@ async function perguntarFiltrao(texto) {
       sem_chave: "Ainda estou sendo ligado. Volto já, já!",
       limite_pessoa: "Ufa, muita pergunta seguida! Me dá uns minutinhos e pergunta de novo.",
       limite: "Tem muita gente me chamando agora. Tenta de novo em um minuto.",
+      demora: "O Google demorou demais para me responder agora. Pergunta de novo, por favor.",
       limite_gratis: `Você já fez as ${LIMITES_GRATIS.filtrao} perguntas de hoje do plano Grátis. Amanhã tem mais! Com o Milhão Ouro a gente conversa sem limite.`,
       rede: "Parece que a internet caiu. Confere a conexão e tenta de novo.",
     }[e.codigo] || "Não consegui responder agora. Tenta de novo daqui a pouco.";
