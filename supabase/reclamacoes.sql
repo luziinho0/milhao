@@ -22,11 +22,11 @@ create policy "reclamacoes: envia a propria" on public.reclamacoes for insert to
   with check (user_id = auth.uid() and status = 'aberta' and resposta is null and respondido_em is null);
 drop policy if exists "reclamacoes: ve as proprias" on public.reclamacoes;
 create policy "reclamacoes: ve as proprias" on public.reclamacoes for select to authenticated
-  using (user_id = auth.uid() or auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid);
+  using (user_id = auth.uid() or public.eh_dono(auth.uid()));
 drop policy if exists "reclamacoes: criador responde" on public.reclamacoes;
 create policy "reclamacoes: criador responde" on public.reclamacoes for update to authenticated
-  using (auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid)
-  with check (auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid);
+  using (public.eh_dono(auth.uid()))
+  with check (public.eh_dono(auth.uid()));
 
 -- no máximo 10 mensagens por pessoa a cada 24 horas
 create or replace function public.limite_reclamacoes() returns trigger
@@ -50,5 +50,5 @@ create policy "reclamacoes: envia print" on storage.objects for insert to authen
 drop policy if exists "reclamacoes: ve print" on storage.objects;
 create policy "reclamacoes: ve print" on storage.objects for select to authenticated
   using (bucket_id = 'reclamacoes' and ((storage.foldername(name))[1] = auth.uid()::text
-         or auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid));
+         or public.eh_dono(auth.uid())));
 select 'ok' as reclame_aqui;
