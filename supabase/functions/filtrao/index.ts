@@ -1,6 +1,8 @@
 // Filtrão: o assistente do Milhão. Recebe a conversa, confere se a pessoa está logada
 // e pergunta ao Gemini (camada gratuita do Google). A chave fica só aqui, no segredo GEMINI_API_KEY.
-const MODELOS = (Deno.env.get("GEMINI_MODELO") ?? "gemini-3.6-flash,gemini-3.5-flash-lite").split(",").map((m) => m.trim());
+// o mais rápido primeiro; cada tentativa tem prazo, para a função nunca ficar presa esperando o Google
+const MODELOS = (Deno.env.get("GEMINI_MODELO") ?? "gemini-3.5-flash-lite,gemini-3.6-flash").split(",").map((m) => m.trim());
+const PRAZO_MODELO = 25_000, PRAZO_TOTAL = 50_000;
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -84,20 +86,27 @@ Deno.serve(async (req) => {
       contents,
       generationConfig: { temperature: 0.6, maxOutputTokens: 2048 },
     };
-    let ultimoErro = "";
+    let ultimoErro = "", demorou = false;
+    const inicio = Date.now();
     for (const modelo of MODELOS) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": chave },
-        body: JSON.stringify(corpo),
-      });
+      const resta = PRAZO_TOTAL - (Date.now() - inicio);
+      if (resta < 5_000) break;
+      let r: Response;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": chave },
+          body: JSON.stringify(corpo),
+          signal: AbortSignal.timeout(Math.min(PRAZO_MODELO, resta)),
+        });
+      } catch (e) { ultimoErro = `${modelo}: sem resposta (${String(e).slice(0, 80)})`; demorou = true; continue; }
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { ultimoErro = `${modelo}: ${r.status} ${d?.error?.message ?? ""}`; if (r.status === 429 || r.status === 404 || r.status >= 500) continue; return json({ erro: "gemini", detalhe: ultimoErro }, 502); }
       const texto = (d?.candidates?.[0]?.content?.parts ?? []).filter((p: { thought?: boolean }) => !p.thought)
         .map((p: { text?: string }) => p.text ?? "").join("").trim();
       return json({ texto: texto || "Fiquei sem palavras agora. Pode perguntar de outro jeito?", modelo });
     }
-    return json({ erro: "limite", detalhe: ultimoErro }, 429);
+    return demorou ? json({ erro: "demora", detalhe: ultimoErro }, 504) : json({ erro: "limite", detalhe: ultimoErro }, 429);
   } catch (e) {
     return json({ erro: "falha", detalhe: String(e) }, 500);
   }
