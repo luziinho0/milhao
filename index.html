@@ -430,7 +430,7 @@ th.ordena[aria-sort=descending]::after{content:" ▾"} th.ordena[aria-sort=ascen
 @media (max-width:1080px){.inicio-grade > *,.inicio-esq > *{width:100%;min-width:0}}
 .pilha-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .pilha-cab h2{margin:0;font-size:19px}
-.pilha{position:relative;height:250px;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pilha{position:relative;isolation:isolate;height:250px;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pilha.n2{height:268px}.pilha.n3{height:286px}.pilha.n4{height:304px}
 .pilha:focus-visible{box-shadow:0 0 0 3px var(--verde-claro);border-radius:18px}
 .cc{position:absolute;left:0;right:0;bottom:0;height:250px;border-radius:18px;padding:16px 18px 14px;color:#fff;overflow:hidden;
