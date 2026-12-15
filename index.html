@@ -7626,13 +7626,19 @@ async function perguntarFiltrao(texto) {
   let resposta, erro = false;
   try {
     if (!S.nuvem || !S.usuario) throw Object.assign(new Error("sem_login"), { codigo: "sem_login" });
-    const { data, error } = await S.nuvem.functions.invoke("filtrao", {
-      body: { mensagens: FT.msgs.filter((m) => !m.erro).slice(-12), contexto: [contextoAtivos(FT.foco), await contextoFiltrao()].filter(Boolean).join("\n\n") },
-    });
-    if (error) {
-      let codigo = "falha"; try { codigo = (await error.context.json()).erro || codigo; } catch (e) { codigo = error.name === "FunctionsFetchError" ? "rede" : codigo; }
-      throw Object.assign(new Error(codigo), { codigo });
+    const corpo = { mensagens: FT.msgs.filter((m) => !m.erro).slice(-12), contexto: [contextoAtivos(FT.foco), await contextoFiltrao()].filter(Boolean).join("\n\n") };
+    let data = null, codigo = null;
+    // a camada grátis do Google limita por minuto: quando lota, espera e tenta mais duas vezes antes de avisar
+    for (const espera of [0, 7000, 15000]) {
+      if (espera) await new Promise((r) => setTimeout(r, espera));
+      const res = await S.nuvem.functions.invoke("filtrao", { body: corpo });
+      data = res.data; codigo = null;
+      if (res.error) {
+        codigo = "falha"; try { codigo = (await res.error.context.json()).erro || codigo; } catch (e) { codigo = res.error.name === "FunctionsFetchError" ? "rede" : codigo; }
+      }
+      if (codigo !== "limite") break;
     }
+    if (codigo) throw Object.assign(new Error(codigo), { codigo });
     resposta = data?.texto || "Fiquei sem palavras agora. Pode perguntar de outro jeito?";
   } catch (e) {
     erro = true;
