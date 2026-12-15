@@ -6,7 +6,7 @@
 create or replace function public.comunidade_pode(uid uuid) returns boolean
 language sql stable security definer set search_path = public, auth as $$
   select uid is not null and (
-    uid = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid
+    public.eh_dono(uid)
     or exists (select 1 from public.assinaturas a where a.user_id = uid
                and ((a.plano = 'ouro' and a.valido_ate > now()) or a.status = 'criador'))
     or exists (select 1 from auth.users u where u.id = uid
@@ -65,7 +65,7 @@ alter table public.comunidade_posts enable row level security;
 
 drop policy if exists "posts: quem pode le" on public.comunidade_posts;
 create policy "posts: quem pode le" on public.comunidade_posts for select to authenticated
-  using (public.comunidade_pode(auth.uid()) and (not removido or user_id = auth.uid() or auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid));
+  using (public.comunidade_pode(auth.uid()) and (not removido or user_id = auth.uid() or public.eh_dono(auth.uid())));
 drop policy if exists "posts: escreve" on public.comunidade_posts;
 create policy "posts: escreve" on public.comunidade_posts for insert to authenticated
   with check (user_id = auth.uid() and public.comunidade_ativo(auth.uid()));
@@ -75,7 +75,7 @@ create policy "posts: edita o proprio" on public.comunidade_posts for update to 
   with check (user_id = auth.uid() and not removido);
 drop policy if exists "posts: apaga o proprio" on public.comunidade_posts;
 create policy "posts: apaga o proprio" on public.comunidade_posts for delete to authenticated
-  using (user_id = auth.uid() or auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid);
+  using (user_id = auth.uid() or public.eh_dono(auth.uid()));
 revoke insert, update on public.comunidade_posts from authenticated, anon;
 grant insert (tema, ativo, titulo, texto) on public.comunidade_posts to authenticated;
 grant update (tema, ativo, titulo, texto) on public.comunidade_posts to authenticated;
@@ -95,7 +95,7 @@ alter table public.comunidade_respostas enable row level security;
 
 drop policy if exists "respostas: quem pode le" on public.comunidade_respostas;
 create policy "respostas: quem pode le" on public.comunidade_respostas for select to authenticated
-  using (public.comunidade_pode(auth.uid()) and (not removido or user_id = auth.uid() or auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid));
+  using (public.comunidade_pode(auth.uid()) and (not removido or user_id = auth.uid() or public.eh_dono(auth.uid())));
 drop policy if exists "respostas: escreve" on public.comunidade_respostas;
 create policy "respostas: escreve" on public.comunidade_respostas for insert to authenticated
   with check (user_id = auth.uid() and public.comunidade_ativo(auth.uid())
@@ -106,7 +106,7 @@ create policy "respostas: edita a propria" on public.comunidade_respostas for up
   with check (user_id = auth.uid() and not removido);
 drop policy if exists "respostas: apaga a propria" on public.comunidade_respostas;
 create policy "respostas: apaga a propria" on public.comunidade_respostas for delete to authenticated
-  using (user_id = auth.uid() or auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid);
+  using (user_id = auth.uid() or public.eh_dono(auth.uid()));
 revoke insert, update on public.comunidade_respostas from authenticated, anon;
 grant insert (post_id, texto) on public.comunidade_respostas to authenticated;
 grant update (texto) on public.comunidade_respostas to authenticated;
@@ -129,7 +129,7 @@ create policy "denuncias: envia" on public.comunidade_denuncias for insert to au
   with check (user_id = auth.uid() and public.comunidade_pode(auth.uid()));
 drop policy if exists "denuncias: criador ve" on public.comunidade_denuncias;
 create policy "denuncias: criador ve" on public.comunidade_denuncias for select to authenticated
-  using (auth.uid() = '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid);
+  using (public.eh_dono(auth.uid()));
 revoke insert, update, delete on public.comunidade_denuncias from authenticated, anon;
 grant insert (post_id, resposta_id, motivo, detalhe) on public.comunidade_denuncias to authenticated;
 
@@ -189,7 +189,7 @@ create trigger comunidade_denuncias_limite before insert on public.comunidade_de
 create or replace function public.comunidade_moderar(tipo text, alvo uuid, acao text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if auth.uid() is distinct from '8b812444-cd71-4e90-931a-a45a777a38e0'::uuid then raise exception 'sem_permissao'; end if;
+  if not public.eh_dono(auth.uid()) then raise exception 'sem_permissao'; end if;
   if tipo = 'post' then update comunidade_posts set removido = (acao = 'remover') where id = alvo;
   elsif tipo = 'resposta' then update comunidade_respostas set removido = (acao = 'remover') where id = alvo;
   elsif tipo = 'perfil' then update comunidade_perfis set bloqueado = (acao = 'bloquear') where user_id = alvo;
