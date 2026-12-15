@@ -1248,6 +1248,82 @@ dialog.com-dlg h2{margin:0 0 10px;font-size:18px}
 .rodape-base nav{display:flex;gap:16px}
 .documento + .rodape-site{max-width:820px;padding-left:0;padding-right:0}
 @media (max-width:900px){.perfil-grade{grid-template-columns:1fr}.btn.texto.perigo{margin-left:0}.rodape-site{grid-template-columns:1fr;padding:22px 18px 96px}}
+/* Filtrão em tela cheia: um console escuro com anéis de painel e a conversa embaixo */
+.ft-tela{max-width:880px;margin:0 auto}
+.ft-console{position:relative;overflow:hidden;border-radius:22px;padding:34px 28px 24px;text-align:center;color:#EAF5EF;
+  background:radial-gradient(120% 90% at 50% 18%,#1D4D3A 0,#102C21 48%,#0A1913 100%);box-shadow:0 24px 48px -30px rgba(6,22,15,.7)}
+.ft-console::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(159,224,191,.05) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(159,224,191,.05) 0 1px,transparent 1px 34px);
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent)}
+.ft-hud{position:relative;width:210px;height:210px;margin:0 auto 14px}
+.ft-aneis{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ft-aneis g{transform-box:view-box;transform-origin:120px 120px}
+.ft-a4 line{stroke:#2FCB8F;stroke-opacity:.55;stroke-width:1.2}
+.ft-a1{animation:ft-gira 60s linear infinite}
+.ft-a2{animation:ft-gira 24s linear infinite reverse}
+.ft-a3{animation:ft-gira 40s linear infinite}
+.ft-a4{animation:ft-gira 90s linear infinite reverse}
+.ft-tela.pensando .ft-a1{animation-duration:8s}.ft-tela.pensando .ft-a2{animation-duration:3s}
+.ft-tela.pensando .ft-a3{animation-duration:5s}.ft-tela.pensando .ft-a4{animation-duration:12s}
+@keyframes ft-gira{to{transform:rotate(360deg)}}
+.ft-rosto{position:absolute;left:50%;top:50%;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,203,143,.28),rgba(47,203,143,0) 70%);display:flex;align-items:center;justify-content:center}
+.ft-rosto .filtrao-boneco{width:96px;height:96px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.ft-tela.pensando .ft-rosto{animation:ft-pulsa 1.4s ease-in-out infinite}
+@keyframes ft-pulsa{50%{box-shadow:0 0 0 10px rgba(47,203,143,.12)}}
+.ft-console h1{position:relative;margin:0;font-size:30px;line-height:1.15;color:#fff;letter-spacing:-.01em}
+.ft-estado{position:relative;margin:8px auto 20px;max-width:520px;color:#B9D3C6;font-size:15px;line-height:1.45;min-height:22px}
+.ft-form{position:relative;display:flex;gap:10px;align-items:flex-end;max-width:680px;margin:0 auto;padding:8px;border-radius:16px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(47,203,143,.4)}
+.ft-form:focus-within{border-color:#2FCB8F;box-shadow:0 0 0 3px rgba(47,203,143,.18)}
+.ft-form textarea{flex:1;min-width:0;resize:none;border:0;background:none;color:#fff;font:inherit;font-size:16px;line-height:1.45;padding:9px 8px;outline:none;max-height:160px}
+.ft-form textarea::placeholder{color:#8FB0A1}
+.ft-form .btn{flex:none;border-radius:11px;padding:10px 18px}
+.ft-sugestoes{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:720px;margin:16px auto 0}
+.ft-sugestoes:empty{display:none}
+.ft-sugestoes button{border:1px solid rgba(159,224,191,.3);background:rgba(255,255,255,.05);color:#DDF0E6;border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.ft-sugestoes button:hover,.ft-sugestoes button:focus-visible{background:rgba(47,203,143,.18);border-color:#2FCB8F;color:#fff}
+.ft-conversa{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.ft-conversa:empty{display:none}
+.ft-msg{scroll-margin-top:96px}
+.ft-msg.meu{align-self:flex-end;max-width:80%;background:var(--verde);color:#fff;padding:11px 15px;border-radius:16px 16px 4px 16px;font-size:15.5px;line-height:1.45}
+.ft-msg.meu p{margin:0;white-space:pre-wrap}
+.ft-msg.dele{align-self:stretch;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:16px 18px}
+.ft-msg.erro{background:var(--ouro-claro)}
+.ft-texto{font-size:15.5px;line-height:1.6;max-width:70ch}
+.ft-texto p{margin:0}.ft-texto p+p,.ft-texto p+ul,.ft-texto ul+p{margin-top:9px}
+.ft-texto ul{margin:6px 0 0;padding-left:20px}.ft-texto li+li{margin-top:4px}
+.ft-msg.pensando{align-self:flex-start;display:flex;gap:5px;padding:14px 16px}
+.ft-msg.pensando span{width:8px;height:8px;border-radius:50%;background:var(--tinta-3);animation:pulo 1s infinite}
+.ft-msg.pensando span:nth-child(2){animation-delay:.15s}.ft-msg.pensando span:nth-child(3){animation-delay:.3s}
+.ft-nova{align-self:center}
+.ft-fichas{margin:0 0 14px}
+.ft-fonte{margin:0 0 8px;font-size:12.5px;color:var(--tinta-3)}
+.ft-fichas-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ft-ficha{display:flex;flex-direction:column;gap:3px;padding:12px 13px;border:1px solid var(--linha);border-radius:12px;background:var(--papel);color:inherit;text-decoration:none;min-width:0}
+.ft-ficha:hover,.ft-ficha:focus-visible{border-color:var(--verde)}
+.ft-f-cod{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:3px}
+.ft-f-cod strong{font-size:17px;letter-spacing:.01em}
+.ft-f-cod small{font-size:11.5px;font-weight:650;color:var(--verde);background:var(--verde-claro);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.ft-f-nome{font-size:12.5px;color:var(--tinta-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-f-preco{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.ft-f-preco em{font-style:normal;font-size:13px;font-weight:650}
+.ft-ficha dl{margin:0;display:grid;gap:3px;border-top:1px solid var(--linha);padding-top:7px}
+.ft-ficha dl div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+.ft-ficha dt{color:var(--tinta-3)}.ft-ficha dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fm .ft-fichas-grade{grid-template-columns:1fr 1fr;gap:6px}
+.fm .ft-ficha{padding:8px 9px;background:var(--branco)}.fm .ft-ficha dl{display:none}.fm .ft-f-preco{font-size:16px;margin:0}
+.ft-aviso{margin:18px auto 0;max-width:720px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--tinta-3)}
+@media (max-width:700px){
+  .ft-console{padding:24px 14px 18px;border-radius:18px}
+  .ft-hud{width:160px;height:160px}.ft-rosto{width:96px;height:96px;margin:-48px 0 0 -48px}.ft-rosto .filtrao-boneco{width:78px;height:78px}
+  .ft-console h1{font-size:24px}
+  .ft-form{flex-direction:column;align-items:stretch}.ft-form .btn{width:100%}
+  .ft-msg.meu{max-width:92%}.ft-msg.dele{padding:14px}
+  .ft-fichas-grade{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.ft-aneis g,.ft-rosto,.ft-msg.pensando span{animation:none!important}}
+
 /* Filtrão: fica quieto no canto até ser chamado */
 .filtrao{display:none}
 body.com-filtrao .filtrao{display:block}
@@ -2230,6 +2306,7 @@ function GraficoVelas(caixa) {
 
 /* ---------- ícones ---------- */
 const ICO = {
+  filtrao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.3"/><circle cx="12" cy="12" r="8.4" stroke-dasharray="4.2 3"/><path d="M12 1.6v2.2M12 20.2v2.2M1.6 12h2.2M20.2 12h2.2"/></svg>',
   dica: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
   consolidador: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>',
   metas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
@@ -2284,7 +2361,7 @@ const logado = () => !!S.estado?.perfil;
 const ROTAS_ABERTAS = new Set(["carteiras", "explorar", "ativo", "comparar", "indicadores", "ferramentas", "dica", "ajuda", "conferencia"]);
 const MOTIVO_LOGIN = { carteira: "ver a sua carteira", importar: "importar a sua carteira da B3", consolidador: "usar o Consolidador", analise: "ver a Análise da sua carteira",
   avaliacao: "ver a Avaliação da sua carteira", proventos: "ver os seus proventos", metas: "acompanhar as suas metas", agenda: "ver a Agenda de dividendos",
-  imposto: "calcular o seu Imposto de Renda", comunidade: "entrar na Comunidade", perfil: "ver o seu perfil", reclame: "reportar um erro ou sugestão" };
+  imposto: "calcular o seu Imposto de Renda", filtrao: "conversar com o Filtrão", comunidade: "entrar na Comunidade", perfil: "ver o seu perfil", reclame: "reportar um erro ou sugestão" };
 function pedirConta(motivo, modo = "entrar") {
   S.destino = location.hash || "#carteiras"; S.motivoLogin = motivo;
   ir(modo === "criar" ? "#entrar-criar" : "#entrar");
@@ -2298,7 +2375,9 @@ window.addEventListener("hashchange", () => render());
 function render() {
   // a preferência salva na conta vale em qualquer aparelho
   if (S.estado?.tema && (S.estado.tema === "escuro") !== temaEscuro()) aplicarTema(S.estado.tema);
-  montarFiltrao(); document.body.classList.toggle("com-filtrao", !!S.estado.perfil);   // o Filtrão só aparece para quem entrou
+  montarFiltrao(); const naTelaFiltrao = /^#\/?filtrao/.test(location.hash);
+  if (naTelaFiltrao && FT.aberto) abrirFiltrao(false);
+  document.body.classList.toggle("com-filtrao", !!S.estado.perfil && !naTelaFiltrao);   // o Filtrão só aparece para quem entrou
   const h = location.hash.replace(/^#\/?/, "") || "";
   const rota = h.split("-")[0], args = h.includes("-") ? [h.slice(rota.length + 1)] : [];
   document.documentElement.classList.toggle("plano-ouro", !!S.estado.perfil && ehOuro());   // Milhão Ouro: logo dourada
@@ -2640,7 +2719,7 @@ function telaCarteiras() {
   $("#raiz").innerHTML = `<header class="barra-topo"><div class="barra-dentro">
       <a href="#carteiras" class="marca-link" aria-label="Milhão, tela inicial">${logoHTML("pequena")}</a>
       <nav class="servicos" aria-label="Serviços do Milhão">
-        ${servico("carteira", "Carteira")}${servico("consolidador", "Consolidador")}${servico("analise", "Análise")}${servico("avaliacao", "Avaliação")}${servico("proventos", "Proventos")}${servico("agenda", "Agenda")}${servico("explorar", "Ativos da bolsa")}${servico("comparar", "Comparar")}${servico("indicadores", "Indicadores")}${servico("ferramentas", "Ferramentas")}${servico("imposto", "Imposto de Renda")}${servico("importar", "Importar da B3")}
+        ${servico("filtrao", "Filtrão")}${servico("carteira", "Carteira")}${servico("consolidador", "Consolidador")}${servico("analise", "Análise")}${servico("avaliacao", "Avaliação")}${servico("proventos", "Proventos")}${servico("agenda", "Agenda")}${servico("explorar", "Ativos da bolsa")}${servico("comparar", "Comparar")}${servico("indicadores", "Indicadores")}${servico("ferramentas", "Ferramentas")}${servico("imposto", "Imposto de Renda")}${servico("importar", "Importar da B3")}
       </nav>
       <span class="usuario">${usuarioTopo()}${botaoTema()}${logado() ? `<button class="btn texto" id="sair" style="padding:4px 8px">Sair</button>` : ""}</span>
     </div></header>
@@ -2708,7 +2787,7 @@ function moldura(rota) {
       ${logado() ? `<button class="carteira-atual" id="trocar-carteira"><small>Carteira</small><strong>${esc(c?.nome || "Escolher")}</strong></button>`
         : `<a class="carteira-atual" href="#entrar-criar"><small>Sua carteira</small><strong>Criar conta grátis</strong></a>`}
       <nav class="menu" aria-label="Principal">
-        ${item("carteira", "Carteira")}${item("consolidador", "Consolidador")}${item("analise", "Análise")}${item("avaliacao", "Avaliação da carteira")}${item("proventos", "Proventos")}${item("metas", "Metas")}${item("dica", "Dica do mês")}${item("agenda", "Agenda de dividendos")}${item("explorar", "Ativos da bolsa")}${item("comparar", "Comparar")}${item("indicadores", "Indicadores")}${item("ferramentas", "Ferramentas")}${item("imposto", "Imposto de Renda")}${item("comunidade", "Comunidade", !(ehOuro() || ehCriadorMilhao()))}${item("perfil", "Perfil")}
+        ${item("filtrao", "Filtrão")}${item("carteira", "Carteira")}${item("consolidador", "Consolidador")}${item("analise", "Análise")}${item("avaliacao", "Avaliação da carteira")}${item("proventos", "Proventos")}${item("metas", "Metas")}${item("dica", "Dica do mês")}${item("agenda", "Agenda de dividendos")}${item("explorar", "Ativos da bolsa")}${item("comparar", "Comparar")}${item("indicadores", "Indicadores")}${item("ferramentas", "Ferramentas")}${item("imposto", "Imposto de Renda")}${item("comunidade", "Comunidade", !(ehOuro() || ehCriadorMilhao()))}${item("perfil", "Perfil")}
       </nav>
       <div class="rodape">
         <span>Cotações de fechamento de ${dataBR(S.meta?.ultimo_pregao)}</span>
@@ -7450,7 +7529,7 @@ function montarFiltrao() {
   document.body.appendChild(raiz);
   $("#filtrao-botao").onclick = () => abrirFiltrao(!FT.aberto);
   $("#filtrao-fechar").onclick = () => abrirFiltrao(false);
-  $("#filtrao-nova").onclick = () => { FT.msgs = []; desenharFiltrao(); $("#filtrao-texto").focus(); };
+  $("#filtrao-nova").onclick = () => { FT.msgs = []; FT.foco = []; desenharFiltrao(); $("#filtrao-texto").focus(); };
   const txt = $("#filtrao-texto");
   txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = Math.min(txt.scrollHeight, 120) + "px"; });
   txt.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#filtrao-form").requestSubmit(); } });
@@ -7502,7 +7581,7 @@ function desenharFiltrao() {
   const box = $("#filtrao-conversa"); if (!box) return;
   const nome = (S.estado?.perfil?.nome || "").split(" ")[0];
   const oi = `<div class="fm dele"><p>Oi${nome ? ", " + esc(nome) : ""}! Eu sou o <b>Filtrão</b>. Tiro dúvidas sobre o Milhão, sobre a sua carteira e sobre os números das ações e FIIs.</p></div>`;
-  box.innerHTML = oi + FT.msgs.map((m) => `<div class="fm ${m.de === "eu" ? "meu" : "dele"}${m.erro ? " erro" : ""}">${m.de === "eu" ? `<p>${esc(m.texto)}</p>` : textoFiltrao(m.texto)}${m.ouro ? `<a href="#perfil" class="filtrao-cta">Conhecer o Milhão Ouro</a>` : ""}</div>`).join("")
+  box.innerHTML = oi + FT.msgs.map((m) => `<div class="fm ${m.de === "eu" ? "meu" : "dele"}${m.erro ? " erro" : ""}">${m.de === "eu" ? `<p>${esc(m.texto)}</p>` : fichasFiltrao(m.ativos) + textoFiltrao(m.texto)}${m.ouro ? `<a href="#perfil" class="filtrao-cta">Conhecer o Milhão Ouro</a>` : ""}</div>`).join("")
     + (FT.pensando ? `<div class="fm dele pensando" aria-label="Filtrão está pensando"><span></span><span></span><span></span></div>` : "")
     + (!FT.msgs.length ? `<div class="filtrao-sugestoes">${SUGESTOES_FILTRAO.map((s) => `<button type="button">${esc(s)}</button>`).join("")}</div>` : "");
   $$(".filtrao-sugestoes button", box).forEach((b) => b.onclick = () => perguntarFiltrao(b.textContent));
@@ -7542,12 +7621,13 @@ async function contextoFiltrao() {
   return L.join("\n");
 }
 async function perguntarFiltrao(texto) {
-  FT.msgs.push({ de: "eu", texto }); FT.pensando = true; desenharFiltrao(); $("#filtrao").classList.add("pensando");
+  const citados = ativosCitados(texto); if (citados.length) FT.foco = citados;
+  FT.msgs.push({ de: "eu", texto }); FT.pensando = true; redesenharFiltrao(); $("#filtrao").classList.add("pensando");
   let resposta, erro = false;
   try {
     if (!S.nuvem || !S.usuario) throw Object.assign(new Error("sem_login"), { codigo: "sem_login" });
     const { data, error } = await S.nuvem.functions.invoke("filtrao", {
-      body: { mensagens: FT.msgs.filter((m) => !m.erro).slice(-12), contexto: await contextoFiltrao() },
+      body: { mensagens: FT.msgs.filter((m) => !m.erro).slice(-12), contexto: [contextoAtivos(FT.foco), await contextoFiltrao()].filter(Boolean).join("\n\n") },
     });
     if (error) {
       let codigo = "falha"; try { codigo = (await error.context.json()).erro || codigo; } catch (e) { codigo = error.name === "FunctionsFetchError" ? "rede" : codigo; }
@@ -7565,7 +7645,137 @@ async function perguntarFiltrao(texto) {
       rede: "Parece que a internet caiu. Confere a conexão e tenta de novo.",
     }[e.codigo] || "Não consegui responder agora. Tenta de novo daqui a pouco.";
   }
-  FT.msgs.push({ de: "filtrao", texto: resposta, erro, ouro: erro && resposta.includes("Milhão Ouro") }); FT.pensando = false; desenharFiltrao(); $("#filtrao").classList.remove("pensando");
+  FT.msgs.push({ de: "filtrao", texto: resposta, erro, ouro: erro && resposta.includes("Milhão Ouro"), ativos: citados.length ? citados : null }); FT.pensando = false; redesenharFiltrao(); $("#filtrao").classList.remove("pensando");
+}
+
+/* ---------- Filtrão em tela cheia: pergunta livre, com fichas de números exatos do Milhão ----------
+   O texto vem do Gemini e pode errar; os números das fichas vêm direto dos dados do site (B3 e CVM). */
+const normTxt = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// nomes populares que não aparecem no nome oficial da empresa (ou aparecem diferentes)
+const APELIDOS_ATIVOS = {
+  petrobras: ["PETR4", "PETR3"], itau: ["ITUB4", "ITUB3"], itausa: ["ITSA4", "ITSA3"], "banco do brasil": ["BBAS3"], ambev: ["ABEV3"],
+  magalu: ["MGLU3"], "magazine luiza": ["MGLU3"], weg: ["WEGE3"], santander: ["SANB11", "SANB3", "SANB4"], eletrobras: ["ELET3", "ELET6"],
+  "caixa seguridade": ["CXSE3"], "bb seguridade": ["BBSE3"], taesa: ["TAEE11", "TAEE3", "TAEE4"], gerdau: ["GGBR4", "GOAU4"], suzano: ["SUZB3"],
+  embraer: ["EMBR3"], localiza: ["RENT3"], sabesp: ["SBSP3"], cemig: ["CMIG4", "CMIG3"], copel: ["CPLE6", "CPLE3"], klabin: ["KLBN11", "KLBN4", "KLBN3"],
+  "rede d'or": ["RDOR3"], "rede dor": ["RDOR3"], nubank: ["ROXO34"], "banco inter": ["INBR32"], btg: ["BPAC11"], "b3": ["B3SA3"], isa: ["ISAE4"],
+  cosan: ["CSAN3"], raizen: ["RAIZ4"], "casas bahia": ["BHIA3"], "via varejo": ["BHIA3"], "pao de acucar": ["PCAR3"], assai: ["ASAI3"], vivo: ["VIVT3"], tim: ["TIMS3"],
+};
+// palavras comuns de pergunta que não são nome de empresa
+const PALAVRAS_COMUNS = new Set(`quero queria comprar compra compro vender venda vendo acao acoes ativo ativos qual quais certo certa certinho preco precos valor
+  quanto custa custam banco bancos empresa empresas sobre como para investir investimento investimentos dividendo dividendos fundo fundos imobiliario imobiliarios
+  bolsa melhor melhores mais menos hoje agora comecar começar iniciante saber sabe entender explicar explica explique diferenca entre isso essa esse esta este
+  tudo todo toda todos pena vale pagar paga pagam render rende renda dinheiro carteira minha minhas meus onde quando porque sera seria devo posso fazer
+  tenho temos mercado real reais brasil brasileiro brasileira energia eletrica seguros participacoes holding capital credito recebiveis logistica shopping
+  papel tijolo cota cotas codigo codigos ticker nome simples errado erro ajuda ajudar preciso gostaria primeira primeiro voce filtrao milhao dados nova novo
+  grande pequena pequeno boas bons alta baixa subir cair caiu subiu lucro receita analise indicador indicadores setor dolar bitcoin ouro unit units ordinaria
+  preferencial ordinarias preferenciais longo prazo curto anos meses semana mensal mensais juros taxa taxas imposto corretora home broker lote fracionario
+  investidor investidores certeza seguro segura risco riscos ganhar perder ganho perda reais valores dessas desses daquela aquele aquela outra outro`.split(/\s+/));
+
+function ativosCitados(texto) {
+  if (!S.ativos?.length || !texto) return [];
+  const achados = new Set();
+  // códigos escritos direto (BBDC4, bbdc4, BBDC4F do fracionário)
+  for (const m of String(texto).toUpperCase().matchAll(/\b([A-Z]{4}\d{1,2})F?\b/g)) if (S.porTicker[m[1]]) achados.add(m[1]);
+  const t = normTxt(texto);
+  for (const [nome, lista] of Object.entries(APELIDOS_ATIVOS)) if (new RegExp(`(^|[^a-z0-9])${nome}([^a-z0-9]|$)`).test(t)) lista.forEach((k) => S.porTicker[k] && achados.add(k));
+  if (/\b(da|na|de|a)\s+vale\b(?!\s+a\s+pena)/.test(t) && S.porTicker.VALE3) achados.add("VALE3");   // "vale" sozinho também é verbo
+  // palavras do nome oficial (bradesco → BCO BRADESCO S.A.); palavra que aparece em muitos ativos não conta
+  if (!S.idxNomes) {
+    S.idxNomes = new Map();
+    for (const a of S.ativos) for (const p of new Set(normTxt(a.n).split(/[^a-z0-9]+/))) if (p.length >= 4) { if (!S.idxNomes.has(p)) S.idxNomes.set(p, []); S.idxNomes.get(p).push(a.t); }
+  }
+  for (const p of new Set(t.split(/[^a-z0-9]+/))) {
+    if (p.length < 4 || PALAVRAS_COMUNS.has(p)) continue;
+    const l = S.idxNomes.get(p); if (l && l.length <= 12) l.forEach((k) => achados.add(k));
+  }
+  const ordem = { acao: 0, fii: 1, etf: 2, fiagro: 3, bdr: 4 };
+  return [...achados].map((k) => S.porTicker[k]).filter(Boolean)
+    .sort((a, b) => (ordem[a.tipo] ?? 5) - (ordem[b.tipo] ?? 5) || (b.liq || 0) - (a.liq || 0)).slice(0, 6).map((a) => a.t);
+}
+// o final do código diz o tipo da ação
+function tipoCodigo(a) {
+  if (a.tipo !== "acao") return classe(a.tipo).nome;
+  const n = (a.t.match(/\d+$/) || [""])[0];
+  return { 3: "Ordinária (ON)", 4: "Preferencial (PN)", 5: "Preferencial A (PNA)", 6: "Preferencial B (PNB)", 11: "Unit" }[n] || "Ação";
+}
+function fichaFiltrao(t) {
+  const a = S.porTicker[t]; if (!a) return "";
+  const lin = [["Dividend yield", pct(a.dy)], ["P/L", xv(a.pl, 1)], ["P/VP", xv(a.pvp)], ["Negociado por dia", compacto(a.liq)]].filter(([, v]) => v !== "–");
+  return `<a class="ft-ficha" href="#ativo-${encodeURIComponent(a.t)}"><span class="ft-f-cod"><strong>${esc(a.t)}</strong><small>${esc(tipoCodigo(a))}</small></span>
+    <span class="ft-f-nome">${esc(a.n)}</span><span class="ft-f-preco">${brl(a.preco)} <em class="${cls(a.var_dia)}">${pct(a.var_dia, 2, true)}</em></span>
+    <dl>${lin.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></a>`;
+}
+function fichasFiltrao(lista) {
+  if (!lista?.length) return "";
+  return `<div class="ft-fichas"><p class="ft-fonte">Números do Milhão, fechamento de ${dataBR(S.meta?.ultimo_pregao)}</p><div class="ft-fichas-grade">${lista.map(fichaFiltrao).join("")}</div></div>`;
+}
+// os mesmos números, escritos para o Filtrão usar sem inventar
+function contextoAtivos(lista) {
+  if (!lista?.length) return "";
+  const L = [`Ativos citados na conversa, com os números exatos do Milhão (fechamento de ${dataBR(S.meta?.ultimo_pregao)}; não é tempo real, o preço na corretora muda durante o pregão). A pessoa vê esses números numa ficha logo acima da sua resposta:`];
+  for (const t of lista) {
+    const a = S.porTicker[t]; if (!a) continue;
+    L.push(`${a.t} | ${a.n} | ${tipoCodigo(a)} | setor ${a.setor || "–"} | cotação ${brl(a.preco)} (${pct(a.var_dia, 2, true)} no dia, ${pct(a.var_12m, 1, true)} em 12 meses) | dividend yield ${pct(a.dy)} | P/L ${xv(a.pl, 1)} | P/VP ${xv(a.pvp)} | ROE ${pct(a.roe)} | negociado por dia, em média, ${compacto(a.liq)}`);
+  }
+  L.push(`Regras para esta resposta: use só esses números, exatamente como estão, e diga a data do fechamento. Se faltar um dado, diga que não tem. No código, final 3 = ação ordinária (ON, dá direito a voto), 4 = preferencial (PN, sem voto, com prioridade nos dividendos), 11 = unit (pacote de ações) ou fundo. Quando a mesma empresa tem mais de um código, explique a diferença (voto, dividendos, quanto é negociado por dia) e deixe a escolha com a pessoa, sem dizer qual comprar. Se a pessoa disser que não sabe investir, explique como se compra na prática: conta numa corretora, transferir o dinheiro, procurar o código no home broker; lote padrão de 100 ações ou o mercado fracionário, com F no fim do código (ex.: ${lista[0]}F), para comprar a partir de 1 ação.`);
+  return L.join("\n");
+}
+function redesenharFiltrao() { desenharFiltrao(); if (/^#\/?filtrao/.test(location.hash)) desenharTelaFiltrao(); }
+
+const SUGESTOES_TELA_FILTRAO = ["Quero comprar ação do Bradesco. Qual código é o certo?", "Nunca investi. Por onde eu começo?", "Qual a diferença entre ação ON e PN?",
+  "O que é dividend yield?", "Como compro menos de 100 ações?", "Como está minha carteira?"];
+const HUD_FILTRAO = `<svg class="ft-aneis" viewBox="0 0 240 240" aria-hidden="true">
+  <g class="ft-a1"><circle cx="120" cy="120" r="114" fill="none" stroke="#2FCB8F" stroke-opacity=".35" stroke-width="1" stroke-dasharray="1.5 5"/></g>
+  <g class="ft-a2"><circle cx="120" cy="120" r="101" fill="none" stroke="#2FCB8F" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="150 26 38 26 96 30 60 209"/>
+    <circle cx="120" cy="120" r="101" fill="none" stroke="#E2B04A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="22 612" stroke-dashoffset="-190"/></g>
+  <g class="ft-a3"><circle cx="120" cy="120" r="88" fill="none" stroke="#9FE0BF" stroke-opacity=".5" stroke-width="1" stroke-dasharray="44 12 8 12"/></g>
+  <g class="ft-a4">${Array.from({ length: 36 }, (_, i) => { const g = i * 10 * Math.PI / 180, r1 = i % 3 ? 76 : 72; return `<line x1="${(120 + Math.cos(g) * r1).toFixed(1)}" y1="${(120 + Math.sin(g) * r1).toFixed(1)}" x2="${(120 + Math.cos(g) * 79).toFixed(1)}" y2="${(120 + Math.sin(g) * 79).toFixed(1)}"/>`; }).join("")}</g>
+</svg>`;
+
+rotas.filtrao = (el) => {
+  const nome = (S.estado?.perfil?.nome || "").split(" ")[0];
+  el.innerHTML = `<div class="ft-tela">
+    <section class="ft-console" aria-labelledby="ft-titulo">
+      <div class="ft-hud">${HUD_FILTRAO}<div class="ft-rosto">${FILTRAO_SVG()}</div></div>
+      <h1 id="ft-titulo">${nome ? `${esc(nome)}, pergunte ao Filtrão` : "Pergunte ao Filtrão"}</h1>
+      <p class="ft-estado" id="ft-estado" aria-live="polite"></p>
+      <form class="ft-form" id="ft-form">
+        <textarea id="ft-texto" rows="1" maxlength="1500" placeholder="Ex.: quero comprar ação do Bradesco, qual é a certa?" aria-label="Sua pergunta para o Filtrão"></textarea>
+        <button type="submit" class="btn primario" id="ft-enviar">Perguntar</button>
+      </form>
+      <div class="ft-sugestoes" id="ft-sugestoes"></div>
+    </section>
+    <section class="ft-conversa" id="ft-conversa" aria-label="Conversa com o Filtrão"></section>
+    <p class="ft-aviso">As fichas mostram os números do Milhão (B3 e CVM), com a cotação de fechamento do último pregão. O texto é escrito por inteligência artificial (Gemini, do Google) e pode errar: confira sempre nas fichas e na página do ativo. Conteúdo informativo, não é recomendação de investimento.</p>
+  </div>`;
+  const txt = $("#ft-texto");
+  txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = Math.min(txt.scrollHeight, 160) + "px"; });
+  txt.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#ft-form").requestSubmit(); } });
+  $("#ft-form").onsubmit = (e) => {
+    e.preventDefault();
+    const t = txt.value.trim(); if (!t || FT.pensando) return;
+    txt.value = ""; txt.style.height = "auto"; perguntarFiltrao(t);
+  };
+  desenharTelaFiltrao();
+  if (matchMedia("(hover: hover)").matches) txt.focus();
+};
+function desenharTelaFiltrao() {
+  const box = $("#ft-conversa"); if (!box) return;
+  $(".ft-tela").classList.toggle("pensando", FT.pensando);
+  $("#ft-enviar").disabled = FT.pensando;
+  $("#ft-estado").textContent = FT.pensando ? "Pensando na sua pergunta…"
+    : FT.msgs.length ? "Pode continuar perguntando. Eu lembro do que a gente já conversou."
+    : "Investimentos, ações, FIIs, a sua carteira: pode perguntar do seu jeito, mesmo que nunca tenha investido.";
+  $("#ft-sugestoes").innerHTML = FT.msgs.length ? "" : SUGESTOES_TELA_FILTRAO.map((s) => `<button type="button">${esc(s)}</button>`).join("");
+  $$("#ft-sugestoes button").forEach((b) => b.onclick = () => perguntarFiltrao(b.textContent));
+  box.innerHTML = FT.msgs.map((m) => m.de === "eu" ? `<div class="ft-msg meu"><p>${esc(m.texto)}</p></div>`
+      : `<div class="ft-msg dele${m.erro ? " erro" : ""}">${fichasFiltrao(m.ativos)}<div class="ft-texto">${textoFiltrao(m.texto)}</div>${m.ouro ? `<a href="#perfil" class="filtrao-cta">Conhecer o Milhão Ouro</a>` : ""}</div>`).join("")
+    + (FT.pensando ? `<div class="ft-msg dele pensando" aria-label="Filtrão está pensando"><span></span><span></span><span></span></div>` : "")
+    + (FT.msgs.length && !FT.pensando ? `<button class="btn texto ft-nova" id="ft-nova">Começar outra conversa</button>` : "");
+  if ($("#ft-nova")) $("#ft-nova").onclick = () => { FT.msgs = []; FT.foco = []; desenharTelaFiltrao(); desenharFiltrao(); $("#ft-texto").focus(); };
+  // leva a tela até a pergunta que acabou de ser feita
+  const ultima = [...box.querySelectorAll(".ft-msg.meu")].pop();
+  if (ultima) ultima.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 /* ---------- início ---------- */
