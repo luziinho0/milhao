@@ -65,3 +65,11 @@ create table if not exists public.pagamentos_pix (
   criado_em timestamptz not null default now()
 );
 alter table public.pagamentos_pix enable row level security;   -- sem políticas: ninguém lê pelo site
+
+-- 5) Donos do Milhão: quem tem status 'criador' nesta tabela tem Ouro vitalício e os poderes de dono
+--    (Reclame aqui, denúncias e moderação da Comunidade). Usado nas regras de comunidade.sql e reclamacoes.sql.
+create or replace function public.eh_dono(uid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select uid is not null and exists (select 1 from public.assinaturas a where a.user_id = uid and a.status = 'criador') $$;
+revoke all on function public.eh_dono(uuid) from public, anon;
+grant execute on function public.eh_dono(uuid) to authenticated;
